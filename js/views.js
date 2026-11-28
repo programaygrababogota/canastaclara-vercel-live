@@ -301,7 +301,7 @@ Views.producto = async function (el, code) {
     <div class="panel span2">
       <h3><span class="k">INGREDIENTES</span> ${ingredients.length} componentes</h3>
       ${ingredients.length
-        ? `<div class="ing-list">${ingredients.map(i => `<a class="ing" href="${esc(ingredientStudyLink(i))}" target="_blank" rel="noopener noreferrer" title="Buscar evidencia sobre este ingrediente; no confirma riesgo">${esc(i)} ↗</a>`).join("")}</div>`
+        ? `<div class="ing-list">${ingredients.map(i => `<a class="ing" href="${esc(ingredientStudyLink(i))}" title="Investigar este ingrediente dentro de CanastaClara">${esc(i)} →</a>`).join("")}</div>`
         : `<p class="muted">Lista de ingredientes no disponible para este producto.</p>`}
       ${p.ingredients_text ? `<details style="margin-top:14px"><summary class="mono muted" style="font-size:11px;letter-spacing:.1em;cursor:pointer">TEXTO ORIGINAL DE LA ETIQUETA</summary><p style="font-size:13px;margin-top:8px;color:var(--muted)">${esc(p.ingredients_text)}</p></details>` : ""}
     </div>
@@ -393,15 +393,15 @@ Views.componentes = async function (el, key) {
   if (key) {
     const normalized=componentCode(key);
     if(!normalized){el.innerHTML=emptyState('Código inválido','Usa un código E de aditivo válido.');return;}
-    try{integrateOfficialComponents(await loadOfficial('documents'));}catch{/* Estado de fuente se muestra debajo. */}
     const a=ADDITIVES[normalized];
     el.innerHTML=`<div class="section-label">Ficha de componente · fuentes y evidencia</div>
       <h1 class="page-title">${esc(normalized.toUpperCase())} · ${esc(a?.nombre||SCIENCE_NAMES[normalized]||'Sin ficha específica')}</h1>
       <p class="page-sub">${esc(a?.funcion||'Función no verificada')}</p>
       <div class="panel">${componentEvidence(normalized)}
       <p class="notice">Documentos de referencia y evaluación: la procedencia se indica en cada extracto. Las condiciones aplicables dependen de la categoría y concentración.</p>
-      <div id="officialComponentDocuments">Consultando documentos oficiales…</div></div>
+      <h3>Investigación por componente</h3><div id="componentResearch" role="status">Consultando EFSA, DOI e INVIMA…</div><details><summary>Marcos generales (no específicos del componente)</summary><div id="officialComponentDocuments">Consultando documentos oficiales…</div></details></div>
       <a class="ext-link" href="#/componentes">← Todos los componentes</a>`;
+    renderResearch(document.getElementById('componentResearch'),researchTerm(normalized),normalized);
     renderOfficialDocuments(document.getElementById('officialComponentDocuments'),[normalized]);
     return;
   }
@@ -409,7 +409,7 @@ Views.componentes = async function (el, key) {
   el.innerHTML = `
   <div class="section-label">Investigación de componentes</div>
   <h1 class="page-title">Componentes y fuentes oficiales</h1>
-  <p class="page-sub">Catálogo de componentes y referencias extraídas de autoridades oficiales. Cada documento conserva su procedencia y fecha de consulta.</p>
+  <p class="page-sub">Abre un componente para consultar EFSA, literatura con DOI e INVIMA sin salir de la página. Se distinguen evaluaciones, publicaciones y normas.</p><p><a class="ext-link" href="#/investigar">Investigar otro ingrediente →</a></p>
   <form class="search-box" style="max-width:520px" id="addSearch">
     <input type="search" name="q" placeholder="Buscar por código (E211) o nombre (tartrazina)…" autocomplete="off">
     <button class="btn btn-primary" type="submit">Filtrar</button>
@@ -766,4 +766,12 @@ Views.reportar = async function (el, params) {
     if (d) { e.preventDefault(); Reports.remove(d.dataset.del); renderList(); }
   });
   document.getElementById("repExport").addEventListener("click", () => Reports.exportJSON());
+};
+
+/* Ingredient research stays in the app instead of sending the user to PubMed. */
+Views.investigar = async function(el,params){
+ const query=(params.get('q')||'').trim().slice(0,120);
+ el.innerHTML=`<div class="section-label">Investigación de ingredientes</div><h1 class="page-title">Evidencia por componente</h1><p class="page-sub">Prioridad a evaluaciones públicas de la UE y documentos del Gobierno colombiano, con literatura complementaria identificable por DOI.</p><form class="search-box" id="researchSearch"><input name="q" type="search" minlength="2" maxlength="120" required aria-label="Ingrediente o componente" value="${esc(query)}" placeholder="Ej. sucralose, ácido cítrico…"><button class="btn btn-primary">Consultar</button></form><p class="field-hint">Usa el nombre específico. Los nombres científicos en inglés amplían la cobertura de títulos internacionales.</p><div class="ext-links"><a class="ext-link" href="https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" target="_blank" rel="noopener noreferrer">EFSA · OpenFoodTox ↗</a><a class="ext-link" href="${esc('https://www.sciencedirect.com/search?'+new URLSearchParams({qs:query+' food safety'}))}" target="_blank" rel="noopener noreferrer">Buscar en ScienceDirect ↗</a></div><p class="field-hint">ScienceDirect abre una búsqueda externa, no se consulta su API ni se sintetizan textos de pago. El acceso depende de la licencia y permisos del proveedor.</p><div class="panel" id="ingredientResearch" role="status">${query.length>=2?'Consultando fuentes…':'Escribe un ingrediente para consultar.'}</div>`;
+ document.getElementById('researchSearch').addEventListener('submit',event=>{event.preventDefault();location.hash=ingredientStudyLink(event.target.q.value.trim());});
+ if(query.length>=2)renderResearch(document.getElementById('ingredientResearch'),query);
 };
