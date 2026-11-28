@@ -12,14 +12,27 @@
   updateNewsBanner();
   setInterval(updateNewsBanner,900000);
 
-  toggle.addEventListener("click", () => {
-    const open = nav.classList.toggle("open");
-    toggle.setAttribute("aria-expanded", open);
-    toggle.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  function setMenu(open){
+    nav.classList.toggle('open',open);
+    document.body.classList.toggle('menu-open',open);
+    toggle.setAttribute('aria-expanded',String(open));
+    toggle.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+    view.inert=open;
+    document.querySelector('.footer').inert=open;
+    if(open)nav.querySelector('a').focus();
+  }
+  toggle.addEventListener('click',()=>setMenu(!nav.classList.contains('open')));
+  nav.addEventListener('click',event=>{if(event.target.closest('a'))setMenu(false);});
+  document.addEventListener('keydown',event=>{
+    if(!nav.classList.contains('open'))return;
+    if(event.key==='Escape'){setMenu(false);toggle.focus();}
+    if(event.key==='Tab'){
+      const controls=[...nav.querySelectorAll('a'),document.getElementById('themeToggle'),toggle];
+      const index=controls.indexOf(document.activeElement);
+      event.preventDefault();controls[(index+(event.shiftKey?-1:1)+controls.length)%controls.length].focus();
+    }
   });
-  nav.addEventListener("click", e => {
-    if (e.target.closest("a")) { nav.classList.remove("open"); toggle.setAttribute("aria-expanded", "false"); }
-  });
+  window.matchMedia('(max-width:1000px)').addEventListener('change',event=>{if(!event.matches)setMenu(false);});
 
   function parseHash() {
     const raw = location.hash.replace(/^#\/?/, "");
@@ -41,6 +54,7 @@
         case "":           await Views.home(view); break;
         case "buscar":      await Views.buscar(view, params); break;
         case "producto":    await Views.producto(view, segs[1]); break;
+        case "investigar":  await Views.investigar(view, params); break;
         case "componentes": await Views.componentes(view, segs[1]); break;
         case "empresas":    await Views.empresas(view, params); break;
         case "comparar":    await Views.comparar(view); break;

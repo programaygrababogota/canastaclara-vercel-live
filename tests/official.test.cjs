@@ -18,10 +18,10 @@ test('document monitor uses content fingerprints not invented official risk rati
  const doc=parseDocument('<html><h1>Food additives</h1><main><a href="/en/news/e955">E 955 Sucralose</a><script>bad()</script></main></html>',SOURCES.efsa);
  assert.equal(doc.references[0].title,'E 955 Sucralose');assert.match(doc.fingerprint,/^[a-f0-9]{16}$/);assert.equal(doc.risk,undefined);
 });
-test('component study links quote search terms and label provenance as frameworks',()=>{
+test('component study links stay inside the app and label provenance as frameworks',()=>{
  const fs=require('node:fs'),vm=require('node:vm');const ctx=vm.createContext({URL,URLSearchParams});
  vm.runInContext(fs.readFileSync(require.resolve('../js/official.js'),'utf8'),ctx);
- const url=vm.runInContext('studyLink("e955",true)',ctx);assert.equal(new URL(url).hostname,'pubmed.ncbi.nlm.nih.gov');assert.match(new URL(url).searchParams.get('term'),/sucralose.*systematic\[sb\]/);
+ const url=vm.runInContext('studyLink("e955")',ctx);assert.equal(url,'#/investigar?q=sucralose');assert.equal(vm.runInContext("ingredientStudyLink('ácido cítrico & agua')",ctx),'#/investigar?q=%C3%A1cido+c%C3%ADtrico+%26+agua');
  assert.equal(vm.runInContext('studyLink("<img>")',ctx),null);
  assert.match(vm.runInContext('jurisdictionDisclosure()',ctx),/no una aprobación conjunta/);
 });
