@@ -1,0 +1,10 @@
+src
+tests
+node_modules
+.DS_Store
+js/vercel.json
+js/package.json
+js/test-backend.mjs
+MANUAL.md
+RETIRADA-POST-OFF.md
+test.html
