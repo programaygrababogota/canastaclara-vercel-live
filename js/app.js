@@ -8,6 +8,14 @@
   const nav = document.getElementById("mainNav");
   const toggle = document.getElementById("navToggle");
 
+  // Contador reactivo de la comparación en el menú (se omite si el estado no está disponible).
+  const compareBadge = document.getElementById("compareCount");
+  if (compareBadge && typeof CompareStore !== "undefined" && typeof watch === "function") {
+    const paintBadge = () => { compareBadge.textContent = (CompareStore.a ? 1 : 0) + (CompareStore.b ? 1 : 0) || ""; };
+    watch(CompareStore, paintBadge);
+    paintBadge();
+  }
+
   initNewsBanner();
   updateNewsBanner();
   setInterval(updateNewsBanner,900000);
@@ -59,16 +67,15 @@
         case "empresas":    await Views.empresas(view, params); break;
         case "comparar":    await Views.comparar(view); break;
         case "noticias":    await Views.noticias(view); break;
+        case "guia":        await Views.guia(view); break;
         case "reportar":    await Views.reportar(view, params); break;
         default:
-          view.innerHTML = `<div class="section-label">404</div>` +
-            `<div class="empty"><div class="ico">∅</div><h4>Ruta no encontrada</h4><p>La sección “${esc(page)}” no existe.</p></div>
-             <p style="margin-top:16px"><a class="btn btn-ghost" href="#/">← Ir al inicio</a></p>`;
+          view.innerHTML = `<div class="empty"><div class="ico">∅</div><h4>Página no encontrada</h4><p>“${esc(page)}” no existe.</p></div>
+             <p style="text-align:center"><a class="btn btn-ghost" href="#/">← Ir al inicio</a></p>`;
       }
     } catch (err) {
       console.error(err);
-      view.innerHTML = `<div class="section-label">Error</div>` +
-        `<div class="error-box"><b>Algo falló al renderizar la vista.</b><br><span class="muted">${esc(err.message || err)}</span></div>`;
+      view.innerHTML = `<div class="error-box"><b>Algo falló al mostrar esta página.</b><br><span class="muted">${esc(err.message || err)}</span></div>`;
     }
   }
 

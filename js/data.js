@@ -77,40 +77,40 @@ const QUICK_CATEGORIES = [
 /* Sellos de advertencia frontal — Resolución 2492 de 2022 (MinSalud).
    Umbrales implementados (alimentos sólidos, por 100 g; líquidos por 100 ml).
    Aproximación educativa basada en la tabla de la resolución. */
+/* Sellos según Res. 2492 de 2022 (corregida por Res. 254 de 2023, tabla 17).
+   Se estiman con datos de Open Food Facts; el sello oficial lo define el fabricante.
+   pct: % de la energía; kcalPorG: kcal por gramo del nutriente. */
 const SELLOS_RULES = [
-  { id:"azucares",    sello:"EXCESO DE AZÚCARES",       solidoG:10,  liquidoG:5,    nutriente:"sugars_100g" },
-  { id:"saturadas",   sello:"EXCESO DE GRASAS SATURADAS", solidoG:4, liquidoG:3,    nutriente:"saturated-fat_100g" },
-  { id:"trans",       sello:"EXCESO DE GRASAS TRANS",    solidoG:0.1,liquidoG:0.1,  nutriente:"trans-fat_100g", min:true },
-  { id:"sodio",       sello:"EXCESO DE SODIO",           solidoMg:500,liquidoMg:40, nutriente:"sodium_100g", factor:1000 }, // sodium g→mg
-  { id:"calorias",    sello:"EXCESO DE CALORÍAS",        solidoKcal:300, liquidoKcal:70, nutriente:"energy-kcal_100g" }
+  { id:"azucares",  sello:"EXCESO EN AZÚCARES",         nutriente:"sugars_100g",        kcalPorG:4, pct:10 },
+  { id:"saturadas", sello:"EXCESO EN GRASAS SATURADAS", nutriente:"saturated-fat_100g", kcalPorG:9, pct:10 },
+  { id:"trans",     sello:"EXCESO EN GRASAS TRANS",     nutriente:"trans-fat_100g",     kcalPorG:9, pct:1 },
+  { id:"sodio",     sello:"EXCESO EN SODIO",            nutriente:"sodium_100g",        mgPorKcal:1, solidoMg:300, liquidoMg:40 }
 ];
 
 /* Normativas colombianas reales y vigentes (referencia estable) */
 const NORMATIVAS = [
- {titulo:'Unión Europea · base de aditivos de la Comisión Europea', entidad:'Comisión Europea', anio:'Documento original',resumen:'La base se apoya en el anexo II del Reglamento (CE) 1333/2008. Consulta sustancias, categorías y condiciones de uso; no es un diagnóstico del producto.',url:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en'},
- {titulo:'Colombia · Resolución 2606 de 2009',entidad:'MinProtección / Normograma INVIMA',anio:'2009 · verificar texto y vigencia',resumen:'Marco general sobre aditivos alimentarios: inocuidad, condiciones de uso, dosis y remisión a listas específicas. No equivale a una autorización de todos los aditivos.',url:'https://normograma.invima.gov.co/compilacion/docs/resolucion_minproteccion_2606_2009.htm'}
+  { titulo:'Ley 2120 de 2021', entidad:'Congreso', anio:'2021', resumen:'Obliga a informar con claridad el exceso de nutrientes críticos en alimentos empacados.', url:'https://www.alcaldiabogota.gov.co/sisjur/normas/Norma1.jsp?i=115623' },
+  { titulo:'Resolución 2492 de 2022', entidad:'MinSalud', anio:'2022', resumen:'Sellos negros octagonales "EXCESO EN" azúcares, grasas saturadas, grasas trans y sodio; y "CONTIENE EDULCORANTES".', url:'https://normograma.invima.gov.co/compilacion/docs/resolucion_minsaludps_2492_2022.htm' },
+  { titulo:'Resolución 254 de 2023', entidad:'MinSalud', anio:'2023', resumen:'Corrige los umbrales de la Res. 2492 (tabla 17).', url:'https://normograma.invima.gov.co/compilacion/docs/resolucion_minsaludps_0254_2023.htm' },
+  { titulo:'Resolución 2606 de 2009', entidad:'MinProtección', anio:'2009', resumen:'Marco general de aditivos: condiciones de uso y dosis.', url:'https://normograma.invima.gov.co/compilacion/docs/resolucion_minproteccion_2606_2009.htm' },
+  { titulo:'Aditivos en la UE', entidad:'Comisión Europea', anio:'Base viva', resumen:'Lista de aditivos autorizados y sus condiciones (Reglamento CE 1333/2008).', url:'https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en' }
 ];
 
 /* Portales oficiales y de vigilancia para noticias/alertas */
 const NEWS_SOURCES = [
-  { nombre:"INVIMA — Alertas sanitarias", desc:"Alertas oficiales sobre alimentos retirados, fraudes y productos incumplidos en Colombia.", url:"https://www.invima.gov.co/alertas-sanitarias", tipo:"oficial" },
-  { nombre:"INVIMA — Sala de prensa", desc:"Comunicados y boletines del instituto sobre vigilancia de alimentos y bebidas.", url:"https://www.invima.gov.co/sala-de-prensa", tipo:"oficial" },
-  { nombre:"MinSalud — Nutrición y alimentación", desc:"Normativas y lineamientos de etiquetado, entornos saludables y seguridad alimentaria.", url:"https://www.minsalud.gov.co", tipo:"oficial" },
-  { nombre:"SIC — Superintendencia de Industria y Comercio", desc:"Sanciones a empresas por publicidad engañosa y protección del consumidor.", url:"https://www.sic.gov.co/tema/proteccion-del-consumidor", tipo:"oficial" },
-  { nombre:"datos.gov.co — Datasets del INVIMA", desc:"Todos los conjuntos de datos abiertos publicados por el INVIMA (registros, establecimientos, certificados).", url:"https://www.datos.gov.co/browse?limitTo=datasets&q=invima", tipo:"datos" },
-  { nombre:"Open Food Facts", desc:"Base colaborativa mundial de alimentos: ingredientes, Nutri-Score, NOVA y sellos.", url:"https://co.openfoodfacts.org", tipo:"datos" },
-  { nombre:"OPS/OMS — Alimentación saludable", desc:"Contexto regional sobre ultraprocesados, etiquetado frontal y perfil de nutrientes.", url:"https://www.paho.org/es/temas/nutricion", tipo:"oficial" }
+  { nombre:"INVIMA · Alertas sanitarias", desc:"Retiros y alertas de alimentos.", url:"https://www.invima.gov.co/alertas-sanitarias", tipo:"oficial" },
+  { nombre:"SIC · Protección al consumidor", desc:"Sanciones y reclamos.", url:"https://www.sic.gov.co/tema/proteccion-del-consumidor", tipo:"oficial" },
+  { nombre:"MinSalud", desc:"Normas de etiquetado y nutrición.", url:"https://www.minsalud.gov.co", tipo:"oficial" },
+  { nombre:"datos.gov.co · INVIMA", desc:"Datos abiertos de registros y establecimientos.", url:"https://www.datos.gov.co/browse?limitTo=datasets&q=invima", tipo:"datos" },
+  { nombre:"Open Food Facts", desc:"Base colaborativa de alimentos.", url:"https://co.openfoodfacts.org", tipo:"datos" }
 ];
 
 /* Contenido del ticker */
 const TICKER_ITEMS = [
-  "<b>RES. 2492/2022</b> — Sellos frontales de advertencia obligatorios en alimentos empacados",
-  "<b>FUENTES OFICIALES</b> — Consulta fechas, dosis, categorías y alcance antes de interpretar un riesgo",
-  "<b>INVIMA</b> — Verifica el registro sanitario antes de comprar: RSA (alimentos) · NSI (bebidas)",
-  "<b>NOVA 4</b> — Ultraprocesados: formulaciones industriales con aditivos y pocos alimentos enteros",
-  "<b>EFSA / UE</b> — La evaluación científica y la autorización legal tienen funciones distintas",
-  "<b>OMS 2023</b> — No recomienda edulcorantes libres de calorías para control de peso",
-  "<b>DATOS.GOV.CO</b> — Registros sanitarios y conceptos de inspección del INVIMA en datos abiertos"
+  "<b>SELLOS</b> — Res. 2492/2022: negro octagonal = exceso de un nutriente",
+  "<b>INVIMA</b> — Verifica el registro sanitario antes de comprar",
+  "<b>NOVA 4</b> — Ultraprocesado: muchos aditivos, pocos alimentos enteros",
+  "<b>EFSA / UE</b> — Evaluar y autorizar son funciones distintas"
 ];
 
 /* Enlaces externos útiles para fichas de empresa */
@@ -120,3 +120,14 @@ const EXTERNAL_LINKS = {
   datosAbiertos: "https://www.datos.gov.co",
   camaras: "https://www.rues.org.co"
 };
+
+/* Antecedentes sancionatorios con fuente pública (curado, solo hechos verificados).
+   Coincidencia por nombre de marca/titular: es una pista, no una prueba. */
+const SANCIONES = [
+  { id:"alpina-2013", empresas:["alpina"], fecha:"2013-12-31", autoridad:"SIC", ref:"Res. 93967 de 2013",
+    tema:"Publicidad engañosa (art. 23, Ley 1480/2011)", monto:"$884.250.000", estado:"Primera instancia; verifica su estado actual en la SIC.",
+    url:"https://www.asuntoslegales.com.co/actualidad/sancionan-a-alpina-con-800-millones-por-falsa-publicidad-2098053" },
+  { id:"lactosuero-2025", empresas:["gloria","lactalis","hacienda san mateo","sabanalac"], fecha:"2025-02-01", autoridad:"SIC", ref:"Res. 4168 de 2025",
+    tema:"Lactosuero en leche entera", monto:"Más de $21.000 millones entre cuatro empresas", estado:"Recursos resueltos con la Res. 102925 del 5-dic-2025; Lactalis anunció acciones legales.",
+    url:"https://www.larepublica.co/empresas/sic-termina-el-caso-de-lactosuero-con-sancion-por-21-000-millones-a-cuatro-empresas-4061396" }
+];

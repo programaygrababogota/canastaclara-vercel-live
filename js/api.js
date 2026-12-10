@@ -8,6 +8,29 @@
    ========================================================= */
 "use strict";
 
+/* ---------------- Estado reactivo ----------------
+   reactive(obj) devuelve un objeto que avisa a quien lo observe cuando cambia una propiedad.
+   watch(estado, fn, nodo?) suscribe; si se pasa un nodo, se cancela solo cuando sale del DOM. */
+const WATCHERS = Symbol("watchers");
+function reactive(target) {
+  const subs = new Set();
+  Object.defineProperty(target, WATCHERS, { value: subs, enumerable: false });
+  return new Proxy(target, {
+    set(t, k, v) {
+      const old = t[k];
+      t[k] = v;
+      if (old !== v) for (const fn of [...subs]) { try { fn(k, v, old); } catch (e) { console.error(e); } }
+      return true;
+    }
+  });
+}
+function watch(state, fn, node) {
+  const subs = state[WATCHERS];
+  const wrapped = (k, v, o) => { if (node && node.isConnected === false) { subs.delete(wrapped); return; } fn(k, v, o); };
+  subs.add(wrapped);
+  return () => subs.delete(wrapped);
+}
+
 /* ---------------- Configuración ---------------- */
 const API_CONFIG = {
   timeoutMs: 12000,
@@ -76,10 +99,15 @@ const OFF = {
 
   /* Producto por código de barras */
   async product(code) {
+    const hit = OFF._cache.get(code);
+    if (hit && Date.now() - hit.t < 300000) return hit.p;
     const d = await apiGet("/api/product", { code });
     if (!d.product || d.status === 0) return null;
+    OFF._cache.set(code, { t: Date.now(), p: d.product });
+    if (OFF._cache.size > 40) OFF._cache.delete(OFF._cache.keys().next().value);
     return d.product;
   },
+  _cache: new Map(),
 };
 
 /* ---------------- Socrata / datos.gov.co (INVIMA) ---------------- */
@@ -142,28 +170,86 @@ function extractIngredients(product) {
   return txt.split(/[,;]/).map(s => s.trim().replace(/\.$/, "")).filter(s => s.length > 1).slice(0, 60);
 }
 
+/* Energía en kcal/100 g (OFF guarda kJ en energy_100g). */
+function energyKcal(n) {
+  if (n["energy-kcal_100g"] != null) return Number(n["energy-kcal_100g"]);
+  if (n.energy_100g != null) return Number(n.energy_100g) / 4.184;
+  return null;
+}
+function isLiquidProduct(p) {
+  return /beverage|bebida|\bdrinks?\b|gaseosa|\bsodas?\b|juice|jugo|\bwaters?\b|líquid|liquid/i.test(p.categories || "")
+    || /\b\d+(?:[.,]\d+)?\s*(?:ml|cl|lt|litros?)\b/i.test(p.quantity || "");
+}
+const SWEETENERS = ["e420","e421","e950","e951","e952","e954","e955","e957","e959","e960","e961","e962","e967","e968"];
+
+/* Estimación de sellos (Res. 2492/2022 + 254/2023). aplica: true | false | null (sin dato). */
 function computeSellos(product) {
   const n = product.nutriments || {};
-  const isLiquid = /bebida|gaseosa|jugo|leche|líquid|liquid|drink|beverage/i.test(product.categories || "");
-  const result = [];
+  const kcal = energyKcal(n);
+  const liquid = isLiquidProduct(product);
+  const sodiumG = n.sodium_100g != null ? Number(n.sodium_100g) : (n.salt_100g != null ? Number(n.salt_100g) / 2.5 : null);
+  const out = [];
   for (const r of SELLOS_RULES) {
-    let val = n[r.nutriente];
-    if (val == null) { result.push({ ...r, aplica: null }); continue; }
-    if (r.factor) val = val * r.factor;
-    const umbral = isLiquid
-      ? (r.liquidoMg ?? r.liquidoG ?? r.liquidoKcal)
-      : (r.solidoMg ?? r.solidoG ?? r.solidoKcal);
-    if (umbral == null) { result.push({ ...r, aplica: null }); continue; }
-    let aplica = r.min ? val > umbral : val >= umbral;
-    result.push({ ...r, aplica, valor: val, unidad: r.solidoMg ? "mg" : (r.solidoKcal ? "kcal" : "g") });
+    if (r.id === "sodio") {
+      if (sodiumG == null) { out.push({ id: r.id, sello: r.sello, aplica: null }); continue; }
+      const mg = sodiumG * 1000;
+      const porKcal = kcal > 0 && mg / kcal >= r.mgPorKcal;
+      const absoluto = liquid ? (kcal != null && kcal < 5 && mg >= r.liquidoMg) : mg >= r.solidoMg;
+      out.push({ id: r.id, sello: r.sello, aplica: Boolean(porKcal || absoluto), valor: mg, unidad: "mg" });
+      continue;
+    }
+    const g = n[r.nutriente];
+    if (g == null || kcal == null) { out.push({ id: r.id, sello: r.sello, aplica: null }); continue; }
+    const pct = kcal > 0 ? (Number(g) * r.kcalPorG) / kcal * 100 : 0;
+    out.push({ id: r.id, sello: r.sello, aplica: pct >= r.pct, valor: Number(g), unidad: "g", pct });
   }
   const texto = ((product.ingredients_text || "") + " " + (product.ingredients_text_es || "")).toLowerCase();
-  const edulc = /aspartam|sucralos|stevia|estevia|acesulfam|ciclamat|sacarin|xilit|sorbit|eritrit|edulcorant/i.test(texto)
-    || extractAdditives(product).some(a => ["e950","e951","e952","e954","e955","e960","e967","e420","e421"].includes(a.key));
-  const cafeina = /cafe[ií]na|caffeine|café taurina|taurina|guaraná|guarana/i.test(texto) || (n.caffeine_100g || 0) > 0;
-  result.push({ id:"edulcorantes", sello:"CONTIENE EDULCORANTES", aplica: edulc, unidad:"", valor:null });
-  result.push({ id:"cafeina", sello:"CONTIENE CAFEÍNA", aplica: cafeina, unidad:"", valor:null, extra:"Evitar en niños" });
-  return result;
+  const edulc = /aspartam|sucralos|stevia|estevia|acesulfam|ciclamat|sacarin|xilitol|sorbitol|eritritol|edulcorant|sweetener/i.test(texto)
+    || extractAdditives(product).some(a => SWEETENERS.includes(a.key));
+  out.push({ id: "edulcorantes", sello: "CONTIENE EDULCORANTES", aplica: Boolean(edulc) });
+  return out;
+}
+
+/* Semáforo del observatorio: 0–100 = Nutri-Score 40 + NOVA 30 + sellos 20 + aditivos 10. */
+const NUTRI_POINTS = { a: 40, b: 32, c: 22, d: 10, e: 0 };
+const NOVA_POINTS = { 1: 30, 2: 24, 3: 14, 4: 0 };
+function productScore(p) {
+  const grade = typeof p.nutriscore_grade === "string" ? p.nutriscore_grade.toLowerCase() : "";
+  const nova = [1, 2, 3, 4].includes(p.nova_group) ? p.nova_group : null;
+  const hasNutri = grade in NUTRI_POINTS;
+  const sellos = computeSellos(p).filter(s => s.aplica === true);
+  const known = computeSellos(p).filter(s => s.aplica !== null && s.id !== "edulcorantes").length;
+  if (!hasNutri && nova == null && known === 0) return { score: null, level: "nd", reasons: [], missing: ["Nutri-Score", "NOVA", "nutrientes"] };
+  const adds = extractAdditives(p);
+  const altos = adds.filter(a => a.riesgo === "alto").length, mod = adds.filter(a => a.riesgo === "moderado" || a.riesgo === "debate").length;
+  const nutriPts = hasNutri ? NUTRI_POINTS[grade] : 20;
+  const novaPts = nova != null ? NOVA_POINTS[nova] : 15;
+  const selloPts = Math.max(0, 20 - sellos.filter(s => s.id !== "edulcorantes").length * 5 - (sellos.some(s => s.id === "edulcorantes") ? 3 : 0));
+  const addPts = Math.max(0, 10 - altos * 5 - mod * 2);
+  const score = Math.round(nutriPts + novaPts + selloPts + addPts);
+  const reasons = [];
+  if (hasNutri) reasons.push("Nutri-Score " + grade.toUpperCase());
+  if (nova != null) reasons.push(["", "NOVA 1 · sin procesar", "NOVA 2 · ingrediente", "NOVA 3 · procesado", "NOVA 4 · ultraprocesado"][nova]);
+  if (sellos.length) reasons.push(sellos.length + (sellos.length === 1 ? " sello estimado" : " sellos estimados"));
+  if (altos) reasons.push(altos + (altos === 1 ? " aditivo de precaución alta" : " aditivos de precaución alta"));
+  const missing = [];
+  if (!hasNutri) missing.push("Nutri-Score");
+  if (nova == null) missing.push("NOVA");
+  return { score, level: score >= 70 ? "verde" : score >= 45 ? "amarillo" : "rojo", reasons, missing };
+}
+const LEVEL_TEXT = {
+  verde: { titulo: "Buena opción", desc: "Perfil nutricional y grado de procesamiento favorables." },
+  amarillo: { titulo: "Con moderación", desc: "Tiene puntos a vigilar. Consúmelo de vez en cuando." },
+  rojo: { titulo: "Limítalo", desc: "Varios indicadores desfavorables." },
+  nd: { titulo: "Datos insuficientes", desc: "Open Food Facts no tiene datos suficientes para calificarlo." }
+};
+
+/* Sanciones públicas asociadas a una marca/titular (coincidencia por nombre). */
+function normName(v) { return String(v || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9 ]+/g, " ").replace(/\s+/g, " ").trim(); }
+function sancionesFor(name) {
+  const t = " " + normName(name) + " ";
+  if (t.trim().length < 3) return [];
+  return SANCIONES.filter(s => s.empresas.some(e => t.includes(" " + e + " ")));
 }
 
 function companyScore(establecimientos, conteo) {
@@ -193,10 +279,95 @@ function companyScore(establecimientos, conteo) {
 }
 
 function scoreToRating(score, hasData) {
-  if (!hasData) return { cls:"rating-sin-datos", label:"SIN DATOS INVIMA", desc:"No se encontraron establecimientos ni registros asociados en datos abiertos." };
-  if (score >= 80) return { cls:"rating-favorable", label:"CONFIABLE", desc:"Conceptos sanitarios favorables y registros vigentes en el INVIMA." };
-  if (score >= 55) return { cls:"rating-condicionado", label:"OBSERVACIÓN", desc:"Hallazgos parciales o registros mixtos; conviene revisar el detalle." };
-  return { cls:"rating-desfavorable", label:"PRECAUCIÓN", desc:"Conceptos desfavorables o registros cancelados/vencidos predominantes." };
+  if (!hasData || score == null) return { cls:"rating-sin-datos", label:"SIN DATOS", desc:"No hay establecimientos ni registros asociados en datos abiertos." };
+  if (score >= 75) return { cls:"rating-favorable", label:"CONFIABLE", desc:"Conceptos sanitarios y registros vigentes favorables; sin alertas ni sanciones asociadas." };
+  if (score >= 50) return { cls:"rating-condicionado", label:"OBSERVACIÓN", desc:"Hay señales mixtas. Revisa el detalle antes de decidir." };
+  return { cls:"rating-desfavorable", label:"PRECAUCIÓN", desc:"Predominan señales desfavorables en las fuentes públicas." };
+}
+
+/* ---------- Empresas: relevancia, registros vigentes y puntaje v2 ---------- */
+const COMPANY_STOP = new Set(["sas","sa","bic","ltda","cia","y","de","la","el","los","las","del","en"]);
+function nameTokens(v) { return normName(v).split(" ").filter(t => t.length > 1 && !COMPANY_STOP.has(t)); }
+function tokensMatch(queryTokens, text) {
+  const words = normName(text).split(" ");
+  return queryTokens.length > 0 && queryTokens.every(t => words.some(w => w === t || (t.length >= 3 && w.startsWith(t))));
+}
+/* Establecimientos cuya razón social contiene TODAS las palabras buscadas; agrupados y ordenados por cercanía. */
+function relevantEstablishments(query, ests) {
+  const qt = nameTokens(query);
+  if (!qt.length) return [];
+  const groups = new Map();
+  const seen = new Set();
+  for (const e of ests || []) {
+    const name = e.razon_social || "";
+    if (!tokensMatch(qt, name)) continue;
+    const sig = [normName(name), e.nit || "", normName(e.linea_subcateggoria_de), normName(e.municipio), normName(e.estado_del_establecimiento)].join("|");
+    if (seen.has(sig)) continue;
+    seen.add(sig);
+    const key = normName(name);
+    if (!groups.has(key)) {
+      const words = key.split(" ");
+      groups.set(key, { nombre: name, items: [], rank: words[0] === qt[0] ? 0 : words.includes(qt[0]) ? 1 : 2 });
+    }
+    groups.get(key).items.push(e);
+  }
+  return [...groups.values()].sort((a, b) => a.rank - b.rank || b.items.length - a.items.length || a.nombre.localeCompare(b.nombre));
+}
+const regState = r => String(r.estadoregistro || "").toUpperCase();
+const regIsActive = r => regState(r).includes("VIGENTE");
+const regIsCancelled = r => /CANCEL|SUSPEND/.test(regState(r));
+const regKey = r => normName(r.titular) + "|" + normName(r.producto).slice(0, 48);
+/* Quita duplicados y los registros vencidos que fueron renovados (hay uno vigente con el mismo número o producto/titular). */
+function currentRegistros(rows) {
+  rows = Array.isArray(rows) ? rows.filter(r => r && typeof r === "object") : [];
+  const activeNumbers = new Set(), activeKeys = new Set();
+  for (const r of rows) if (regIsActive(r)) { if (r.rsynso) activeNumbers.add(String(r.rsynso).trim().toUpperCase()); activeKeys.add(regKey(r)); }
+  const seen = new Set(), actuales = [];
+  let renovados = 0;
+  for (const r of rows) {
+    const rs = String(r.rsynso || "").trim().toUpperCase();
+    const dup = [rs, regState(r), String(r.fechavencimiento || "").slice(0, 10), normName(r.producto)].join("|");
+    if (seen.has(dup)) continue;
+    seen.add(dup);
+    if (!regIsActive(r) && !regIsCancelled(r) && ((rs && activeNumbers.has(rs)) || activeKeys.has(regKey(r)))) { renovados++; continue; }
+    actuales.push(r);
+  }
+  const order = r => regIsActive(r) ? 0 : regIsCancelled(r) ? 2 : 1;
+  actuales.sort((a, b) => order(a) - order(b) || String(b.fechavencimiento || "").localeCompare(String(a.fechavencimiento || "")));
+  const vigentes = actuales.filter(regIsActive).length, cancelados = actuales.filter(regIsCancelled).length;
+  return { actuales, renovados, vigentes, cancelados, vencidos: actuales.length - vigentes - cancelados, total: actuales.length };
+}
+/* Registros relevantes para la búsqueda (titular o producto) y vigentes. */
+function relevantRegistros(query, rows) {
+  const qt = nameTokens(query);
+  return currentRegistros((rows || []).filter(r => tokensMatch(qt, r.titular || "") || tokensMatch(qt, r.producto || "")));
+}
+/* Puntaje v2 (0–100). Cada factor se explica; sin datos devuelve score null.
+   Base 50 · concepto sanitario ±30 · registros ±20 (+5 por volumen) · cancelados −5 c/u (máx. 15)
+   · alertas INVIMA que nombran a la empresa −6 c/u (máx. 18) · sanciones públicas −8 c/u (máx. 16). */
+function companyAssessment({ establecimientos = [], registros = null, alertas = [], sanciones = [] } = {}) {
+  const factors = [];
+  const concepts = establecimientos.map(e => String(e.concepto_sanitario_vigente || "").toUpperCase()).filter(Boolean);
+  const reg = registros && registros.total > 0 ? registros : null;
+  const hasData = concepts.length > 0 || Boolean(reg);
+  if (!hasData && !alertas.length && !sanciones.length) return { score: null, factors, hasData: false };
+  let score = 50;
+  if (concepts.length) {
+    const fav = concepts.filter(c => c.includes("FAVORABLE") && !c.includes("DESFAVORABLE") && !c.includes("CONDICIONAD")).length;
+    const des = concepts.filter(c => c.includes("DESFAVORABLE")).length;
+    const cond = concepts.filter(c => c.includes("CONDICIONAD") || c.includes("REQUERIMIENTO")).length;
+    const d = Math.round(Math.max(-30, Math.min(30, 30 * (fav - 1.5 * des - 0.5 * cond) / concepts.length)));
+    score += d; factors.push({ label: `Concepto sanitario (${fav} favorable, ${cond} condicionado, ${des} desfavorable)`, delta: d });
+  }
+  if (reg) {
+    const considered = reg.vigentes + reg.vencidos + reg.cancelados;
+    const d = Math.round(20 * (reg.vigentes / considered - 0.5) * 2) + Math.min(5, Math.floor(reg.vigentes / 10));
+    score += d; factors.push({ label: `Registros vigentes ${reg.vigentes} de ${considered}${reg.renovados ? ` (${reg.renovados} renovados no cuentan)` : ""}`, delta: d });
+    if (reg.cancelados) { const c = -Math.min(15, reg.cancelados * 5); score += c; factors.push({ label: `${reg.cancelados} registro(s) cancelado(s) o suspendido(s)`, delta: c }); }
+  }
+  if (alertas.length) { const d = -Math.min(18, alertas.length * 6); score += d; factors.push({ label: `${alertas.length} alerta(s) del INVIMA que nombran a la empresa`, delta: d }); }
+  if (sanciones.length) { const d = -Math.min(16, sanciones.length * 8); score += d; factors.push({ label: `${sanciones.length} antecedente(s) sancionatorio(s) público(s)`, delta: d }); }
+  return { score: Math.max(0, Math.min(100, Math.round(score))), factors, hasData: true };
 }
 
 /* ---------------- Reportes ciudadanos (localStorage) ---------------- */
@@ -241,7 +412,10 @@ function normalizeReport(rep) {
     id:typeof rep.id === 'string' && /^[a-z0-9-]{1,64}$/i.test(rep.id) ? rep.id : '',
     fecha:typeof rep.fecha === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(rep.fecha) ? rep.fecha : ''};
 }
+const ReportsState = reactive({ version: 0 });
 const Reports = {
+  subscribe(fn, node) { return watch(ReportsState, fn, node); },
+  _touch() { ReportsState.version++; },
   all() {
     try {
       const list = JSON.parse(localStorage.getItem(REPORTS_KEY) || "[]");
@@ -260,10 +434,12 @@ const Reports = {
     rep.fecha = new Date().toISOString().slice(0, 10);
     list.unshift(rep);
     localStorage.setItem(REPORTS_KEY, JSON.stringify(list));
+    Reports._touch();
     return rep;
   },
   remove(id) {
     localStorage.setItem(REPORTS_KEY, JSON.stringify(Reports.all().filter(r => r.id !== id)));
+    Reports._touch();
   },
   forCompany(name) {
     const t = cleanText(name, 120).toUpperCase();
@@ -280,7 +456,11 @@ const Reports = {
 };
 
 /* Comparador en memoria de sesión */
-const CompareStore = { a: null, b: null };
+const CompareStore = reactive({ a: null, b: null });
+const Catalog = reactive({ version: 0 });   // sube cuando llegan aditivos nuevos desde fuentes oficiales
+if (typeof window !== "undefined" && window.addEventListener) {
+  window.addEventListener("storage", e => { if (e.key === REPORTS_KEY) Reports._touch(); });
+}
 
 /* ---------------- Helpers de formato ---------------- */
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));

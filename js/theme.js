@@ -6,8 +6,13 @@
   let saved;
   try { saved = localStorage.getItem(key); } catch { /* Storage can be disabled. */ }
   let explicit = saved === 'light' || saved === 'dark';
+  const COLORS = { light: '#f6f7f4', dark: '#0e1411' };
   function apply(theme) {
     document.documentElement.dataset.theme = theme;
+    try {
+      const meta = typeof document.querySelector === 'function' && document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', COLORS[theme]);
+    } catch { /* Color bar is cosmetic. */ }
     const button = document.getElementById('themeToggle');
     if (button) {
       const label = theme === 'dark' ? 'Activar modo claro' : 'Activar modo oscuro';
