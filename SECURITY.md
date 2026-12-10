@@ -32,7 +32,7 @@ Revisión realizada sobre el código del repositorio (diciembre de 2026). Este d
 
 1. **Límite de solicitudes (rate limiting):** activar reglas en Vercel Firewall sobre `/api/*`. Esto no se puede hacer desde el código estático.
 2. **`style-src 'unsafe-inline'`:** se mantiene por los atributos `style` en algunas vistas. Mover esos estilos a clases permitiría quitarlo.
-3. **Dependencias:** ejecutar `npm audit` y mantener `cheerio` al día.
+3. **Dependencias:** `npm audit` reporta 4 avisos moderados en `css-what` (dependencia de `cheerio`) por selectores CSS anidados o maliciosos. La app solo usa selectores fijos escritos en el código, no selectores de usuarios, así que el riesgo es bajo; la única solución automática es bajar a `cheerio@0.22`, que es más antigua. Conviene revisar cuando haya una versión corregida.
 4. **Coincidencias por nombre** (sanciones y alertas por empresa) son pistas, no acusaciones; la interfaz lo indica.
 5. Los enlaces profundos de OFF (agregar/editar) y de la Rama Judicial no se verificaron; solo se usan las raíces oficiales.
 
