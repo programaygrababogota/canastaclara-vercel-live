@@ -1,5 +1,5 @@
 /* =========================================================
-   CanastaClara — router y arranque
+   CanastaClara — router y arranque SPA
    ========================================================= */
 "use strict";
 
