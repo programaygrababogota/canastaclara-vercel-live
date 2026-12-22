@@ -1,36 +1,689 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Manual · CanastaClara</title><script src="/js/theme.js"></script><link rel="stylesheet" href="/css/styles.css"><script src="/js/insights.js" defer></script><script defer src="/_vercel/insights/script.js"></script><base target="_blank">
-</head><body><main class="view manual"><a href="/" target="_self">← CanastaClara</a> <button id="themeToggle" class="theme-toggle" type="button">Tema</button>
-<h1>Manual de CanastaClara</h1>
-<p class="muted">Actualizado: diciembre de 2026. Herramienta informativa: no es una autoridad sanitaria ni reemplaza una consulta médica o legal.</p>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Manual · CanastaClara</title>
+<meta name="description" content="Guías paso a paso de CanastaClara: buscar, comparar, investigar aditivos, conocer empresas, ver alertas, reportar y contribuir.">
+<meta name="color-scheme" content="light dark">
+<script src="/js/theme.js"></script>
+<script src="/js/manual.js"></script>
+<link rel="stylesheet" href="/css/styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b6e43'/%3E%3Ccircle cx='13' cy='13' r='7' fill='none' stroke='white' stroke-width='2.5'/%3E%3Cline x1='18' y1='18' x2='26' y2='26' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="/js/insights.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <header class="topbar manual-top">
+    <div class="topbar-inner">
+      <a href="/" class="brand" aria-label="CanastaClara, inicio">
+        <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="13" cy="13" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="13" cy="13" r="2.2" fill="currentColor"/>
+          <line x1="18.5" y1="18.5" x2="27" y2="27" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-name">Canasta<em>Clara</em></span>
+        <span class="brand-tag">Manual</span>
+      </a>
+      <button id="themeToggle" class="theme-toggle" type="button">Tema</button>
+    </div>
+  </header>
+  <main class="view manual">
+    <div class="manual-home" id="guias">
+      <h1 class="page-title" tabindex="-1">Manual de CanastaClara</h1>
+      <p class="page-sub">Cruza productos de Open Food Facts con registros públicos del INVIMA para mostrar, por producto: un semáforo de 0 a 100, sellos de advertencia estimados, aditivos, registros sanitarios y antecedentes públicos de la empresa.</p>
+      <p class="muted">Actualizado: 21 de diciembre de 2026. Herramienta informativa: no es una autoridad sanitaria ni reemplaza una consulta médica o legal.</p>
 
-<h2>Qué hace</h2>
-<p>Cruza productos de Open Food Facts con registros públicos del INVIMA para mostrar, por producto: un semáforo de 0 a 100, sellos de advertencia estimados, aditivos, registros sanitarios y antecedentes públicos de la empresa.</p>
+      <section aria-labelledby="galeria">
+        <h2 id="galeria">¿Qué quieres hacer?</h2>
+        <p class="muted">Elige una guía. Se abre en vista única, con los pasos numerados y un desplegable para cada caso. Con <b>Salir</b> o la tecla Esc vuelves aquí.</p>
+        <ul class="g-grid">
+        <li><a class="g-card" href="#buscar" data-guide="buscar">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect class="l" x="20" y="12" width="120" height="16" rx="8"/><rect class="b" x="112" y="15" width="25" height="10" rx="5"/><rect class="f" x="20" y="38" width="36" height="42" rx="3"/><circle class="ok" cx="29" cy="71" r="4"/><rect class="m" x="37" y="68" width="14" height="5" rx="2"/><rect class="f" x="62" y="38" width="36" height="42" rx="3"/><circle class="wa" cx="71" cy="71" r="4"/><rect class="m" x="79" y="68" width="14" height="5" rx="2"/><rect class="f" x="104" y="38" width="36" height="42" rx="3"/><circle class="ba" cx="113" cy="71" r="4"/><rect class="m" x="121" y="68" width="14" height="5" rx="2"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">A</span>Buscar un producto</span>
+          <span class="g-desc">Encuentra un alimento y lee su ficha: semáforo, sellos, aditivos, registros y empresa.</span>
+          <span class="g-meta">7 pasos</span>
+        </a></li>
+        <li><a class="g-card" href="#comparar" data-guide="comparar">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect class="f" x="20" y="12" width="54" height="68" rx="3"/><rect class="f" x="86" y="12" width="54" height="68" rx="3"/><rect class="ok" x="28" y="20" width="38" height="9" rx="4"/><rect class="wa" x="94" y="20" width="38" height="9" rx="4"/><rect class="m" x="28" y="38" width="22" height="5" rx="2"/><rect class="m" x="94" y="38" width="36" height="5" rx="2"/><rect class="m" x="28" y="50" width="30" height="5" rx="2"/><rect class="m" x="94" y="50" width="18" height="5" rx="2"/><rect class="m" x="28" y="62" width="14" height="5" rx="2"/><rect class="m" x="94" y="62" width="30" height="5" rx="2"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">B</span>Comparar productos</span>
+          <span class="g-desc">Pon dos alimentos lado a lado y revisa cuál tiene mejor puntaje, nutriente por nutriente.</span>
+          <span class="g-meta">5 pasos</span>
+        </a></li>
+        <li><a class="g-card" href="#aditivos" data-guide="aditivos">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path class="k" d="M62 26l20-12 20 12v24L82 62 62 50z"/><path class="k" d="M102 26l18-10M62 50l-18 10M82 62v18"/><circle class="b" cx="122" cy="15" r="5"/><circle class="b" cx="42" cy="61" r="5"/><circle class="b" cx="82" cy="80" r="5"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">C</span>Investigar un aditivo</span>
+          <span class="g-desc">Averigua qué es un aditivo o ingrediente y llega a los estudios y evaluaciones originales.</span>
+          <span class="g-meta">6 pasos</span>
+        </a></li>
+        <li><a class="g-card" href="#empresas" data-guide="empresas">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect class="f" x="30" y="34" width="50" height="46" rx="2"/><rect class="f" x="80" y="18" width="46" height="62" rx="2"/><rect class="m" x="38" y="44" width="7" height="7" rx="1"/><rect class="m" x="38" y="58" width="7" height="7" rx="1"/><rect class="m" x="52" y="44" width="7" height="7" rx="1"/><rect class="m" x="52" y="58" width="7" height="7" rx="1"/><rect class="m" x="66" y="44" width="7" height="7" rx="1"/><rect class="m" x="66" y="58" width="7" height="7" rx="1"/><rect class="m" x="88" y="28" width="7" height="7" rx="1"/><rect class="m" x="88" y="42" width="7" height="7" rx="1"/><rect class="m" x="88" y="56" width="7" height="7" rx="1"/><rect class="m" x="101" y="28" width="7" height="7" rx="1"/><rect class="m" x="101" y="42" width="7" height="7" rx="1"/><rect class="m" x="101" y="56" width="7" height="7" rx="1"/><rect class="m" x="114" y="28" width="7" height="7" rx="1"/><rect class="m" x="114" y="42" width="7" height="7" rx="1"/><rect class="m" x="114" y="56" width="7" height="7" rx="1"/><circle class="b" cx="124" cy="22" r="11"/><path class="w" d="M119 22l4 4 7-8"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">D</span>Conocer una empresa</span>
+          <span class="g-desc">Consulta conceptos sanitarios, registros INVIMA, alertas y sanciones de quien fabrica el producto.</span>
+          <span class="g-meta">6 pasos</span>
+        </a></li>
+        <li><a class="g-card" href="#noticias" data-guide="noticias">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect class="f" x="20" y="12" width="120" height="12" rx="3"/><rect class="ba" x="24" y="15" width="20" height="6" rx="2"/><rect class="m" x="50" y="16" width="60" height="4" rx="2"/><rect class="f" x="20" y="32" width="120" height="13" rx="3"/><circle class="ba" cx="28" cy="38.5" r="3"/><rect class="m" x="36" y="36.5" width="80" height="4" rx="2"/><rect class="f" x="20" y="49" width="120" height="13" rx="3"/><circle class="wa" cx="28" cy="55.5" r="3"/><rect class="m" x="36" y="53.5" width="92" height="4" rx="2"/><rect class="f" x="20" y="66" width="120" height="13" rx="3"/><circle class="in" cx="28" cy="72.5" r="3"/><rect class="m" x="36" y="70.5" width="66" height="4" rx="2"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">E</span>Ver noticias y alertas</span>
+          <span class="g-desc">Entérate de retiros y alertas del INVIMA, publicaciones de la EFSA y normas vigentes.</span>
+          <span class="g-meta">5 pasos</span>
+        </a></li>
+        <li><a class="g-card" href="#reportar" data-guide="reportar">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect class="f" x="42" y="8" width="76" height="74" rx="4"/><path class="ba" d="M80 16l11 19H69z"/><rect class="m" x="52" y="43" width="56" height="5" rx="2"/><rect class="m" x="52" y="53" width="42" height="5" rx="2"/><rect class="b" x="52" y="66" width="30" height="10" rx="5"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">F</span>Reportar un hallazgo</span>
+          <span class="g-desc">Guarda lo que encontraste y prepara una queja para el INVIMA o la SIC.</span>
+          <span class="g-meta">7 pasos</span>
+        </a></li>
+        <li><a class="g-card" href="#contribuir" data-guide="contribuir">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><rect class="f" x="26" y="22" width="46" height="56" rx="4"/><path class="k" d="M34 34v26"/><path class="k" d="M39 34v26"/><path class="k" d="M43 34v26"/><path class="k" d="M50 34v26"/><path class="k" d="M54 34v26"/><path class="k" d="M60 34v26"/><path class="k" d="M64 34v26"/><rect class="m" x="34" y="65" width="30" height="4" rx="2"/><path class="k a" d="M80 50h26m-9-9l9 9-9 9"/><ellipse class="f" cx="126" cy="34" rx="15" ry="6"/><path class="f" d="M111 34v30c0 3 7 6 15 6s15-3 15-6V34"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">G</span>Contribuir a Open Food Facts</span>
+          <span class="g-desc">Agrega un producto que falta o completa sus datos para que aparezca en la búsqueda.</span>
+          <span class="g-meta">7 pasos</span>
+        </a></li>
+        <li><a class="g-card" href="#guia" data-guide="guia">
+          <svg class="g-thumb" viewBox="0 0 160 90" aria-hidden="true" focusable="false"><path class="ba" d="M40 66a40 40 0 0 1 12-28l12 12a23 23 0 0 0-7 16z"/><path class="wa" d="M55 35a40 40 0 0 1 50 0L94 48a23 23 0 0 0-28 0z"/><path class="ok" d="M108 38a40 40 0 0 1 12 28h-17a23 23 0 0 0-7-16z"/><path class="k t" d="M80 66l18-20"/><circle class="tx" cx="80" cy="66" r="5"/></svg>
+          <span class="g-title"><span class="g-letter" aria-hidden="true">H</span>Entender los resultados</span>
+          <span class="g-desc">Conoce cómo se calculan el semáforo, los sellos y la calificación de empresas.</span>
+          <span class="g-meta">6 pasos</span>
+        </a></li>
+        </ul>
+        <details class="guide-map"><summary>Ver el mapa general de uso</summary>
+          <a class="map-fit" href="/img/manual/mapa.svg" target="_blank" rel="noopener"><img src="/img/manual/mapa.svg" alt="Mapa general: desde el inicio se elige una de las ocho rutas, de la A a la H, y al terminar se puede hacer otra consulta o salir." loading="lazy"><span>Abrir el mapa en tamaño completo ↗</span></a>
+        </details>
+      </section>
 
-<h2>Cómo se calcula</h2>
-<ul>
-<li><b>Semáforo (0–100):</b> Nutri-Score 40, NOVA 30, ausencia de sellos 20, ausencia de aditivos de precaución 10. Verde desde 70, amarillo de 45 a 69, rojo por debajo de 45. Si falta un dato se avisa.</li>
-<li><b>Sellos:</b> Resolución 2492 de 2022 corregida por la 254 de 2023. Azúcares, grasas saturadas y trans, por porcentaje de la energía; sodio por mg/kcal o por 100 g o ml; edulcorantes si hay alguno. Se usan azúcares totales porque Open Food Facts no separa los libres. El sello oficial lo define el fabricante.</li>
-<li><b>Empresas:</b> puntaje 0–100 que parte de 50 y combina conceptos sanitarios, registros INVIMA vigentes (los vencidos ya renovados no cuentan), registros cancelados, alertas del INVIMA que nombran a la empresa y sanciones públicas con fuente. Se asocia por nombre y puede no corresponder; cada ficha explica el puntaje. Los procesos judiciales no se consultan automáticamente.</li>
-<li><b>Investigación:</b> cada aditivo enlaza a PubMed, Europe PMC, ScienceDirect, Crossref, EFSA y otras fuentes; el código E y el nombre científico son intercambiables.</li>
-<li><b>Aditivos:</b> la clasificación de precaución es editorial. Las referencias de EFSA, UE y Colombia indican su procedencia: no son una aprobación conjunta.</li>
-</ul>
+      <section class="caps" aria-labelledby="resumen">
+        <h2 id="resumen">Resumen de capacidades</h2>
+        <p class="muted">Qué hace cada función y con qué criterios. Desde cada punto puedes abrir la función o ir a sus pasos.</p>
 
-<h2>Uso</h2>
-<ul>
-<li><b>Buscar:</b> por nombre, marca o código. “Solo Colombia” significa que Open Food Facts lo registra como vendido allí. Los filtros de Nutri-Score y NOVA se aplican sobre la página cargada.</li>
-<li><b>Comparar:</b> elige dos productos; el contador del menú se actualiza al instante.</li>
-<li><b>Noticias:</b> EFSA e INVIMA, actualizadas cada 15 minutos con caché del servidor. Las fuentes que fallan se marcan como pendientes, no como “sin alertas”.</li>
-<li><b>Aditivos:</b> el catálogo local se completa con referencias de EFSA cuando están disponibles.</li>
-</ul>
+        <h3>Cómo se calcula</h3>
+        <ul>
+          <li><p><b>Semáforo (0–100):</b> Nutri-Score 40, NOVA 30, ausencia de sellos 20, ausencia de aditivos de precaución 10. Verde desde 70, amarillo de 45 a 69, rojo por debajo de 45. Si falta un dato se avisa.</p><p class="cap-links"><a href="/#/guia" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#guia-2">Ver los pasos</a></p></li>
+          <li><p><b>Sellos:</b> Resolución 2492 de 2022 corregida por la 254 de 2023. Azúcares, grasas saturadas y trans, por porcentaje de la energía; sodio por mg/kcal o por 100 g o ml; edulcorantes si hay alguno. Se usan azúcares totales porque Open Food Facts no separa los libres. El sello oficial lo define el fabricante.</p><p class="cap-links"><a href="/#/guia" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#guia-3">Ver los pasos y la norma</a></p></li>
+          <li><p><b>Empresas:</b> puntaje 0–100 que parte de 50 y combina conceptos sanitarios, registros INVIMA vigentes (los vencidos ya renovados no cuentan), registros cancelados, alertas del INVIMA que nombran a la empresa y sanciones públicas con fuente. Se asocia por nombre y puede no corresponder; cada ficha explica el puntaje. Los procesos judiciales no se consultan automáticamente.</p><p class="cap-links"><a href="/#/empresas" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#empresas">Ver los pasos</a></p></li>
+          <li><p><b>Investigación:</b> cada aditivo enlaza a PubMed, Europe PMC, ScienceDirect, Crossref, EFSA y otras fuentes; el código E y el nombre científico son intercambiables.</p><p class="cap-links"><a href="/#/investigar" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#aditivos-5">Ver los pasos</a></p></li>
+          <li><p><b>Aditivos:</b> la clasificación de precaución es editorial. Las referencias de EFSA, UE y Colombia indican su procedencia: no son una aprobación conjunta.</p><p class="cap-links"><a href="/#/componentes" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#aditivos">Ver los pasos</a></p></li>
+        </ul>
 
-<h2>Reportes y Open Food Facts</h2>
-<p><b>Reportar:</b> elige qué encontraste y la página arma una queja sin marcado, correos ni teléfonos, lista para copiar y pegar en el formulario PQRSDF del INVIMA o en la SIC. CanastaClara no la envía por ti.</p>
-<p>Los reportes (producto, empresa, tipo, gravedad, evidencia opcional) se guardan solo en este navegador, hasta 100. Puedes exportarlos en JSON. Para denuncias formales usa el INVIMA o la SIC.</p>
-<p>“Contribuir a Open Food Facts” prepara los datos (código de barras validado, nombre, marca, ingredientes) para que los pegues en Open Food Facts con tu cuenta, y abre <a href="https://world.openfoodfacts.org/">https://world.openfoodfacts.org/</a> en otra pestaña, donde inicias sesión con tu propia cuenta. CanastaClara no comparte ni transfiere automáticamente los reportes locales y no pide credenciales de Open Food Facts.</p>
+        <h3>Uso</h3>
+        <ul>
+          <li><p><b>Buscar:</b> por nombre, marca o código. “Solo Colombia” significa que Open Food Facts lo registra como vendido allí. Los filtros de Nutri-Score y NOVA se aplican sobre la página cargada.</p><p class="cap-links"><a href="/#/buscar" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#buscar">Ver los pasos</a></p></li>
+          <li><p><b>Comparar:</b> elige dos productos; el contador del menú se actualiza al instante.</p><p class="cap-links"><a href="/#/comparar" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#comparar">Ver los pasos</a></p></li>
+          <li><p><b>Noticias:</b> EFSA e INVIMA, actualizadas cada 15 minutos con caché del servidor. Las fuentes que fallan se marcan como pendientes, no como “sin alertas”.</p><p class="cap-links"><a href="/#/noticias" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#noticias">Ver los pasos</a></p></li>
+          <li><p><b>Aditivos:</b> el catálogo local se completa con referencias de EFSA cuando están disponibles.</p><p class="cap-links"><a href="/#/componentes" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#aditivos-2">Ver los pasos</a></p></li>
+        </ul>
 
-<h2>Privacidad y seguridad</h2>
-<p>No hay cuentas. El tema y los reportes viven en tu navegador. Speed Insights usa URL sin consulta ni fragmento. Los datos remotos se tratan como no confiables: texto escapado, destinos fijos y límites de tamaño y tiempo.</p>
+        <h3>Reportes y Open Food Facts</h3>
+        <ul>
+          <li><p><b>Reportar:</b> elige qué encontraste y la página arma una queja sin marcado, correos ni teléfonos, lista para copiar y pegar en el formulario PQRSDF del INVIMA o en la SIC. CanastaClara no la envía por ti.</p><p class="cap-links"><a href="/#/reportar" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#reportar">Ver los pasos</a></p></li>
+          <li><p><b>Tus reportes:</b> los datos (producto, empresa, tipo, gravedad, evidencia opcional) se guardan solo en este navegador, hasta 100. Puedes exportarlos en JSON. Para denuncias formales usa el INVIMA o la SIC.</p><p class="cap-links"><a href="/#/reportar" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#reportar-6">Ver los pasos</a></p></li>
+          <li><p><b>Contribuir a Open Food Facts:</b> prepara los datos (código de barras validado, nombre, marca, ingredientes) para que los pegues en Open Food Facts con tu cuenta, y abre <a href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">https://world.openfoodfacts.org/</a> en otra pestaña, donde inicias sesión con tu propia cuenta. CanastaClara no comparte ni transfiere automáticamente los reportes locales y no pide credenciales de Open Food Facts.</p><p class="cap-links"><a href="/#/reportar?off=1" target="_blank" rel="noopener">Abrir en la app ↗</a><a href="#contribuir">Ver los pasos</a></p></li>
+        </ul>
 
-<h2>Mantenimiento</h2>
-<p>Raíz de despliegue: la carpeta del proyecto. Funciones en <code>/api</code>. Pruebas: <code>npm test</code> (o <code>node --test tests/*.test.cjs</code>). Si cambian los esquemas de INVIMA o EFSA, actualiza los analizadores y verifica en una vista previa móvil y de escritorio.</p>
-</main></body></html>
+        <h3>Privacidad y seguridad</h3>
+        <p>No hay cuentas. El tema y los reportes viven en tu navegador. Speed Insights usa URL sin consulta ni fragmento. Los datos remotos se tratan como no confiables: texto escapado, destinos fijos y límites de tamaño y tiempo.</p>
+
+        <h3>Mantenimiento</h3>
+        <p>Raíz de despliegue: la carpeta del proyecto. Funciones en <code>/api</code>. Pruebas: <code>npm test</code> (o <code>node --test tests/*.test.cjs</code>). Si cambian los esquemas de INVIMA o EFSA, actualiza los analizadores y verifica en una vista previa móvil y de escritorio.</p>
+      </section>
+    </div>
+
+    <div class="guides">
+
+    <article class="guide" id="buscar" aria-labelledby="buscar-t">
+      <div class="guide-bar">
+        <span class="guide-where">A · Buscar un producto</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">A</span>
+        <div><h2 id="buscar-t" tabindex="-1">Buscar un producto</h2><p>Encuentra un alimento y lee su ficha: semáforo, sellos, aditivos, registros y empresa.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> el nombre, la marca o el número del código de barras del producto.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/buscar" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="buscar-1">
+          <h3>Abre el buscador</h3>
+          <p>En el menú superior pulsa <b class="ui">Buscar</b>. También puedes escribir directamente en la caja de la página de inicio.</p>
+          <details class="case"><summary><span class="case-q">Si usas un celular y no ves el menú</span></summary><ol><li>Toca el botón de tres líneas, arriba a la derecha.</li><li>En la lista que se despliega, toca <b class="ui">Buscar</b>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si no tienes un producto en mente</span></summary><ol><li>Entra a la <a href="/#/" target="_blank" rel="noopener">página de inicio</a>.</li><li>Toca una de las categorías que aparecen debajo de la caja, por ejemplo <b class="ui">Golosinas</b>, <b class="ui">Leches</b> o <b class="ui">Gaseosas</b>.</li><li>La lista de esa categoría se abre de inmediato. Continúa en el <a href="#buscar-3">paso 3</a>.</li></ol></details>
+        </li>
+        <li class="gstep" id="buscar-2">
+          <h3>Escribe qué buscas y pulsa Buscar</h3>
+          <p>Escribe en la caja el nombre, la marca o el número del código de barras y pulsa el botón <b class="ui">Buscar</b>.</p>
+          <details class="case"><summary><span class="case-q">Si vas a usar el código de barras</span></summary><ol><li>Digita solo los números impresos bajo las barras, sin espacios ni guiones. Deben ser entre 8 y 13 dígitos.</li><li>Pulsa <b class="ui">Buscar</b>. Si el producto existe en Open Food Facts, su ficha se abre directamente: continúa en el <a href="#buscar-5">paso 5</a>.</li><li>Si no existe, la app busca el número como texto y lo habitual es que muestre <b class="ui">Sin resultados</b>. Revisa los casos del <a href="#buscar-3">paso 3</a>.</li></ol><p class="field-hint">La app no lee el código con la cámara: hay que digitarlo.</p></details>
+          <details class="case"><summary><span class="case-q">Si vas a usar el nombre o la marca</span></summary><ol><li>Escribe dos o tres palabras que identifiquen el producto, por ejemplo «papas limón» o «leche entera».</li><li>Pulsa <b class="ui">Buscar</b> y continúa en el paso 3.</li></ol></details>
+        </li>
+        <li class="gstep" id="buscar-3">
+          <h3>Revisa la lista de resultados</h3>
+          <p>Cada tarjeta muestra la foto, el nombre, la marca, el puntaje del semáforo y el Nutri-Score. Encima de la lista se indica cuántos productos hay en la página y cuántos en total. Toca la tarjeta del producto que buscas.</p>
+          <details class="case"><summary><span class="case-q">Si no aparece ningún resultado</span><span class="case-tag loop">Repite</span></summary><ol><li>Comprueba la ortografía y prueba con menos palabras.</li><li>Toca el filtro <b class="ui">Solo Colombia</b> para desactivarlo: así se incluyen productos que Open Food Facts no registra como vendidos en el país.</li><li>Vuelve al <a href="#buscar-2">paso 2</a> con el nuevo término.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si el producto definitivamente no está</span><span class="case-tag ruta">Otra guía</span></summary><ol><li>Baja hasta el recuadro <b class="ui">¿No encuentras tu producto?</b>.</li><li>Pulsa <b class="ui">Preparar datos</b>.</li><li>Sigue la guía <a href="#contribuir">G · Contribuir a Open Food Facts</a> para que el producto quede registrado.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si hay demasiados resultados</span></summary><p>Usa los filtros del <a href="#buscar-4">paso 4</a>, o pasa de página con <b class="ui">Siguiente →</b> y <b class="ui">← Anterior</b>, al final de la lista.</p></details>
+          <details class="case"><summary><span class="case-q">Si aparece «Open Food Facts no respondió»</span><span class="case-tag loop">Repite</span></summary><ol><li>Es una falla temporal de la fuente. Espera unos segundos.</li><li>Recarga la página para repetir la consulta.</li></ol><p class="field-hint">Al recargar se vacía el comparador. Los reportes guardados se conservan.</p></details>
+          <details class="case"><summary><span class="case-q">Si no quieres seguir buscando</span><span class="case-tag fin">Final</span></summary><p>La consulta termina aquí, sin resultados. Que un producto no aparezca no indica que sea ilegal o inseguro: solo que nadie lo ha registrado en la base.</p></details>
+        </li>
+        <li class="gstep" id="buscar-4">
+          <h3>Acota la lista con los filtros (opcional)</h3>
+          <p>Los filtros están entre la caja de búsqueda y los resultados. Un toque los activa y otro los desactiva.</p>
+          <details class="case"><summary><span class="case-q">Para ver solo productos vendidos en Colombia</span></summary><p>Deja activo <b class="ui">Solo Colombia</b>. Viene encendido por defecto.</p></details>
+          <details class="case"><summary><span class="case-q">Para filtrar por calidad nutricional</span></summary><p>Toca una letra, de <b class="ui">Nutri A</b> a <b class="ui">Nutri E</b>. La A es la calificación más favorable y la E, la menos favorable.</p></details>
+          <details class="case"><summary><span class="case-q">Para filtrar por grado de procesamiento</span></summary><ol><li>Toca <b class="ui">Ultraprocesados</b> para ver el grupo NOVA 4.</li><li>Toca <b class="ui">Naturales</b> para ver el grupo NOVA 1.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si el filtro deja la lista vacía</span><span class="case-tag loop">Repite</span></summary><ol><li>Los filtros de Nutri-Score y NOVA actúan solo sobre la página cargada, no sobre todo el catálogo.</li><li>Toca de nuevo el filtro para quitarlo, o pasa a la página siguiente.</li><li>Vuelve al <a href="#buscar-3">paso 3</a>.</li></ol></details>
+        </li>
+        <li class="gstep" id="buscar-5">
+          <h3>Lee la ficha de arriba hacia abajo</h3>
+          <p>La ficha presenta, en este orden: datos del producto, semáforo, sellos de advertencia estimados y secciones desplegables con el detalle.</p>
+          <details class="case"><summary><span class="case-q">Cómo leer el semáforo</span></summary><ol><li><b>Verde, 70 o más:</b> <b class="ui">Buena opción</b>.</li><li><b>Amarillo, de 45 a 69:</b> <b class="ui">Con moderación</b>.</li><li><b>Rojo, menos de 45:</b> <b class="ui">Limítalo</b>.</li><li><b>Gris:</b> <b class="ui">Datos insuficientes</b>. La base no tiene información para calificarlo.</li></ol><p class="field-hint">El cálculo completo está en la guía <a href="#guia">H · Entender los resultados</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Cómo leer los sellos</span></summary><ol><li>Cada octágono negro señala un exceso estimado según la Resolución 2492 de 2022.</li><li>Si no se estima ninguno, la app lo dice de forma expresa.</li><li>Compara siempre con el empaque: el sello oficial lo define el fabricante.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Qué hay en cada desplegable</span></summary><ol><li><b class="ui">Nutrientes por 100 g o ml</b>: tabla con el valor y el nivel de cada nutriente.</li><li><b class="ui">Aditivos</b>: los declarados, con color según el grado de precaución.</li><li><b class="ui">Ingredientes</b>: la lista de la etiqueta. Cada ingrediente se puede tocar para investigar.</li><li><b class="ui">Evidencia: Unión Europea y Colombia</b>: referencias oficiales de los aditivos.</li><li><b class="ui">Registros sanitarios INVIMA</b>: registros vigentes que coinciden con la marca.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si un dato aparece con una raya «—»</span></summary><p>Open Food Facts no tiene ese dato. No significa que el valor sea cero.</p></details>
+          <details class="case"><summary><span class="case-q">Si dice «Producto no encontrado»</span><span class="case-tag loop">Repite</span></summary><ol><li>Comprueba que el código esté completo.</li><li>Pulsa <b class="ui">← Volver a buscar</b> y repite el <a href="#buscar-2">paso 2</a> con el nombre.</li></ol></details>
+        </li>
+        <li class="gstep" id="buscar-6">
+          <h3>Profundiza en lo que te llamó la atención</h3>
+          <p>Desde la ficha puedes pasar a otras funciones sin volver a escribir los datos.</p>
+          <details class="case"><summary><span class="case-q">Si quieres saber qué es un aditivo</span><span class="case-tag ruta">Otra guía</span></summary><ol><li>Abre el desplegable <b class="ui">Aditivos</b>.</li><li>Toca el nombre del aditivo.</li><li>Sigue la guía <a href="#aditivos-3">C · Investigar un aditivo, paso 3</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si quieres conocer a la empresa</span><span class="case-tag ruta">Otra guía</span></summary><ol><li>Baja hasta el panel <b class="ui">Empresa</b>.</li><li>Pulsa <b class="ui">Ver ficha completa</b>.</li><li>Sigue la guía <a href="#empresas-4">D · Conocer una empresa, paso 4</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si notaste una irregularidad</span><span class="case-tag ruta">Otra guía</span></summary><ol><li>Pulsa <b class="ui">Reportar</b>, junto a la foto. El producto, la marca y el código quedan escritos en el formulario.</li><li>Sigue la guía <a href="#reportar-2">F · Reportar un hallazgo, paso 2</a>.</li></ol></details>
+        </li>
+        <li class="gstep" id="buscar-7">
+          <h3>Decide</h3>
+          <p>Con el semáforo, los sellos y el detalle a la vista, toma tu decisión.</p>
+          <details class="case"><summary><span class="case-q">Si el resultado te parece aceptable</span><span class="case-tag fin">Final</span></summary><p>La consulta termina: puedes comprar el producto con información.</p></details>
+          <details class="case"><summary><span class="case-q">Si antes quieres verificar la ficha original</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>En la ficha pulsa <b class="ui">Ver ficha original en Open Food Facts</b>, debajo de los botones <b class="ui">Comparar</b> y <b class="ui">Reportar</b>.</li><li>La ficha original se abre en otra pestaña. Compárala con el empaque.</li><li>Si un dato está mal, puedes corregirlo con la guía <a href="#contribuir">G · Contribuir a Open Food Facts</a>.</li><li>Cierra esa pestaña para volver a CanastaClara.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si quieres compararlo con otro producto</span><span class="case-tag ruta">Otra guía</span></summary><ol><li>Pulsa <b class="ui">Comparar</b> en la ficha. Aparece el aviso <b class="ui">Guardado. Elige otro producto</b>.</li><li>Sigue la guía <a href="#comparar">B · Comparar productos</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si prefieres buscar una alternativa</span><span class="case-tag loop">Repite</span></summary><ol><li>Pulsa <b class="ui">← Buscar</b>, arriba de la ficha.</li><li>Vuelve al <a href="#buscar-2">paso 2</a> y escribe otra marca o un producto similar.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si el resultado no te convence</span><span class="case-tag fin">Final</span></summary><p>La consulta termina: decides no comprarlo.</p></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>Compras el producto con información</li><li>Decides no comprarlo</li><li>No hay resultados</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/buscar.svg" target="_blank" rel="noopener"><img src="/img/manual/buscar.svg" alt="Diagrama de flujo de la ruta A: buscar un producto. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <span></span>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <a class="btn btn-ghost" href="#comparar">B · Comparar productos →</a>
+      </nav>
+    </article>
+
+    <article class="guide" id="comparar" aria-labelledby="comparar-t">
+      <div class="guide-bar">
+        <span class="guide-where">B · Comparar productos</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">B</span>
+        <div><h2 id="comparar-t" tabindex="-1">Comparar productos</h2><p>Pon dos alimentos lado a lado y revisa cuál tiene mejor puntaje, nutriente por nutriente.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> dos productos de la misma clase, para que la comparación tenga sentido.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/comparar" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="comparar-1">
+          <h3>Lleva el primer producto al comparador</h3>
+          <p>Hay dos formas de hacerlo. Elige la que te resulte más cómoda.</p>
+          <details class="case"><summary><span class="case-q">Si estás en la ficha de un producto</span></summary><ol><li>Pulsa <b class="ui">Comparar</b>. Aparece el aviso <b class="ui">Guardado. Elige otro producto</b> y el contador del menú marca 1.</li><li>Abre la ficha del segundo producto y pulsa <b class="ui">Comparar</b>. La app te lleva al comparador con los dos cargados.</li><li>Continúa en el <a href="#comparar-3">paso 3</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si empiezas desde el menú</span></summary><ol><li>Pulsa <b class="ui">Comparar</b> en el menú.</li><li>En el primer espacio, escribe el nombre o el código y pulsa <b class="ui">Buscar</b>.</li><li>Aparecen hasta cinco opciones. Toca la correcta.</li></ol></details>
+        </li>
+        <li class="gstep" id="comparar-2">
+          <h3>Completa el segundo espacio</h3>
+          <p>Repite la búsqueda en el espacio vacío. La tabla aparece en cuanto hay dos productos.</p>
+          <details class="case"><summary><span class="case-q">Si dice «Selecciona dos productos para ver la comparación»</span><span class="case-tag loop">Repite</span></summary><p>Falta un producto. Busca el que falta en el espacio vacío.</p></details>
+          <details class="case"><summary><span class="case-q">Si la búsqueda dice «Sin resultados»</span><span class="case-tag loop">Repite</span></summary><ol><li>Escribe menos palabras o usa el código de barras.</li><li>Si tampoco aparece, busca el producto con la guía <a href="#buscar-2">A · Buscar un producto, paso 2</a> y envíalo desde su ficha.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si ya había dos productos y envías un tercero</span></summary><p>El tercero reemplaza al segundo. El primero se mantiene.</p></details>
+          <details class="case"><summary><span class="case-q">Si el comparador aparece vacío</span></summary><p>La selección dura mientras la pestaña está abierta. Al recargarla o cerrarla hay que elegir de nuevo los productos.</p></details>
+        </li>
+        <li class="gstep" id="comparar-3">
+          <h3>Lee el veredicto</h3>
+          <p>Arriba verás el semáforo de cada producto. El de mayor puntaje lleva la etiqueta <b class="ui">Mejor opción</b>.</p>
+          <details class="case"><summary><span class="case-q">Si ninguno tiene la etiqueta</span></summary><p>Los dos obtuvieron el mismo puntaje, o a uno le faltan datos para calcularlo. Decide con la tabla del paso siguiente.</p></details>
+          <details class="case"><summary><span class="case-q">Si el ganador está en amarillo o rojo</span></summary><p>«Mejor opción» quiere decir mejor que el otro, no que sea recomendable. Mira también el color del semáforo.</p></details>
+        </li>
+        <li class="gstep" id="comparar-4">
+          <h3>Revisa la tabla fila por fila</h3>
+          <p>La tabla muestra sellos estimados, aditivos, grupo NOVA y los nutrientes por 100 g o ml. En cada nutriente, la etiqueta <b class="ui">mejor</b> señala el valor más favorable.</p>
+          <details class="case"><summary><span class="case-q">Si una casilla muestra «—»</span></summary><p>El dato no está registrado. Esa fila no se puede comparar y no equivale a cero.</p></details>
+          <details class="case"><summary><span class="case-q">Si quieres ver los aditivos de cada uno</span></summary><ol><li>Debajo de la tabla están los desplegables <b class="ui">Aditivos del 1.º</b> y <b class="ui">Aditivos del 2.º</b>.</li><li>Toca un aditivo para abrir su explicación. Consulta la guía <a href="#aditivos-3">C, paso 3</a>.</li></ol></details>
+        </li>
+        <li class="gstep" id="comparar-5">
+          <h3>Decide o cambia un producto</h3>
+          <p>Si el resultado resuelve tu duda, la comparación termina aquí. Si no, tienes estas opciones.</p>
+          <details class="case"><summary><span class="case-q">Si el resultado te convence</span><span class="case-tag fin">Final</span></summary><p>Eliges el producto con mejor resultado.</p></details>
+          <details class="case"><summary><span class="case-q">Si quieres revisar la ficha del ganador</span><span class="case-tag ruta">Otra guía</span></summary><p>Búscalo por su nombre o código con la guía <a href="#buscar-2">A · Buscar un producto</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si quieres probar con otro producto</span><span class="case-tag loop">Repite</span></summary><ol><li>Pulsa <b class="ui">Quitar</b> en el que vas a cambiar.</li><li>Vuelve al <a href="#comparar-2">paso 2</a> y busca el nuevo.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si no entiendes cómo se obtuvo el puntaje</span><span class="case-tag ruta">Otra guía</span></summary><p>Pulsa <b class="ui">Cómo se calcula</b>, debajo de la tabla, o lee la guía <a href="#guia">H · Entender los resultados</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si no quieres comparar más</span><span class="case-tag fin">Final</span></summary><p>Decides con la información que ya tienes.</p></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>Eliges el mejor de los dos</li><li>Decides sin comparar más</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/comparar.svg" target="_blank" rel="noopener"><img src="/img/manual/comparar.svg" alt="Diagrama de flujo de la ruta B: comparar productos. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <a class="btn btn-ghost" href="#buscar">← A · Buscar un producto</a>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <a class="btn btn-ghost" href="#aditivos">C · Investigar un aditivo →</a>
+      </nav>
+    </article>
+
+    <article class="guide" id="aditivos" aria-labelledby="aditivos-t">
+      <div class="guide-bar">
+        <span class="guide-where">C · Investigar un aditivo</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">C</span>
+        <div><h2 id="aditivos-t" tabindex="-1">Investigar un aditivo</h2><p>Averigua qué es un aditivo o ingrediente y llega a los estudios y evaluaciones originales.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> el código E (por ejemplo, E211) o el nombre del ingrediente.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/componentes" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="aditivos-1">
+          <h3>Llega al aditivo</h3>
+          <p>Puedes partir de un producto o del catálogo.</p>
+          <details class="case"><summary><span class="case-q">Si lo viste en la ficha de un producto</span></summary><ol><li>En la ficha, abre el desplegable <b class="ui">Aditivos</b>.</li><li>Toca el aditivo. Su explicación se abre directamente: continúa en el <a href="#aditivos-3">paso 3</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si solo tienes el código o el nombre</span></summary><p>Pulsa <b class="ui">Aditivos</b> en el menú y continúa en el paso 2.</p></details>
+        </li>
+        <li class="gstep" id="aditivos-2">
+          <h3>Búscalo en el catálogo</h3>
+          <p>Escribe el código o el nombre en la caja. La lista se reduce mientras escribes. Toca la tarjeta del aditivo.</p>
+          <details class="case"><summary><span class="case-q">Si quieres explorar por grado de precaución</span></summary><ol><li>Toca <b class="ui">Alta precaución</b>, <b class="ui">Moderado</b>, <b class="ui">En debate</b> o <b class="ui">Bajo</b>.</li><li>Toca <b class="ui">Todos</b> para volver a la lista completa.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si dice «Sin coincidencias»</span><span class="case-tag loop">Repite</span></summary><ol><li>Prueba con el otro dato: si escribiste el nombre, usa el código E, o al revés.</li><li>Comprueba que ningún filtro de precaución esté activo.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si es un ingrediente sin código E</span></summary><p>Pulsa <b class="ui">Investigar otro ingrediente</b>, al final de la lista, y continúa en el <a href="#aditivos-5">paso 5</a>.</p></details>
+        </li>
+        <li class="gstep" id="aditivos-3">
+          <h3>Lee la explicación</h3>
+          <p>Verás el nombre, la función en el alimento, el grado de precaución y el marco que aplica en la Unión Europea y en Colombia.</p>
+          <details class="case"><summary><span class="case-q">Cómo interpretar el grado de precaución</span></summary><ol><li>Es una clasificación editorial de CanastaClara, no del INVIMA ni de la EFSA.</li><li>Indica cuánta atención merece el aditivo, no que el producto sea dañino. Para eso harían falta la dosis y las condiciones de uso.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si dice «Sin referencia oficial específica verificada»</span></summary><p>No se encontró una evaluación puntual en las fuentes consultadas. No equivale a que el aditivo sea seguro ni a que sea riesgoso. Revisa los estudios del paso 4.</p></details>
+        </li>
+        <li class="gstep" id="aditivos-4">
+          <h3>Revisa los estudios</h3>
+          <p>En <b class="ui">Estudios y evaluaciones</b> aparecen las referencias de la EFSA, la literatura con DOI y los documentos colombianos. Cada título enlaza a la publicación original.</p>
+          <details class="case"><summary><span class="case-q">Si hay estudios en la lista</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Lee el título, la revista y el año.</li><li>Toca el título para abrir la publicación en otra pestaña.</li><li>Al terminar, cierra esa pestaña para volver.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si no hay estudios en la lista</span></summary><p>La consulta automática es limitada: que no haya coincidencias no significa que no exista evidencia. Pasa al <a href="#aditivos-6">paso 6</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si dice «No se pudo completar la consulta de investigación»</span><span class="case-tag loop">Repite</span></summary><ol><li>Es una falla temporal. Recarga la página en unos segundos.</li><li>Mientras tanto puedes usar los enlaces del <a href="#aditivos-6">paso 6</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si buscas las normas generales</span></summary><p>Abre el desplegable <b class="ui">Marcos generales</b>.</p></details>
+        </li>
+        <li class="gstep" id="aditivos-5">
+          <h3>Investiga un ingrediente que no está en el catálogo</h3>
+          <p>En la página <a href="/#/investigar" target="_blank" rel="noopener">Evidencia por ingrediente</a> escribe al menos dos letras del ingrediente, por ejemplo «ácido cítrico», y pulsa <b class="ui">Consultar</b>.</p>
+          <details class="case"><summary><span class="case-q">Si vienes de la ficha de un producto</span></summary><p>Abre el desplegable <b class="ui">Ingredientes</b> y toca uno. La consulta se hace sola, sin escribir nada.</p></details>
+        </li>
+        <li class="gstep" id="aditivos-6">
+          <h3>Amplía en las fuentes externas (opcional)</h3>
+          <p>En <b class="ui">Buscar en otras fuentes</b> hay enlaces que ya llevan escrito el nombre del componente cuando la fuente lo permite. Se abren en otra pestaña.</p>
+          <details class="case"><summary><span class="case-q">Qué fuente usar según lo que necesitas</span><span class="case-tag ext">Sitio externo</span></summary><ol><li><b>Evaluaciones oficiales:</b> <b class="ui">EFSA Journal</b> y <b class="ui">EFSA OpenFoodTox</b>.</li><li><b>Artículos científicos:</b> <b class="ui">PubMed</b>, <b class="ui">Europe PMC</b>, <b class="ui">ScienceDirect</b> y <b class="ui">Crossref · DOI</b>.</li><li><b>Datos químicos:</b> <b class="ui">PubChem</b>.</li><li><b>Colombia:</b> <b class="ui">INVIMA · Sala Especializada</b>.</li><li><b>Usos autorizados en la Unión Europea:</b> <b class="ui">Base de aditivos UE</b>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si encontraste lo que buscabas</span><span class="case-tag fin">Final</span></summary><p>Si es para un trabajo académico, cita la publicación original y su DOI, no la página de CanastaClara.</p></details>
+          <details class="case"><summary><span class="case-q">Si quieres investigar otro ingrediente</span><span class="case-tag loop">Repite</span></summary><p>Vuelve al <a href="#aditivos-2">paso 2</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si quieres volver al producto</span><span class="case-tag ruta">Otra guía</span></summary><p>Usa el botón Atrás del navegador hasta la ficha, o búscalo de nuevo con la guía <a href="#buscar-2">A</a>.</p></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>Entiendes qué es el componente</li><li>Tienes la fuente original para citarla</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/aditivos.svg" target="_blank" rel="noopener"><img src="/img/manual/aditivos.svg" alt="Diagrama de flujo de la ruta C: investigar un aditivo. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <a class="btn btn-ghost" href="#comparar">← B · Comparar productos</a>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <a class="btn btn-ghost" href="#empresas">D · Conocer una empresa →</a>
+      </nav>
+    </article>
+
+    <article class="guide" id="empresas" aria-labelledby="empresas-t">
+      <div class="guide-bar">
+        <span class="guide-where">D · Conocer una empresa</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">D</span>
+        <div><h2 id="empresas-t" tabindex="-1">Conocer una empresa</h2><p>Consulta conceptos sanitarios, registros INVIMA, alertas y sanciones de quien fabrica el producto.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> la marca o la razón social. El nombre del fabricante suele estar en la parte de atrás del empaque.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/empresas" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="empresas-1">
+          <h3>Abre la sección Empresas</h3>
+          <p>Pulsa <b class="ui">Empresas</b> en el menú.</p>
+          <details class="case"><summary><span class="case-q">Si estás en la ficha de un producto</span></summary><ol><li>Baja hasta el panel <b class="ui">Empresa</b>.</li><li>Pulsa <b class="ui">Ver ficha completa</b>. La búsqueda se hace sola: continúa en el <a href="#empresas-3">paso 3</a>.</li></ol></details>
+        </li>
+        <li class="gstep" id="empresas-2">
+          <h3>Escribe el nombre y pulsa Buscar</h3>
+          <p>Escribe la razón social o la marca y pulsa <b class="ui">Buscar</b>.</p>
+          <details class="case"><summary><span class="case-q">Si no sabes cuál es la razón social</span></summary><ol><li>Búscala en el empaque, junto a «Fabricado por» o «Titular».</li><li>Si no la encuentras, empieza por la marca.</li></ol></details>
+        </li>
+        <li class="gstep" id="empresas-3">
+          <h3>Comprueba que sea la empresa correcta</h3>
+          <p>Cada tarjeta muestra el nombre, el NIT, el municipio y el número de establecimientos. Contrástalos con el empaque: la búsqueda es por nombre y puede traer empresas parecidas.</p>
+          <details class="case"><summary><span class="case-q">Si dice «Sin coincidencias»</span><span class="case-tag loop">Repite</span></summary><ol><li>Quita palabras como S.A.S. o Ltda., o prueba con la marca en lugar de la razón social.</li><li>Vuelve al <a href="#empresas-2">paso 2</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si ya probaste otros nombres y no aparece</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Consulta el <a href="https://www.rues.org.co/" target="_blank" rel="noopener noreferrer">RUES ↗</a>, el registro mercantil, para confirmar que la empresa existe y cuál es su nombre legal.</li><li>Vuelve a CanastaClara y busca ese nombre exacto.</li></ol><p class="field-hint">Si tampoco aparece así, la consulta termina sin datos sanitarios. No es prueba de una irregularidad.</p></details>
+          <details class="case"><summary><span class="case-q">Si hay demasiadas empresas</span><span class="case-tag loop">Repite</span></summary><p>Se muestran las ocho primeras. Agrega otra palabra del nombre y pulsa <b class="ui">Buscar</b>.</p></details>
+          <details class="case"><summary><span class="case-q">Si dice «datos.gov.co no respondió»</span><span class="case-tag loop">Repite</span></summary><p>La fuente oficial está caída por un momento. Espera y pulsa <b class="ui">Buscar</b> otra vez.</p></details>
+        </li>
+        <li class="gstep" id="empresas-4">
+          <h3>Lee la calificación</h3>
+          <p>Cada empresa recibe un puntaje de 0 a 100 a partir de datos públicos.</p>
+          <details class="case"><summary><span class="case-q">Qué significa cada nivel</span></summary><ol><li><b class="ui">CONFIABLE</b>, 75 o más: señales favorables.</li><li><b class="ui">OBSERVACIÓN</b>, de 50 a 74: señales mixtas.</li><li><b class="ui">PRECAUCIÓN</b>, menos de 50: predominan las señales desfavorables.</li><li><b class="ui">SIN DATOS</b>: no hay información asociada a ese nombre.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si quieres saber de dónde sale el puntaje</span></summary><p>Abre <b class="ui">Por qué este puntaje</b>. Verás cada factor con los puntos que suma o resta. Todas las empresas parten de 50.</p></details>
+        </li>
+        <li class="gstep" id="empresas-5">
+          <h3>Revisa el detalle</h3>
+          <p>Abre los desplegables que necesites.</p>
+          <details class="case"><summary><span class="case-q">Registros sanitarios</span></summary><ol><li>Abre <b class="ui">Registros INVIMA vigentes</b>.</li><li>Busca el producto y compara el número de registro con el del empaque.</li><li>Mira la fecha de vencimiento.</li></ol><p class="field-hint">Un registro vencido que ya fue renovado no se muestra ni resta puntos.</p></details>
+          <details class="case"><summary><span class="case-q">Plantas y sedes</span></summary><p>Abre <b class="ui">Establecimientos</b> para ver el estado y el concepto sanitario de cada uno.</p></details>
+          <details class="case"><summary><span class="case-q">Alertas y sanciones</span></summary><p>Si las hay, aparecen antes de los desplegables, con enlace a la fuente. Lee la alerta completa: se asocia por el nombre y puede referirse a otro producto o a otro lote.</p></details>
+        </li>
+        <li class="gstep" id="empresas-6">
+          <h3>Verifica y decide</h3>
+          <p>La calificación es un indicador automático. Antes de sacar una conclusión negativa, confírmala en la fuente oficial.</p>
+          <details class="case"><summary><span class="case-q">Si los antecedentes son favorables</span><span class="case-tag fin">Final</span></summary><p>La consulta termina: tienes elementos para confiar en la empresa.</p></details>
+          <details class="case"><summary><span class="case-q">Si hay antecedentes negativos y quieres confirmarlos</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Abre <b class="ui">Dónde verificar más</b>.</li><li>Entra a la fuente que corresponda: <b class="ui">Alertas sanitarias INVIMA</b>, <b class="ui">SIC · Protección al consumidor</b> o <b class="ui">Rama Judicial · Consulta de procesos</b>.</li><li>Busca allí la razón social o el NIT.</li><li>Vuelve a CanastaClara y elige uno de los casos siguientes.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si la fuente oficial no confirma el antecedente</span><span class="case-tag fin">Final</span></summary><p>Prevalece la fuente oficial. La coincidencia pudo ser solo de nombre.</p></details>
+          <details class="case"><summary><span class="case-q">Si se confirma y prefieres otra empresa</span><span class="case-tag ruta">Otra guía</span></summary><p>Busca un producto de otra marca con la guía <a href="#buscar-2">A · Buscar un producto</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si quieres reportar algo que encontraste</span><span class="case-tag ruta">Otra guía</span></summary><ol><li>Pulsa <b class="ui">Reportar</b> en la tarjeta. El nombre de la empresa queda escrito.</li><li>Sigue la guía <a href="#reportar-2">F · Reportar un hallazgo, paso 2</a>.</li></ol></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>Confías en la empresa</li><li>Prefieres otra empresa</li><li>No hay datos sanitarios</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/empresas.svg" target="_blank" rel="noopener"><img src="/img/manual/empresas.svg" alt="Diagrama de flujo de la ruta D: conocer una empresa. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <a class="btn btn-ghost" href="#aditivos">← C · Investigar un aditivo</a>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <a class="btn btn-ghost" href="#noticias">E · Ver noticias y alertas →</a>
+      </nav>
+    </article>
+
+    <article class="guide" id="noticias" aria-labelledby="noticias-t">
+      <div class="guide-bar">
+        <span class="guide-where">E · Ver noticias y alertas</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">E</span>
+        <div><h2 id="noticias-t" tabindex="-1">Ver noticias y alertas</h2><p>Entérate de retiros y alertas del INVIMA, publicaciones de la EFSA y normas vigentes.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> nada. Conviene tener a mano el lote del producto si buscas una alerta concreta.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/noticias" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="noticias-1">
+          <h3>Abre las noticias</h3>
+          <p>Pulsa <b class="ui">Noticias</b> en el menú o toca un titular de la cinta que está bajo el menú.</p>
+          <details class="case"><summary><span class="case-q">Si la cinta se mueve muy rápido</span></summary><p>Pulsa <b class="ui">Pausa</b>, en el extremo derecho. También se detiene al poner el cursor encima.</p></details>
+          <details class="case"><summary><span class="case-q">Si tocaste un titular de la cinta</span><span class="case-tag ext">Sitio externo</span></summary><p>Los titulares abren la publicación original en otra pestaña. Ciérrala para volver a la app.</p></details>
+        </li>
+        <li class="gstep" id="noticias-2">
+          <h3>Espera a que carguen los titulares</h3>
+          <p>Primero aparece <b class="ui">Consultando fuentes oficiales…</b>. Luego verás la fecha y hora de la consulta.</p>
+          <details class="case"><summary><span class="case-q">Si dice «Actualización pendiente»</span><span class="case-tag loop">Repite</span></summary><ol><li>Esa fuente no respondió. No significa que no haya alertas.</li><li>Deja la página abierta: se vuelve a consultar cada 15 minutos.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si dice «No se pudieron actualizar noticias»</span><span class="case-tag loop">Repite</span></summary><ol><li>Recarga la página.</li><li>Si persiste, entra a los portales en <b class="ui">Dónde verificar</b>, más abajo en la misma página.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si no puedes esperar</span><span class="case-tag fin">Final</span></summary><p>Consulta más tarde o entra a las <a href="https://www.invima.gov.co/alertas-sanitarias" target="_blank" rel="noopener noreferrer">alertas sanitarias del INVIMA ↗</a>.</p></details>
+        </li>
+        <li class="gstep" id="noticias-3">
+          <h3>Lee los titulares</h3>
+          <p>Las alertas del INVIMA van primero y después las publicaciones de la EFSA. Cada una tiene fecha, región y resumen.</p>
+          <details class="case"><summary><span class="case-q">Si quieres ver más de los que aparecen</span></summary><p>Se muestran hasta diez por fuente. Pulsa <b class="ui">Fuente completa</b> para abrir el listado oficial.</p></details>
+        </li>
+        <li class="gstep" id="noticias-4">
+          <h3>Actúa si una alerta te afecta</h3>
+          <p>Fíjate en si nombra un producto que tienes en casa o que compras.</p>
+          <details class="case"><summary><span class="case-q">Si la alerta menciona un producto que consumes</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Toca el titular para abrir la publicación original.</li><li>Anota el nombre exacto, el lote y el registro sanitario afectados.</li><li>Compáralos con tu empaque.</li><li>Si coinciden, no lo consumas y sigue las indicaciones de la publicación.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si quieres ver la ficha de ese producto</span><span class="case-tag ruta">Otra guía</span></summary><p>Busca su nombre con la guía <a href="#buscar-2">A · Buscar un producto</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si encontraste a la venta un lote retirado</span><span class="case-tag ruta">Otra guía</span></summary><p>Repórtalo con la guía <a href="#reportar">F · Reportar un hallazgo</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si ninguna te afecta</span><span class="case-tag fin">Final</span></summary><p>La consulta termina: quedas informado.</p></details>
+        </li>
+        <li class="gstep" id="noticias-5">
+          <h3>Consulta normas y sanciones (opcional)</h3>
+          <p>En la misma página, debajo de los titulares, están <b class="ui">Normas clave</b> y <b class="ui">Sanciones públicas destacadas</b>.</p>
+          <details class="case"><summary><span class="case-q">Si necesitas leer una norma</span><span class="case-tag ext">Sitio externo</span></summary><p>Toca su nombre en <b class="ui">Normas clave</b>. Se abre el texto oficial en otra pestaña.</p></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>Quedas informado</li><li>Actúas frente a una alerta</li><li>Consultas más tarde</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/noticias.svg" target="_blank" rel="noopener"><img src="/img/manual/noticias.svg" alt="Diagrama de flujo de la ruta E: ver noticias y alertas. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <a class="btn btn-ghost" href="#empresas">← D · Conocer una empresa</a>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <a class="btn btn-ghost" href="#reportar">F · Reportar un hallazgo →</a>
+      </nav>
+    </article>
+
+    <article class="guide" id="reportar" aria-labelledby="reportar-t">
+      <div class="guide-bar">
+        <span class="guide-where">F · Reportar un hallazgo</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">F</span>
+        <div><h2 id="reportar-t" tabindex="-1">Reportar un hallazgo</h2><p>Guarda lo que encontraste y prepara una queja para el INVIMA o la SIC.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> el producto o fotos del empaque, el lote y el lugar donde lo viste.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/reportar" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="reportar-1">
+          <h3>Abre Reportar</h3>
+          <p>Pulsa <b class="ui">Reportar</b> en el menú.</p>
+          <details class="case"><summary><span class="case-q">Si vienes de la ficha de un producto o de una empresa</span></summary><p>Pulsa <b class="ui">Reportar</b> allí mismo. Los datos que ya se conocen quedan escritos en el formulario.</p></details>
+          <details class="case"><summary><span class="case-q">Si el producto te causó malestar</span></summary><ol><li>Busca atención médica primero. El reporte puede esperar.</li><li>Conserva el empaque y la factura.</li></ol></details>
+        </li>
+        <li class="gstep" id="reportar-2">
+          <h3>Elige qué encontraste</h3>
+          <p>Toca la tarjeta que mejor describa el caso. La app ajusta el tipo y la gravedad, te indica qué adjuntar y prepara la queja para la entidad competente.</p>
+          <details class="case"><summary><span class="case-q">Si es: <b class="ui">Sin registro sanitario</b></span></summary><p><b>Cuándo elegirla:</b> El empaque no muestra RS, RSA, NSO ni PSA.</p><p><b>Qué reunir:</b></p><ul><li>Foto del empaque completo</li><li>Foto del lugar donde debería ir el registro</li><li>Código de barras y lote</li></ul><p><b>Dónde se presenta la queja:</b> INVIMA.</p></details>
+          <details class="case"><summary><span class="case-q">Si es: <b class="ui">Etiqueta engañosa</b></span></summary><p><b>Cuándo elegirla:</b> Lo que dice el frente no coincide con la tabla o los ingredientes.</p><p><b>Qué reunir:</b></p><ul><li>Foto del frente y de la tabla nutricional</li><li>Frase exacta que te parece engañosa</li><li>Precio y comercio</li></ul><p><b>Dónde se presenta la queja:</b> SIC o INVIMA.</p></details>
+          <details class="case"><summary><span class="case-q">Si es: <b class="ui">Sellos incorrectos</b></span></summary><p><b>Cuándo elegirla:</b> Falta un sello o aparece uno que no corresponde (Res. 2492/2022).</p><p><b>Qué reunir:</b></p><ul><li>Foto del frente</li><li>Foto de la tabla nutricional</li><li>Código de barras</li></ul><p><b>Dónde se presenta la queja:</b> INVIMA.</p></details>
+          <details class="case"><summary><span class="case-q">Si es: <b class="ui">Vencido o en mal estado</b></span></summary><p><b>Cuándo elegirla:</b> Se vende vencido, abierto, hinchado o con olor extraño. Si sentiste malestar, busca atención médica.</p><p><b>Qué reunir:</b></p><ul><li>Foto de la fecha y el lote</li><li>Foto del estado del producto</li><li>Conserva el empaque y la factura</li></ul><p><b>Dónde se presenta la queja:</b> INVIMA.</p></details>
+          <details class="case"><summary><span class="case-q">Si es: <b class="ui">Publicidad a menores</b></span></summary><p><b>Cuándo elegirla:</b> Personajes, regalos o mensajes dirigidos a niños para productos con sellos.</p><p><b>Qué reunir:</b></p><ul><li>Captura o foto del anuncio</li><li>Fecha y medio donde lo viste</li><li>Producto y marca</li></ul><p><b>Dónde se presenta la queja:</b> SIC.</p></details>
+          <details class="case"><summary><span class="case-q">Si es: <b class="ui">Otro hallazgo</b></span></summary><p><b>Cuándo elegirla:</b> Cualquier otra situación que quieras dejar registrada.</p><p><b>Qué reunir:</b></p><ul><li>Describe qué viste y dónde</li><li>Adjunta evidencia pública si la tienes</li></ul><p><b>Dónde se presenta la queja:</b> INVIMA o SIC.</p></details>
+        </li>
+        <li class="gstep" id="reportar-3">
+          <h3>Completa el formulario</h3>
+          <p>En <b class="ui">2 · Cuéntanos</b> escribe el producto y la marca o empresa, que son obligatorios. Confirma el tipo y la gravedad, y describe qué viste y dónde.</p>
+          <details class="case"><summary><span class="case-q">Si tienes el código, el lote, la fecha o una foto publicada</span></summary><ol><li>Abre <b class="ui">Más datos (opcional)</b>.</li><li>Completa los campos que conozcas.</li><li>En la evidencia pega un enlace que empiece por https://. La app guarda el enlace, no la foto.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Qué no debes escribir</span></summary><p>No incluyas nombres de personas, cédulas, teléfonos ni correos. Si escribes un correo o un teléfono, la queja lo reemplaza por un aviso de omisión.</p></details>
+        </li>
+        <li class="gstep" id="reportar-4">
+          <h3>Guarda el reporte</h3>
+          <p>Pulsa <b class="ui">Guardar en este navegador</b>. Aparece el aviso <b class="ui">Guardado en este navegador</b>.</p>
+          <details class="case"><summary><span class="case-q">Si el navegador marca un campo o aparece un error</span><span class="case-tag loop">Repite</span></summary><ol><li>Revisa que el producto y la empresa no estén vacíos.</li><li>El código de barras debe tener 8, 12, 13 o 14 dígitos y ser válido.</li><li>La fecha no puede ser futura.</li><li>El enlace debe empezar por https://.</li><li>Corrige y vuelve a pulsar <b class="ui">Guardar en este navegador</b>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si llegaste al máximo de 100 reportes</span><span class="case-tag loop">Repite</span></summary><ol><li>Pulsa <b class="ui">Exportar JSON</b> para conservar una copia.</li><li>Elimina los que ya no necesites y guarda de nuevo.</li></ol></details>
+        </li>
+        <li class="gstep" id="reportar-5">
+          <h3>Presenta la queja formal (opcional)</h3>
+          <p>Guardar el reporte no avisa a ninguna autoridad. Si quieres que investiguen, usa el texto de <b class="ui">3 · Queja lista para enviar</b>.</p>
+          <details class="case"><summary><span class="case-q">Si la entidad es el INVIMA</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Pulsa <b class="ui">Copiar texto</b>.</li><li>Pulsa <b class="ui">Formulario PQRSDF del INVIMA</b>. Se abre en otra pestaña.</li><li>Completa tus datos en el formulario oficial, pega el texto y adjunta las fotos.</li><li>Guarda el número de radicado y vuelve a CanastaClara.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si la entidad es la SIC</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Pulsa <b class="ui">Copiar texto</b>.</li><li>Pulsa <b class="ui">SIC · Protección al consumidor</b>. Se abre en otra pestaña.</li><li>Sigue las instrucciones del portal, pega el texto y adjunta las pruebas.</li><li>Guarda el número de radicado y vuelve a CanastaClara.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si dice «No se pudo copiar»</span></summary><p>Selecciona el texto del recuadro con el cursor y cópialo manualmente.</p></details>
+          <details class="case"><summary><span class="case-q">Si no quieres presentar una queja</span></summary><p>Omite este paso. El reporte queda guardado solo para ti.</p></details>
+        </li>
+        <li class="gstep" id="reportar-6">
+          <h3>Administra tus reportes</h3>
+          <p>Están al final de la página, en <b class="ui">Tus reportes</b>.</p>
+          <details class="case"><summary><span class="case-q">Para preparar la queja de un reporte anterior</span></summary><ol><li>Pulsa <b class="ui">preparar queja</b> en ese reporte. El texto se carga en la parte de arriba.</li><li>Continúa en el <a href="#reportar-5">paso 5</a>.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Para conservar una copia</span></summary><p>Pulsa <b class="ui">Exportar JSON</b>. Se descarga un archivo con todos tus reportes.</p><p class="field-hint">Hazlo antes de borrar los datos del navegador o de cambiar de equipo: los reportes no están en ningún servidor.</p></details>
+          <details class="case"><summary><span class="case-q">Para borrar uno</span></summary><p>Pulsa <b class="ui">eliminar</b>. No hay forma de recuperarlo.</p></details>
+        </li>
+        <li class="gstep" id="reportar-7">
+          <h3>Termina o continúa</h3>
+          <p>El hallazgo quedó registrado.</p>
+          <details class="case"><summary><span class="case-q">Si el producto falta o está incompleto en Open Food Facts</span><span class="case-tag ruta">Otra guía</span></summary><p>Sigue la guía <a href="#contribuir">G · Contribuir a Open Food Facts</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si tienes otro hallazgo</span><span class="case-tag loop">Repite</span></summary><p>Vuelve al <a href="#reportar-2">paso 2</a> y cambia los datos del formulario.</p></details>
+          <details class="case"><summary><span class="case-q">Si ya terminaste</span><span class="case-tag fin">Final</span></summary><p>Cierra la página. El reporte se conserva en este navegador.</p></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>Hallazgo guardado en tu navegador</li><li>Queja presentada ante la entidad</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/reportar.svg" target="_blank" rel="noopener"><img src="/img/manual/reportar.svg" alt="Diagrama de flujo de la ruta F: reportar un hallazgo. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <a class="btn btn-ghost" href="#noticias">← E · Ver noticias y alertas</a>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <a class="btn btn-ghost" href="#contribuir">G · Contribuir a Open Food Facts →</a>
+      </nav>
+    </article>
+
+    <article class="guide" id="contribuir" aria-labelledby="contribuir-t">
+      <div class="guide-bar">
+        <span class="guide-where">G · Contribuir a Open Food Facts</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">G</span>
+        <div><h2 id="contribuir-t" tabindex="-1">Contribuir a Open Food Facts</h2><p>Agrega un producto que falta o completa sus datos para que aparezca en la búsqueda.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> el empaque a la vista y, si puedes, una cuenta en Open Food Facts.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/reportar?off=1" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="contribuir-1">
+          <h3>Abre el panel de contribución</h3>
+          <p>Está en la página Reportar, en la sección <b class="ui">Contribuir a Open Food Facts</b>.</p>
+          <details class="case"><summary><span class="case-q">Si acabas de buscar y no hubo resultados</span></summary><p>En <b class="ui">¿No encuentras tu producto?</b> pulsa <b class="ui">Preparar datos</b>. Lo que buscaste queda escrito como nombre.</p></details>
+          <details class="case"><summary><span class="case-q">Si empiezas desde el menú</span></summary><p>Pulsa <b class="ui">Reportar</b> y baja hasta el panel.</p></details>
+        </li>
+        <li class="gstep" id="contribuir-2">
+          <h3>Completa los datos del empaque</h3>
+          <p>Escribe el código de barras, el nombre, la marca, la cantidad y los ingredientes, tal como aparecen en la etiqueta. El texto para copiar se arma mientras escribes.</p>
+          <details class="case"><summary><span class="case-q">Si dice «El código de barras no es válido»</span><span class="case-tag loop">Repite</span></summary><ol><li>Compara cada número con el empaque: falta un dígito o hay uno cambiado.</li><li>Corrige el campo. El aviso desaparece solo.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si dice «Indica al menos el nombre o el código de barras»</span><span class="case-tag loop">Repite</span></summary><p>Completa uno de los dos campos. Lo mejor es escribir ambos.</p></details>
+        </li>
+        <li class="gstep" id="contribuir-3">
+          <h3>Copia los datos</h3>
+          <p>Pulsa <b class="ui">Copiar datos</b>. Aparece el aviso <b class="ui">Datos copiados</b>.</p>
+          <details class="case"><summary><span class="case-q">Si el botón está desactivado</span></summary><p>Hay un error en los campos. Revisa el mensaje del recuadro y vuelve al <a href="#contribuir-2">paso 2</a>.</p></details>
+        </li>
+        <li class="gstep" id="contribuir-4">
+          <h3>Abre Open Food Facts</h3>
+          <p>El sitio se abre en otra pestaña. CanastaClara no ve tu usuario ni tu contraseña.</p>
+          <details class="case"><summary><span class="case-q">Si escribiste un código de barras válido</span><span class="case-tag ext">Sitio externo</span></summary><p>Pulsa <b class="ui">Ver o editar este producto</b>. Llegas a la página de ese código.</p></details>
+          <details class="case"><summary><span class="case-q">Si no tienes el código</span><span class="case-tag ext">Sitio externo</span></summary><p>Pulsa <b class="ui">Abrir Open Food Facts</b> y busca el producto por su nombre antes de crearlo, para no duplicarlo.</p></details>
+        </li>
+        <li class="gstep" id="contribuir-5">
+          <h3>Inicia sesión</h3>
+          <p>Hazlo en el sitio de Open Food Facts.</p>
+          <details class="case"><summary><span class="case-q">Si ya tienes cuenta</span><span class="case-tag ext">Sitio externo</span></summary><p>Entra con tu usuario y contraseña.</p></details>
+          <details class="case"><summary><span class="case-q">Si no tienes cuenta</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Crea una en Open Food Facts con tu correo.</li><li>Inicia sesión.</li></ol></details>
+        </li>
+        <li class="gstep" id="contribuir-6">
+          <h3>Agrega o corrige el producto</h3>
+          <p>Pega cada dato en el campo correspondiente del formulario de Open Food Facts.</p>
+          <details class="case"><summary><span class="case-q">Si el producto no existe</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Crea la ficha con el código de barras.</li><li>Pega nombre, marca, cantidad e ingredientes.</li><li>Indica Colombia como país de venta: así aparecerá con el filtro <b class="ui">Solo Colombia</b>.</li><li>Si puedes, agrega fotos del frente, los ingredientes y la tabla nutricional.</li><li>Guarda los cambios.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si el producto existe, pero está incompleto</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Edita la ficha y completa solo lo que falta.</li><li>La tabla nutricional es el dato más útil: sin ella no se calculan los sellos.</li><li>Guarda los cambios.</li></ol></details>
+        </li>
+        <li class="gstep" id="contribuir-7">
+          <h3>Comprueba el resultado</h3>
+          <p>Vuelve a CanastaClara y busca el producto por su código de barras.</p>
+          <details class="case"><summary><span class="case-q">Si ya aparece</span><span class="case-tag ruta">Otra guía</span></summary><p>Consulta su ficha con la guía <a href="#buscar-5">A · Buscar un producto, paso 5</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si todavía no aparece</span><span class="case-tag loop">Repite</span></summary><p>La actualización puede tardar. Inténtalo más tarde y repite este paso.</p></details>
+          <details class="case"><summary><span class="case-q">Si prefieres no esperar</span><span class="case-tag fin">Final</span></summary><p>Tu contribución ya quedó hecha y aparecerá cuando la base se actualice.</p></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>El producto aparece en la búsqueda</li><li>La contribución queda hecha</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/contribuir.svg" target="_blank" rel="noopener"><img src="/img/manual/contribuir.svg" alt="Diagrama de flujo de la ruta G: contribuir a open food facts. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <a class="btn btn-ghost" href="#reportar">← F · Reportar un hallazgo</a>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <a class="btn btn-ghost" href="#guia">H · Entender los resultados →</a>
+      </nav>
+    </article>
+
+    <article class="guide" id="guia" aria-labelledby="guia-t">
+      <div class="guide-bar">
+        <span class="guide-where">H · Entender los resultados</span>
+        <a class="btn btn-ghost btn-sm guide-exit" href="#guias" data-exit><span aria-hidden="true">✕</span> Salir</a>
+      </div>
+      <header class="guide-head">
+        <span class="g-letter" aria-hidden="true">H</span>
+        <div><h2 id="guia-t" tabindex="-1">Entender los resultados</h2><p>Conoce cómo se calculan el semáforo, los sellos y la calificación de empresas.</p></div>
+      </header>
+      <p class="guide-need"><b>Ten a mano:</b> nada. Son unos minutos de lectura.</p>
+      <div class="guide-actions">
+        <a class="btn btn-primary" href="/#/guia" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
+        <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
+      </div>
+      <p class="legend-cases"><span><b class="case-tag loop">Repite</b>vuelves a un paso</span> <span><b class="case-tag ext">Sitio externo</b>otra pestaña, y regresas</span> <span><b class="case-tag ruta">Otra guía</b>continúas en otra guía</span> <span><b class="case-tag fin">Final</b>termina la consulta</span></p>
+      <ol class="gsteps">
+        <li class="gstep" id="guia-1">
+          <h3>Abre Cómo se calcula</h3>
+          <p>Pulsa <b class="ui">Guía</b> en el menú. Cada tema está en un desplegable.</p>
+          <details class="case"><summary><span class="case-q">Si estás en una ficha o en el comparador</span></summary><p>Pulsa el enlace <b class="ui">Cómo se calcula</b> que acompaña a los resultados.</p></details>
+        </li>
+        <li class="gstep" id="guia-2">
+          <h3>Lee el tema que necesitas</h3>
+          <p>Estos son los temas de la guía y la pregunta que responde cada uno.</p>
+          <details class="case"><summary><span class="case-q">¿De dónde sale el número del semáforo?</span></summary><ol><li>Abre <b class="ui">Semáforo del producto (0–100)</b>.</li><li>Suma cuatro criterios: Nutri-Score, hasta 40; NOVA, hasta 30; ausencia de sellos, hasta 20; ausencia de aditivos de precaución, hasta 10.</li><li>Si falta un dato se usa un valor neutro y se avisa.</li></ol></details>
+          <details class="case"><summary><span class="case-q">¿Por qué la app estima un sello que el empaque no tiene?</span></summary><ol><li>Abre <b class="ui">Sellos de advertencia</b>.</li><li>La app usa los azúcares totales porque Open Food Facts no separa los libres. Por eso un alimento con azúcar natural puede marcarse de más.</li><li>El sello oficial lo define el fabricante.</li></ol></details>
+          <details class="case"><summary><span class="case-q">¿Cómo se califica a una empresa?</span></summary><ol><li>Abre <b class="ui">Calificación de empresas</b>.</li><li>Parte de 50 puntos y suma o resta según conceptos sanitarios, registros, alertas y sanciones.</li></ol></details>
+          <details class="case"><summary><span class="case-q">¿Qué tan ciertas son las alertas y sanciones?</span></summary><ol><li>Abre <b class="ui">Antecedentes y alertas</b>.</li><li>Se asocian por el nombre de la empresa: son una pista para verificar, no una prueba.</li></ol></details>
+          <details class="case"><summary><span class="case-q">¿De dónde vienen los datos?</span></summary><p>Abre <b class="ui">Fuentes y límites</b>.</p></details>
+        </li>
+        <li class="gstep" id="guia-3">
+          <h3>Consulta la norma original (opcional)</h3>
+          <p>Si necesitas el texto legal, léelo en la fuente oficial.</p>
+          <details class="case"><summary><span class="case-q">Resolución 2492 de 2022: sellos de advertencia</span><span class="case-tag ext">Sitio externo</span></summary><ol><li>Abre la <a href="https://normograma.invima.gov.co/compilacion/docs/resolucion_minsaludps_2492_2022.htm" target="_blank" rel="noopener noreferrer">Resolución 2492 de 2022 ↗</a> en el normograma del INVIMA.</li><li>Léela junto con la <a href="https://normograma.invima.gov.co/compilacion/docs/resolucion_minsaludps_0254_2023.htm" target="_blank" rel="noopener noreferrer">Resolución 254 de 2023 ↗</a>, que corrige los umbrales.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Resolución 2606 de 2009: aditivos</span><span class="case-tag ext">Sitio externo</span></summary><p>Abre la <a href="https://normograma.invima.gov.co/compilacion/docs/resolucion_minproteccion_2606_2009.htm" target="_blank" rel="noopener noreferrer">Resolución 2606 de 2009 ↗</a> en el normograma del INVIMA.</p></details>
+          <details class="case"><summary><span class="case-q">Las demás normas</span></summary><p>Están en <a href="/#/noticias" target="_blank" rel="noopener">Noticias</a>, en la sección <b class="ui">Normas clave</b>.</p></details>
+        </li>
+        <li class="gstep" id="guia-4">
+          <h3>Vuelve a este manual cuando lo necesites</h3>
+          <p>El enlace <b class="ui">Manual</b> está al pie de todas las páginas de la app, en la columna <b class="ui">Ayuda</b>.</p>
+          <details class="case"><summary><span class="case-q">Si todavía tienes dudas sobre un resultado</span><span class="case-tag loop">Repite</span></summary><p>Vuelve al <a href="#guia-2">paso 2</a> y abre el tema correspondiente.</p></details>
+        </li>
+        <li class="gstep" id="guia-5">
+          <h3>Ajusta el tema de la pantalla (opcional)</h3>
+          <p>El botón <b class="ui">Claro</b> u <b class="ui">Oscuro</b>, arriba a la derecha, cambia los colores.</p>
+          <details class="case"><summary><span class="case-q">Si no eliges ninguno</span></summary><p>La app sigue la preferencia de tu equipo.</p></details>
+          <details class="case"><summary><span class="case-q">Si eliges uno</span></summary><p>La elección se guarda en este navegador, también para el manual.</p></details>
+        </li>
+        <li class="gstep" id="guia-6">
+          <h3>Continúa o termina</h3>
+          <p>Ya puedes interpretar los resultados con criterio propio.</p>
+          <details class="case"><summary><span class="case-q">Si quieres volver a un producto</span><span class="case-tag ruta">Otra guía</span></summary><p>Búscalo con la guía <a href="#buscar-2">A · Buscar un producto</a>.</p></details>
+          <details class="case"><summary><span class="case-q">Si solo querías entender el cálculo</span><span class="case-tag fin">Final</span></summary><p>La consulta termina.</p></details>
+        </li>
+      </ol>
+      <div class="guide-ends"><b>Esta guía puede terminar así:</b><ul><li>Interpretas los resultados con criterio</li></ul></div>
+      <details class="guide-map"><summary>Ver el diagrama completo de esta ruta</summary>
+        <a class="map-fit" href="/img/manual/guia.svg" target="_blank" rel="noopener"><img src="/img/manual/guia.svg" alt="Diagrama de flujo de la ruta H: entender los resultados. Su contenido equivale a los pasos y casos de esta guía." loading="lazy"><span>Abrir el diagrama en tamaño completo ↗</span></a>
+      </details>
+      <nav class="guide-nav" aria-label="Otras guías">
+        <a class="btn btn-ghost" href="#contribuir">← G · Contribuir a Open Food Facts</a>
+        <a class="btn btn-ghost" href="#guias" data-exit>Volver a la galería</a>
+        <span></span>
+      </nav>
+    </article>
+    </div>
+  </main>
+</body>
+</html>

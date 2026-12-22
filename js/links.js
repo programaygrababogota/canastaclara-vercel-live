@@ -191,6 +191,11 @@ function buildComplaint(report, option) {
 }
 
 /* ---------- Open Food Facts: kit para contribuir con la cuenta propia ---------- */
+/* Ficha original de un producto. Solo dígitos: el código llega desde la dirección de la página. */
+function offProductUrl(code) {
+  const c = String(code == null ? "" : code);
+  return /^\d{8,14}$/.test(c) ? "https://world.openfoodfacts.org/product/" + c : "";
+}
 function offKit(input) {
   const f = input || {};
   const raw = String(f.code || "").replace(/\s/g, "");
@@ -207,7 +212,7 @@ function offKit(input) {
   lines.push("País de venta: Colombia");
   if (ingredientes) lines.push("Ingredientes (tal como en el empaque):", ingredientes);
   const links = [];
-  if (code) links.push({ label: "Ver o editar este producto", url: "https://world.openfoodfacts.org/product/" + code });
+  if (code) links.push({ label: "Ver o editar este producto", url: offProductUrl(code) });
   links.push({ label: "Abrir Open Food Facts", url: "https://world.openfoodfacts.org/" });
   return { ok: errors.length === 0, errors, code, text: lines.join("\n"), links: links.filter(l => safeExternalUrl(l.url, ["world.openfoodfacts.org"])) };
 }

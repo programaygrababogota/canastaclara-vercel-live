@@ -335,6 +335,7 @@ Views.producto = async function (el, code) {
         <button class="btn btn-primary" id="btnCompare" type="button">Comparar</button>
         <a class="btn btn-ghost" href="#/reportar?code=${encodeURIComponent(code)}&producto=${encodeURIComponent(p.product_name || "")}&marca=${encodeURIComponent(brand)}">Reportar</a>
       </div>
+      ${offProductUrl(code) ? `<p class="dossier-source"><a href="${esc(offProductUrl(code))}" target="_blank" rel="noopener noreferrer">Ver ficha original en Open Food Facts ↗</a></p>` : ""}
     </div>
   </div>
 
