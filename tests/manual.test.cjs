@@ -47,3 +47,13 @@ test("respeta la CSP: sin scripts en línea, manejadores ni imágenes externas",
   assert.doesNotMatch(manual, /\son[a-z]+="/);
   for (const [, src] of manual.matchAll(/<img[^>]*src="([^"]+)"/g)) assert.ok(fs.existsSync(path.join(root, src)), src);
 });
+test("los diagramas se ajustan al ancho disponible, sin desbordar", () => {
+  assert.equal((manual.match(/class="map-fit"/g) || []).length, GUIDES.length + 1);
+  assert.match(read("css/styles.css"), /\.map-fit img\{[^}]*max-width:100%;height:auto/);
+});
+test("la ficha original de Open Food Facts solo se enlaza con un código numérico", () => {
+  const { offProductUrl } = load(["data.js", "api.js", "official.js", "links.js"], ["offProductUrl"]);
+  assert.equal(offProductUrl("7702001000011"), "https://world.openfoodfacts.org/product/7702001000011");
+  for (const bad of ["", null, "123", "../x", '7702001000011"><script>', "javascript:alert(1)"]) assert.equal(offProductUrl(bad), "");
+  assert.match(read("js/views.js"), /dossier-source[^`]*Ver ficha original en Open Food Facts/);
+});
