@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+ "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg width="1345pt" height="1408pt"
+ viewBox="0.00 0.00 1345.47 1408.23" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(28.8 1379.43)">
+<title>G</title>
+<polygon fill="white" stroke="transparent" points="-28.8,28.8 -28.8,-1379.43 1316.67,-1379.43 1316.67,28.8 -28.8,28.8"/>
+<text text-anchor="start" x="497.44" y="-1331.63" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-weight="bold" font-size="20.00">Ruta A · Buscar un producto</text>
+<text text-anchor="start" x="640.94" y="-1311.63" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="20.00"> </text>
+<g id="node1" class="node">
+<title>ini</title>
+<ellipse fill="#1f4e9a" stroke="black" stroke-width="0" cx="693" cy="-1280.71" rx="82.05" ry="21.84"/>
+<text text-anchor="middle" x="693" y="-1277.21" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="15.00" fill="white">Inicio ruta A</text>
+</g>
+<g id="node2" class="node">
+<title>esc</title>
+<polygon fill="#4a86e8" stroke="black" stroke-width="0" points="775.5,-1221.79 610.5,-1221.79 610.5,-1181.79 775.5,-1181.79 775.5,-1221.79"/>
+<text text-anchor="middle" x="693" y="-1205.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Escribe nombre, marca</text>
+<text text-anchor="middle" x="693" y="-1192.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">o código de barras</text>
+</g>
+<g id="edge1" class="edge">
+<title>ini&#45;&gt;esc</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M693,-1258.7C693,-1249.91 693,-1239.58 693,-1230.21"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="695.8,-1229.94 693,-1221.94 690.2,-1229.94 695.8,-1229.94"/>
+</g>
+<g id="node3" class="node">
+<title>cod</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="693,-1144.79 586,-1112.79 693,-1080.79 800,-1112.79 693,-1144.79"/>
+<text text-anchor="middle" x="693" y="-1116.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Es un código</text>
+<text text-anchor="middle" x="693" y="-1103.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">de 8 a 13 dígitos?</text>
+</g>
+<g id="edge2" class="edge">
+<title>esc&#45;&gt;cod</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M693,-1181.49C693,-1173.12 693,-1162.99 693,-1153.16"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="695.8,-1153.01 693,-1145.01 690.2,-1153.01 695.8,-1153.01"/>
+</g>
+<g id="node4" class="node">
+<title>lista</title>
+<polygon fill="#4a86e8" stroke="black" stroke-width="0" points="673,-1031.79 535,-1031.79 535,-995.79 673,-995.79 673,-1031.79"/>
+<text text-anchor="middle" x="604" y="-1010.69" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Lista de resultados</text>
+</g>
+<g id="edge4" class="edge">
+<title>cod&#45;&gt;lista</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M670.54,-1087.32C656.66,-1072.19 638.96,-1052.9 625.3,-1038.01"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="627.19,-1035.93 619.72,-1031.93 623.06,-1039.71 627.19,-1035.93"/>
+<text text-anchor="middle" x="657" y="-1053.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="node12" class="node">
+<title>ficha</title>
+<polygon fill="#4a86e8" stroke="black" stroke-width="0" points="807,-598.1 619,-598.1 619,-558.1 807,-558.1 807,-598.1"/>
+<text text-anchor="middle" x="713" y="-581.5" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Ficha: semáforo, sellos,</text>
+<text text-anchor="middle" x="713" y="-568.5" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">aditivos, INVIMA y empresa</text>
+</g>
+<g id="edge3" class="edge">
+<title>cod&#45;&gt;ficha</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M717.68,-1087.87C733.85,-1069.57 752,-1042.78 752,-1014.79 752,-1014.79 752,-1014.79 752,-687.79 752,-658.38 739.19,-626.98 728.26,-605.53"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="730.7,-604.16 724.49,-598.38 725.74,-606.76 730.7,-604.16"/>
+<text text-anchor="middle" x="760" y="-855.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> sí </text>
+</g>
+<g id="node5" class="node">
+<title>hay</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="517,-946.79 441,-914.79 517,-882.79 593,-914.79 517,-946.79"/>
+<text text-anchor="middle" x="517" y="-918.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Hay</text>
+<text text-anchor="middle" x="517" y="-905.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">resultados?</text>
+</g>
+<g id="edge5" class="edge">
+<title>lista&#45;&gt;hay</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M588.45,-995.45C575.85,-981.4 557.82,-961.31 543.03,-944.82"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="544.76,-942.55 537.33,-938.46 540.59,-946.29 544.76,-942.55"/>
+</g>
+<g id="node6" class="node">
+<title>contrib</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="258,-833.79 155,-801.79 258,-769.79 361,-801.79 258,-833.79"/>
+<text text-anchor="middle" x="258" y="-805.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Quiere agregar</text>
+<text text-anchor="middle" x="258" y="-792.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">el producto?</text>
+</g>
+<g id="edge7" class="edge">
+<title>hay&#45;&gt;contrib</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M480.44,-898.13C435.21,-878.74 358.02,-845.66 307.51,-824.01"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="308.41,-821.35 299.95,-820.77 306.2,-826.5 308.41,-821.35"/>
+<text text-anchor="middle" x="407" y="-855.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="node9" class="node">
+<title>filt</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="517,-819.79 436.5,-801.79 517,-783.79 597.5,-801.79 517,-819.79"/>
+<text text-anchor="middle" x="517" y="-798.69" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Aplicar filtros?</text>
+</g>
+<g id="edge6" class="edge">
+<title>hay&#45;&gt;filt</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M517,-882.58C517,-865.48 517,-844.56 517,-828.42"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="519.8,-828.01 517,-820.01 514.2,-828.01 519.8,-828.01"/>
+<text text-anchor="middle" x="525" y="-855.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> sí </text>
+</g>
+<g id="node7" class="node">
+<title>rutag</title>
+<path fill="#2e9e6b" stroke="black" stroke-width="0" d="M118,-708.79C118,-708.79 12,-708.79 12,-708.79 6,-708.79 0,-702.79 0,-696.79 0,-696.79 0,-680.79 0,-680.79 0,-674.79 6,-668.79 12,-668.79 12,-668.79 118,-668.79 118,-668.79 124,-668.79 130,-674.79 130,-680.79 130,-680.79 130,-696.79 130,-696.79 130,-702.79 124,-708.79 118,-708.79"/>
+<text text-anchor="middle" x="65" y="-692.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Ir a ruta G</text>
+<text text-anchor="middle" x="65" y="-679.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">(contribuir a OFF)</text>
+</g>
+<g id="edge8" class="edge">
+<title>contrib&#45;&gt;rutag</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M222.6,-780.43C189.48,-761.39 140.05,-732.96 105.4,-713.03"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="106.57,-710.47 98.24,-708.91 103.78,-715.33 106.57,-710.47"/>
+<text text-anchor="middle" x="176" y="-742.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> sí </text>
+</g>
+<g id="node8" class="node">
+<title>otras</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="258,-720.79 162,-688.79 258,-656.79 354,-688.79 258,-720.79"/>
+<text text-anchor="middle" x="258" y="-692.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Buscar con</text>
+<text text-anchor="middle" x="258" y="-679.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">otras palabras?</text>
+</g>
+<g id="edge9" class="edge">
+<title>contrib&#45;&gt;otras</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M258,-769.58C258,-757.05 258,-742.46 258,-729.21"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="260.8,-729.16 258,-721.16 255.2,-729.16 260.8,-729.16"/>
+<text text-anchor="middle" x="269" y="-742.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="edge10" class="edge">
+<title>otras&#45;&gt;esc</title>
+<path fill="none" stroke="#e67e22" stroke-width="2" d="M305.22,-705.07C325.03,-710.9 348.43,-717.04 370,-720.79 475.38,-739.15 509.02,-703.5 610,-738.79 694.25,-768.24 727.61,-776.8 776,-851.79 818.11,-917.05 835.61,-1114.32 816,-1144.79 806.73,-1159.21 792.73,-1169.95 777.46,-1177.95"/>
+<polygon fill="#e67e22" stroke="#e67e22" stroke-width="2" points="775.83,-1175.63 769.88,-1181.66 778.3,-1180.66 775.83,-1175.63"/>
+<text text-anchor="middle" x="829.5" y="-968.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="#c0560a"> sí ↺ </text>
+</g>
+<g id="node25" class="node">
+<title>fin2</title>
+<ellipse fill="#1f4e9a" stroke="black" stroke-width="0" cx="258" cy="-578.1" rx="66.44" ry="29.9"/>
+<text text-anchor="middle" x="258" y="-581.7" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="13.00" fill="white">Final: sin</text>
+<text text-anchor="middle" x="258" y="-567.7" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="13.00" fill="white">resultados</text>
+</g>
+<g id="edge11" class="edge">
+<title>otras&#45;&gt;fin2</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M258,-656.65C258,-644.09 258,-629.5 258,-616.38"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="260.8,-616.01 258,-608.01 255.2,-616.01 260.8,-616.01"/>
+<text text-anchor="middle" x="269" y="-629.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="node10" class="node">
+<title>aplica</title>
+<polygon fill="#4a86e8" stroke="black" stroke-width="0" points="535.5,-708.79 386.5,-708.79 386.5,-668.79 535.5,-668.79 535.5,-708.79"/>
+<text text-anchor="middle" x="461" y="-692.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Filtra: Solo Colombia,</text>
+<text text-anchor="middle" x="461" y="-679.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Nutri&#45;Score, NOVA</text>
+</g>
+<g id="edge12" class="edge">
+<title>filt&#45;&gt;aplica</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M504.31,-786.17C496.72,-776.84 487.35,-764.2 481,-751.79 475.36,-740.77 470.89,-727.85 467.62,-716.65"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="470.29,-715.82 465.45,-708.86 464.9,-717.32 470.29,-715.82"/>
+<text text-anchor="middle" x="489" y="-742.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> sí </text>
+</g>
+<g id="node11" class="node">
+<title>elige</title>
+<polygon fill="#4a86e8" stroke="black" stroke-width="0" points="702.5,-706.79 567.5,-706.79 567.5,-670.79 702.5,-670.79 702.5,-706.79"/>
+<text text-anchor="middle" x="635" y="-685.69" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Elige un producto</text>
+</g>
+<g id="edge14" class="edge">
+<title>filt&#45;&gt;elige</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M531.94,-786.74C551.76,-768.1 586.96,-734.98 610.64,-712.71"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="612.79,-714.53 616.7,-707.01 608.95,-710.45 612.79,-714.53"/>
+<text text-anchor="middle" x="591" y="-742.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="edge13" class="edge">
+<title>aplica&#45;&gt;lista</title>
+<path fill="none" stroke="#e67e22" stroke-width="2" d="M516.26,-708.85C555.04,-722.27 600.15,-737.99 601,-738.79 670.03,-803.77 633.41,-933.61 613.79,-987.96"/>
+<polygon fill="#e67e22" stroke="#e67e22" stroke-width="2" points="611.07,-987.24 610.92,-995.72 616.32,-989.19 611.07,-987.24"/>
+<text text-anchor="middle" x="669.5" y="-855.19" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="#c0560a"> ↺ bucle </text>
+</g>
+<g id="edge15" class="edge">
+<title>elige&#45;&gt;ficha</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M647.53,-670.33C660.22,-652.64 679.99,-625.09 694.49,-604.89"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="696.8,-606.48 699.18,-598.35 692.25,-603.22 696.8,-606.48"/>
+</g>
+<g id="node13" class="node">
+<title>prof</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="713,-511.4 631,-479.4 713,-447.4 795,-479.4 713,-511.4"/>
+<text text-anchor="middle" x="713" y="-482.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Quiere</text>
+<text text-anchor="middle" x="713" y="-469.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">profundizar?</text>
+</g>
+<g id="edge16" class="edge">
+<title>ficha&#45;&gt;prof</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M713,-557.99C713,-547.05 713,-532.91 713,-519.71"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="715.8,-519.64 713,-511.64 710.2,-519.64 715.8,-519.64"/>
+</g>
+<g id="node14" class="node">
+<title>rc</title>
+<path fill="#2e9e6b" stroke="black" stroke-width="0" d="M525,-384.4C525,-384.4 435,-384.4 435,-384.4 429,-384.4 423,-378.4 423,-372.4 423,-372.4 423,-360.4 423,-360.4 423,-354.4 429,-348.4 435,-348.4 435,-348.4 525,-348.4 525,-348.4 531,-348.4 537,-354.4 537,-360.4 537,-360.4 537,-372.4 537,-372.4 537,-378.4 531,-384.4 525,-384.4"/>
+<text text-anchor="middle" x="480" y="-363.3" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Ruta C · aditivo</text>
+</g>
+<g id="edge17" class="edge">
+<title>prof&#45;&gt;rc</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M677.1,-461.3C635.71,-441.58 567.7,-409.18 523.38,-388.06"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="524.36,-385.43 515.94,-384.52 521.95,-390.49 524.36,-385.43"/>
+<text text-anchor="middle" x="627" y="-419.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> aditivo </text>
+</g>
+<g id="node15" class="node">
+<title>rd</title>
+<path fill="#2e9e6b" stroke="black" stroke-width="0" d="M687,-384.4C687,-384.4 581,-384.4 581,-384.4 575,-384.4 569,-378.4 569,-372.4 569,-372.4 569,-360.4 569,-360.4 569,-354.4 575,-348.4 581,-348.4 581,-348.4 687,-348.4 687,-348.4 693,-348.4 699,-354.4 699,-360.4 699,-360.4 699,-372.4 699,-372.4 699,-378.4 693,-384.4 687,-384.4"/>
+<text text-anchor="middle" x="634" y="-363.3" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Ruta D · empresa</text>
+</g>
+<g id="edge18" class="edge">
+<title>prof&#45;&gt;rd</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M695.66,-454.04C682.43,-435.45 664.29,-409.96 651.12,-391.45"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="653.07,-389.37 646.15,-384.47 648.51,-392.62 653.07,-389.37"/>
+<text text-anchor="middle" x="706" y="-419.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> empresa </text>
+</g>
+<g id="node16" class="node">
+<title>rf</title>
+<path fill="#2e9e6b" stroke="black" stroke-width="0" d="M842.5,-384.4C842.5,-384.4 743.5,-384.4 743.5,-384.4 737.5,-384.4 731.5,-378.4 731.5,-372.4 731.5,-372.4 731.5,-360.4 731.5,-360.4 731.5,-354.4 737.5,-348.4 743.5,-348.4 743.5,-348.4 842.5,-348.4 842.5,-348.4 848.5,-348.4 854.5,-354.4 854.5,-360.4 854.5,-360.4 854.5,-372.4 854.5,-372.4 854.5,-378.4 848.5,-384.4 842.5,-384.4"/>
+<text text-anchor="middle" x="793" y="-363.3" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Ruta F · reportar</text>
+</g>
+<g id="edge19" class="edge">
+<title>prof&#45;&gt;rf</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M730.56,-454.04C743.96,-435.45 762.32,-409.96 775.67,-391.45"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="778.29,-392.6 780.69,-384.47 773.74,-389.33 778.29,-392.6"/>
+<text text-anchor="middle" x="797.5" y="-419.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> irregularidad </text>
+</g>
+<g id="node17" class="node">
+<title>ok</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="1004,-398.4 887,-366.4 1004,-334.4 1121,-366.4 1004,-398.4"/>
+<text text-anchor="middle" x="1004" y="-369.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Semáforo y sellos</text>
+<text text-anchor="middle" x="1004" y="-356.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">aceptables?</text>
+</g>
+<g id="edge20" class="edge">
+<title>prof&#45;&gt;ok</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M754.45,-463.55C780.98,-453.97 816.09,-441.15 847,-429.4 881.6,-416.24 920.27,-400.98 950.58,-388.89"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="951.7,-391.45 958.09,-385.88 949.62,-386.25 951.7,-391.45"/>
+<text text-anchor="middle" x="888" y="-419.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="node18" class="node">
+<title>verif</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="845,-285.4 739,-253.4 845,-221.4 951,-253.4 845,-285.4"/>
+<text text-anchor="middle" x="845" y="-256.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Verificar la ficha</text>
+<text text-anchor="middle" x="845" y="-243.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">original?</text>
+</g>
+<g id="edge21" class="edge">
+<title>ok&#45;&gt;verif</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M971.82,-342.93C946.06,-324.95 909.87,-299.68 882.74,-280.74"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="884.21,-278.35 876.05,-276.07 881,-282.95 884.21,-278.35"/>
+<text text-anchor="middle" x="937" y="-306.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> sí </text>
+</g>
+<g id="node21" class="node">
+<title>comp</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="1080,-285.4 983,-253.4 1080,-221.4 1177,-253.4 1080,-285.4"/>
+<text text-anchor="middle" x="1080" y="-256.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Comparar con</text>
+<text text-anchor="middle" x="1080" y="-243.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">otro producto?</text>
+</g>
+<g id="edge25" class="edge">
+<title>ok&#45;&gt;comp</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M1022.01,-339.09C1032.77,-323.38 1046.51,-303.32 1057.91,-286.66"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="1060.43,-287.93 1062.64,-279.75 1055.81,-284.77 1060.43,-287.93"/>
+<text text-anchor="middle" x="1055" y="-306.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="node19" class="node">
+<title>off</title>
+<path fill="#f1e8fa" stroke="#8e44ad" stroke-width="1.6" stroke-dasharray="5,2" d="M837.5,-160.4C837.5,-160.4 732.5,-160.4 732.5,-160.4 726.5,-160.4 720.5,-154.4 720.5,-148.4 720.5,-148.4 720.5,-132.4 720.5,-132.4 720.5,-126.4 726.5,-120.4 732.5,-120.4 732.5,-120.4 837.5,-120.4 837.5,-120.4 843.5,-120.4 849.5,-126.4 849.5,-132.4 849.5,-132.4 849.5,-148.4 849.5,-148.4 849.5,-154.4 843.5,-160.4 837.5,-160.4"/>
+<text text-anchor="middle" x="785" y="-143.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="#4a1d6b">Open Food Facts</text>
+<text text-anchor="middle" x="785" y="-130.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="#4a1d6b">(ficha original)</text>
+</g>
+<g id="edge22" class="edge">
+<title>verif&#45;&gt;off</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M830.48,-225.53C821.01,-208.01 808.71,-185.26 799.29,-167.83"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="801.71,-166.42 795.44,-160.72 796.78,-169.08 801.71,-166.42"/>
+<text text-anchor="middle" x="824" y="-193.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> sí </text>
+</g>
+<g id="node20" class="node">
+<title>compra</title>
+<ellipse fill="#1f4e9a" stroke="black" stroke-width="0" cx="850" cy="-29.7" rx="82.05" ry="29.9"/>
+<text text-anchor="middle" x="850" y="-33.3" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="13.00" fill="white">Final: compra</text>
+<text text-anchor="middle" x="850" y="-19.3" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="13.00" fill="white">el producto</text>
+</g>
+<g id="edge24" class="edge">
+<title>verif&#45;&gt;compra</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M855.93,-224.56C867.79,-192.72 885.99,-138.73 893,-90.4 893.83,-84.68 895.1,-82.78 893,-77.4 891.16,-72.68 888.59,-68.15 885.63,-63.9"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="887.77,-62.09 880.67,-57.45 883.32,-65.5 887.77,-62.09"/>
+<text text-anchor="middle" x="900" y="-137.3" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="edge23" class="edge">
+<title>off&#45;&gt;compra</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M782.29,-120.39C781.37,-107.51 781.98,-90.52 789,-77.4 792.25,-71.31 796.68,-65.78 801.68,-60.82"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="803.75,-62.73 807.78,-55.27 799.98,-58.59 803.75,-62.73"/>
+<text text-anchor="middle" x="839" y="-80.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> regresa a la app </text>
+</g>
+<g id="node22" class="node">
+<title>rb</title>
+<path fill="#2e9e6b" stroke="black" stroke-width="0" d="M1066,-160.4C1066,-160.4 998,-160.4 998,-160.4 992,-160.4 986,-154.4 986,-148.4 986,-148.4 986,-132.4 986,-132.4 986,-126.4 992,-120.4 998,-120.4 998,-120.4 1066,-120.4 1066,-120.4 1072,-120.4 1078,-126.4 1078,-132.4 1078,-132.4 1078,-148.4 1078,-148.4 1078,-154.4 1072,-160.4 1066,-160.4"/>
+<text text-anchor="middle" x="1032" y="-143.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">Ir a ruta B</text>
+<text text-anchor="middle" x="1032" y="-130.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">(comparar)</text>
+</g>
+<g id="edge26" class="edge">
+<title>comp&#45;&gt;rb</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M1068.26,-225.24C1060.75,-207.88 1051.05,-185.45 1043.57,-168.16"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="1046.06,-166.85 1040.31,-160.62 1040.92,-169.07 1046.06,-166.85"/>
+<text text-anchor="middle" x="1065" y="-193.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> sí </text>
+</g>
+<g id="node23" class="node">
+<title>alt</title>
+<polygon fill="#3563c9" stroke="black" stroke-width="0" points="1191,-172.4 1110,-140.4 1191,-108.4 1272,-140.4 1191,-172.4"/>
+<text text-anchor="middle" x="1191" y="-143.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">¿Buscar una</text>
+<text text-anchor="middle" x="1191" y="-130.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="white">alternativa?</text>
+</g>
+<g id="edge27" class="edge">
+<title>comp&#45;&gt;alt</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M1097.36,-227.08C1105.95,-215.35 1116.85,-201.58 1128,-190.4 1136.51,-181.87 1146.5,-173.48 1155.99,-166.12"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="1157.79,-168.28 1162.46,-161.21 1154.4,-163.82 1157.79,-168.28"/>
+<text text-anchor="middle" x="1139" y="-193.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+<g id="edge28" class="edge">
+<title>alt&#45;&gt;esc</title>
+<path fill="none" stroke="#e67e22" stroke-width="2" d="M1194.92,-170.95C1197.99,-200.28 1200.6,-246.38 1193,-285.4 1114.21,-689.88 1081.09,-807.05 845,-1144.79 830.46,-1165.59 807.29,-1178.69 783.37,-1186.92"/>
+<polygon fill="#e67e22" stroke="#e67e22" stroke-width="2" points="782.35,-1184.31 775.59,-1189.43 784.06,-1189.64 782.35,-1184.31"/>
+<text text-anchor="middle" x="1122.5" y="-685.69" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00" fill="#c0560a"> sí ↺ </text>
+</g>
+<g id="node24" class="node">
+<title>nocompra</title>
+<ellipse fill="#1f4e9a" stroke="black" stroke-width="0" cx="1191" cy="-29.7" rx="96.75" ry="19.6"/>
+<text text-anchor="middle" x="1191" y="-26.3" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="13.00" fill="white">Final: no compra</text>
+</g>
+<g id="edge29" class="edge">
+<title>alt&#45;&gt;nocompra</title>
+<path fill="none" stroke="#4a6fa5" stroke-width="1.3" d="M1191,-108.25C1191,-92.26 1191,-72.98 1191,-57.64"/>
+<polygon fill="#4a6fa5" stroke="#4a6fa5" stroke-width="1.3" points="1193.8,-57.57 1191,-49.57 1188.2,-57.57 1193.8,-57.57"/>
+<text text-anchor="middle" x="1202" y="-80.8" font-family="Montserrat,system-ui,Segoe UI,Roboto,Arial,sans-serif" font-size="12.00"> no </text>
+</g>
+</g>
+</svg>

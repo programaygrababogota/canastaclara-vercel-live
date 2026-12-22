@@ -1,5 +1,7 @@
 # Manual de CanastaClara
 
+> El manual para usuarios es `manual.html` (ruta `/manual`): galería de guías A–H con pasos y casos. Este archivo conserva notas técnicas del 26 de noviembre de 2026 y no se despliega.
+
 Actualizado: 26 de noviembre de 2026. Contribuciones a Open Food Facts mediante enlace externo; reportes ciudadanos locales.
 
 ## Uso de la aplicación
@@ -47,4 +49,4 @@ Las pruebas locales comprueban que los archivos de escritura ya no existen, que 
 Datos remotos se tratan como no confiables: texto escapado, destinos fijos, sin redirects, tamaño/tiempo limitados y XML con entidades rechazado. Los fallos remotos muestran su estado, sin inventar ausencia de alertas. La seguridad no es absoluta ni una auditoría completa.
 
 ## Mantenimiento y respaldo
-El proyecto aún no tiene GitHub conectado. Conservar el archivo de fuente entregado, el lockfile y este manual. Desplegar src como raíz. Cambios de esquema de INVIMA/EFSA requieren actualizar parsers y fixtures, verificar lecturas vivas y preview móvil/escritorio antes de producción. No basta un deployment READY para demostrar funcionamiento de un proveedor.
+El código está en GitHub (`programaygrababogota/canastaclara-vercel-live`) y la raíz de despliegue es la carpeta del proyecto. Si cambia una etiqueta de la interfaz, actualiza también `manual.html`: `tests/manual.test.cjs` avisa cuando dejan de coincidir. Cambios de esquema de INVIMA/EFSA requieren actualizar parsers y fixtures, verificar lecturas vivas y preview móvil/escritorio antes de producción. No basta un deployment READY para demostrar funcionamiento de un proveedor.
