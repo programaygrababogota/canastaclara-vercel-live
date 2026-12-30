@@ -9,6 +9,7 @@ Observatorio ciudadano de alimentos empacados de Colombia: semáforo 0–100, se
 - Enlaces de investigación dinámicos (`js/links.js`): PubMed, Europe PMC, ScienceDirect, DOI/Crossref, EFSA, PubChem e INVIMA; sirven igual con código E o nombre científico, y se pueden registrar fuentes nuevas en `RESEARCH_SOURCES`.
 - Expediente por empresa: registros INVIMA vigentes (se ocultan los vencidos ya renovados), alertas, antecedentes y puntaje v2.
 - Reportar: opciones guiadas, texto de queja sanitizado para el formulario PQRSDF del INVIMA y kit para contribuir a Open Food Facts (la app no envía ni pide credenciales).
+- Lector de códigos de barras (`js/scanner.js`): cámara o foto, códigos EAN-13, EAN-8, UPC-A y UPC-E. Usa ZXing (`vendor/zxing-wasm-3.1.9`, licencia MIT), que se descarga solo al abrir el lector. La cámara exige HTTPS o `localhost`.
 - Estado reactivo (`reactive`/`watch` en `js/api.js`): comparador, reportes, filtros y catálogo de aditivos se actualizan solos.
 
 ## Desarrollo

@@ -16,6 +16,8 @@
     paintBadge();
   }
 
+  if (typeof Scanner !== "undefined") Scanner.init();
+
   initNewsBanner();
   updateNewsBanner();
   setInterval(updateNewsBanner,900000);

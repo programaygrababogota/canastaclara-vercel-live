@@ -107,8 +107,8 @@
 
         <h3>Uso</h3>
         <ul>
-          <li><p><b>Buscar:</b> por nombre, marca o código. El filtro «Solo Colombia» muestra los productos que Open Food Facts registra como vendidos en el país. Los filtros de Nutri-Score y NOVA se aplican sobre la página cargada.</p><p class="cap-links"><a href="/#/buscar" target="_blank" rel="noopener">Abrir en la aplicación ↗</a><a href="#buscar">Ver los pasos</a></p></li>
-          <li><p><b>Comparar:</b> se seleccionan dos productos y el contador del menú indica cuántos hay.</p><p class="cap-links"><a href="/#/comparar" target="_blank" rel="noopener">Abrir en la aplicación ↗</a><a href="#comparar">Ver los pasos</a></p></li>
+          <li><p><b>Buscar:</b> por nombre, marca o código de barras, digitado o leído con la cámara o desde una foto. El filtro «Solo Colombia» muestra los productos que Open Food Facts registra como vendidos en el país. Los filtros de Nutri-Score y NOVA se aplican sobre la página cargada.</p><p class="cap-links"><a href="/#/buscar" target="_blank" rel="noopener">Abrir en la aplicación ↗</a><a href="#buscar">Ver los pasos</a></p></li>
+          <li><p><b>Comparar:</b> se seleccionan dos productos, por nombre o con el lector de códigos, y el contador del menú indica cuántos hay.</p><p class="cap-links"><a href="/#/comparar" target="_blank" rel="noopener">Abrir en la aplicación ↗</a><a href="#comparar">Ver los pasos</a></p></li>
           <li><p><b>Noticias:</b> publicaciones de la Autoridad Europea de Seguridad Alimentaria (EFSA) y alertas del INVIMA, actualizadas cada 15 minutos. Si una fuente no responde, se marca como pendiente.</p><p class="cap-links"><a href="/#/noticias" target="_blank" rel="noopener">Abrir en la aplicación ↗</a><a href="#noticias">Ver los pasos</a></p></li>
           <li><p><b>Aditivos:</b> el catálogo local se completa con referencias de EFSA cuando están disponibles.</p><p class="cap-links"><a href="/#/componentes" target="_blank" rel="noopener">Abrir en la aplicación ↗</a><a href="#aditivos-2">Ver los pasos</a></p></li>
         </ul>
@@ -121,7 +121,7 @@
         </ul>
 
         <h3>Privacidad y seguridad</h3>
-        <p>La aplicación no requiere cuentas. El tema y los reportes se guardan en el navegador. La medición de rendimiento (Speed Insights) recibe las direcciones sin los términos de búsqueda. Los datos externos se validan antes de mostrarse, con límites de tamaño y de tiempo.</p>
+        <p>La aplicación no requiere cuentas. La cámara se usa solo mientras el lector de códigos está abierto; las imágenes se procesan en el dispositivo y no se guardan ni se envían. El tema y los reportes se guardan en el navegador. La medición de rendimiento (Speed Insights) recibe las direcciones sin los términos de búsqueda. Los datos externos se validan antes de mostrarse, con límites de tamaño y de tiempo.</p>
 
         <h3>Mantenimiento</h3>
         <p>Raíz de despliegue: la carpeta del proyecto. Funciones en <code>/api</code>. Pruebas: <code>npm test</code> (o <code>node --test tests/*.test.cjs</code>). Si cambian los esquemas de INVIMA o EFSA, se deben actualizar los analizadores y verificar el resultado en una vista previa, en teléfono y en computador.</p>
@@ -139,7 +139,7 @@
         <span class="g-letter" aria-hidden="true">A</span>
         <div><h2 id="buscar-t" tabindex="-1">Buscar un producto</h2><p>Consulta de la ficha de un alimento: semáforo, sellos, aditivos, registros y empresa.</p></div>
       </header>
-      <p class="guide-need"><b>Requisitos:</b> el nombre, la marca o el número del código de barras del producto.</p>
+      <p class="guide-need"><b>Requisitos:</b> el nombre, la marca o el código de barras del producto.</p>
       <div class="guide-actions">
         <a class="btn btn-primary" href="/#/buscar" target="_blank" rel="noopener">Abrir en CanastaClara ↗</a>
         <button class="btn btn-ghost" type="button" data-cases hidden>Desplegar todos los casos</button>
@@ -153,9 +153,12 @@
           <details class="case"><summary><span class="case-q">Si no busca un producto específico</span></summary><ol><li>Ingrese a la <a href="/#/" target="_blank" rel="noopener">página de inicio</a>.</li><li>Toque una de las categorías que aparecen debajo del campo de búsqueda, por ejemplo <b class="ui">Golosinas</b>, <b class="ui">Leches</b> o <b class="ui">Gaseosas</b>.</li><li>Se abre la lista de esa categoría. Continúe en el <a href="#buscar-3">paso 3</a>.</li></ol></details>
         </li>
         <li class="gstep" id="buscar-2">
-          <h3>Escriba los datos del producto</h3>
-          <p>Escriba el nombre, la marca o el número del código de barras y pulse el botón <b class="ui">Buscar</b>.</p>
-          <details class="case"><summary><span class="case-q">Si va a usar el código de barras</span></summary><ol><li>Digite solo los números impresos bajo las barras, sin espacios ni guiones. Deben ser entre 8 y 13 dígitos.</li><li>Pulse <b class="ui">Buscar</b>. Si el producto existe en Open Food Facts, se abre su ficha. Continúe en el <a href="#buscar-5">paso 5</a>.</li><li>Si no existe, la aplicación lo busca como texto y, por lo general, muestra <b class="ui">Sin resultados</b>. Revise los casos del <a href="#buscar-3">paso 3</a>.</li></ol><p class="field-hint">La aplicación no lee el código con la cámara; debe digitarse.</p></details>
+          <h3>Escriba los datos del producto o escanee el código</h3>
+          <p>Escriba el nombre, la marca o el número del código de barras y pulse el botón <b class="ui">Buscar</b>, o use el lector de códigos.</p>
+          <details class="case"><summary><span class="case-q">Si va a escanear el código de barras</span></summary><ol><li>Pulse el botón <b class="ui">Escanear</b>, dentro del campo de búsqueda. En teléfonos solo se muestra el icono del código de barras.</li><li>Si el navegador pide permiso para usar la cámara, acéptelo.</li><li>Ubique el código dentro del recuadro. La lectura es automática y se abre la ficha del producto. Continúe en el <a href="#buscar-5">paso 5</a>.</li></ol><p class="field-hint">La imagen se procesa en el dispositivo. No se guarda ni se envía.</p></details>
+          <details class="case"><summary><span class="case-q">Si el lector no reconoce el código</span><span class="case-tag loop">Repite</span></summary><ol><li>Acerque el empaque, evite los reflejos y busque más luz. Si el teléfono lo permite, aparece el botón <b class="ui">Encender linterna</b>.</li><li>Pulse <b class="ui">Usar una foto</b> para tomar o seleccionar una fotografía del código.</li><li>Si tampoco se reconoce, pulse <b class="ui">Cancelar</b> y digite los números.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si la cámara no se abre</span><span class="case-tag loop">Repite</span></summary><ol><li>Permita el uso de la cámara en la configuración del navegador y compruebe que otra aplicación no la esté usando.</li><li>También puede pulsar <b class="ui">Usar una foto</b> o digitar los números.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si va a digitar el código de barras</span></summary><ol><li>Digite solo los números impresos bajo las barras, sin espacios ni guiones. Deben ser entre 8 y 13 dígitos.</li><li>Pulse <b class="ui">Buscar</b>. Si el producto existe en Open Food Facts, se abre su ficha. Continúe en el <a href="#buscar-5">paso 5</a>.</li><li>Si no existe, la aplicación lo busca como texto y, por lo general, muestra <b class="ui">Sin resultados</b>. Revise los casos del <a href="#buscar-3">paso 3</a>.</li></ol></details>
           <details class="case"><summary><span class="case-q">Si va a usar el nombre o la marca</span></summary><ol><li>Escriba dos o tres palabras que identifiquen el producto, por ejemplo «papas limón» o «leche entera».</li><li>Pulse <b class="ui">Buscar</b> y continúe en el paso 3.</li></ol></details>
         </li>
         <li class="gstep" id="buscar-3">
@@ -182,7 +185,7 @@
           <details class="case"><summary><span class="case-q">Significado de los sellos</span></summary><ol><li>Cada octágono negro señala un exceso estimado según la Resolución 2492 de 2022.</li><li>Si no se estima ninguno, la ficha lo indica.</li><li>El sello oficial lo define el fabricante, por lo que debe revisarse el empaque.</li></ol></details>
           <details class="case"><summary><span class="case-q">Contenido de cada desplegable</span></summary><ol><li><b class="ui">Nutrientes por 100 g o ml</b>: tabla con el valor y el nivel de cada nutriente.</li><li><b class="ui">Aditivos</b>: los declarados, con color según el grado de precaución.</li><li><b class="ui">Ingredientes</b>: la lista de la etiqueta. Al tocar un ingrediente se consultan sus estudios.</li><li><b class="ui">Evidencia: Unión Europea y Colombia</b>: referencias oficiales de los aditivos.</li><li><b class="ui">Registros sanitarios INVIMA</b>: registros vigentes que coinciden con la marca.</li></ol></details>
           <details class="case"><summary><span class="case-q">Si un dato aparece con el signo «—»</span></summary><p>Open Food Facts no tiene ese dato. No significa que el valor sea cero.</p></details>
-          <details class="case"><summary><span class="case-q">Si dice «Producto no encontrado»</span><span class="case-tag loop">Repite</span></summary><ol><li>Compruebe que el código esté completo.</li><li>Pulse <b class="ui">Volver a la búsqueda</b> y repita el <a href="#buscar-2">paso 2</a> con el nombre.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Si dice «Producto no encontrado»</span><span class="case-tag loop">Repite</span></summary><ol><li>Compruebe que el código coincida con el del empaque. Para leerlo de nuevo, pulse <b class="ui">Escanear otro código</b>.</li><li>Pulse <b class="ui">Volver a la búsqueda</b> y repita el <a href="#buscar-2">paso 2</a> con el nombre.</li><li>Si el producto no está registrado, pulse <b class="ui">Preparar datos</b> y siga la guía <a href="#contribuir">G: Contribuir a Open Food Facts</a>.</li></ol></details>
         </li>
         <li class="gstep" id="buscar-6">
           <h3>Consulte más detalles</h3>
@@ -232,7 +235,7 @@
           <h3>Agregue el primer producto</h3>
           <p>Puede hacerlo desde la ficha o desde el menú.</p>
           <details class="case"><summary><span class="case-q">Desde la ficha de un producto</span></summary><ol><li>Pulse <b class="ui">Comparar</b>. Aparece el aviso <b class="ui">Producto agregado. Seleccione el segundo</b> y el contador del menú marca 1.</li><li>Abra la ficha del segundo producto y pulse <b class="ui">Comparar</b>. Se abre el comparador con los dos productos.</li><li>Continúe en el <a href="#comparar-3">paso 3</a>.</li></ol></details>
-          <details class="case"><summary><span class="case-q">Desde el menú</span></summary><ol><li>Pulse <b class="ui">Comparar</b> en el menú.</li><li>En el primer espacio, escriba el nombre o el código y pulse <b class="ui">Buscar</b>.</li><li>Aparecen hasta cinco opciones. Seleccione la que corresponde.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Desde el menú</span></summary><ol><li>Pulse <b class="ui">Comparar</b> en el menú.</li><li>En el primer espacio, escriba el nombre o el código y pulse <b class="ui">Buscar</b>, o pulse el icono del código de barras para escanearlo.</li><li>Aparecen hasta cinco opciones. Seleccione la que corresponde.</li></ol></details>
         </li>
         <li class="gstep" id="comparar-2">
           <h3>Complete el segundo espacio</h3>
@@ -504,7 +507,7 @@
         <li class="gstep" id="reportar-3">
           <h3>Complete el formulario</h3>
           <p>En <b class="ui">2. Datos del hallazgo</b> escriba el producto y la marca o empresa, que son obligatorios. Confirme el tipo y la gravedad, y describa lo observado y el lugar.</p>
-          <details class="case"><summary><span class="case-q">Para agregar el código, el lote, la fecha o un enlace</span></summary><ol><li>Abra <b class="ui">Más datos (opcional)</b>.</li><li>Complete los campos que conozca.</li><li>La evidencia debe ser un enlace que empiece por https://. No se guardan imágenes.</li></ol></details>
+          <details class="case"><summary><span class="case-q">Para agregar el código, el lote, la fecha o un enlace</span></summary><ol><li>Abra <b class="ui">Más datos (opcional)</b>.</li><li>Complete los campos que conozca. El código de barras se puede leer con el botón <b class="ui">Escanear</b>.</li><li>La evidencia debe ser un enlace que empiece por https://. No se guardan imágenes.</li></ol></details>
           <details class="case"><summary><span class="case-q">Datos que no deben incluirse</span></summary><p>No incluya nombres de personas, documentos de identidad, teléfonos ni correos. La queja omite los correos y teléfonos que se hayan escrito.</p></details>
         </li>
         <li class="gstep" id="reportar-4">
@@ -567,11 +570,12 @@
           <h3>Abra el panel de contribución</h3>
           <p>El panel está en la página Reportar, en la sección <b class="ui">Contribuir a Open Food Facts</b>.</p>
           <details class="case"><summary><span class="case-q">Desde una búsqueda sin resultados</span></summary><p>En <b class="ui">El producto no aparece</b> pulse <b class="ui">Preparar datos</b>. El término buscado se usa como nombre del producto.</p></details>
+          <details class="case"><summary><span class="case-q">Desde un código que no está registrado</span></summary><p>En <b class="ui">Producto no encontrado</b> pulse <b class="ui">Preparar datos</b>. El código se copia en el formulario.</p></details>
           <details class="case"><summary><span class="case-q">Desde el menú</span></summary><p>Pulse <b class="ui">Reportar</b> y baje hasta el panel.</p></details>
         </li>
         <li class="gstep" id="contribuir-2">
           <h3>Complete los datos del empaque</h3>
-          <p>Escriba el código de barras, el nombre, la marca, la cantidad y los ingredientes, tal como aparecen en la etiqueta. El texto para copiar se genera automáticamente.</p>
+          <p>Escriba el código de barras, el nombre, la marca, la cantidad y los ingredientes, tal como aparecen en la etiqueta. El código también se puede leer con el botón <b class="ui">Escanear</b>. El texto para copiar se genera automáticamente.</p>
           <details class="case"><summary><span class="case-q">Si dice «El código de barras no es válido»</span><span class="case-tag loop">Repite</span></summary><ol><li>Compare cada número con el empaque.</li><li>Corrija el campo. El aviso desaparece cuando el código es válido.</li></ol></details>
           <details class="case"><summary><span class="case-q">Si dice «Indique al menos el nombre o el código de barras»</span><span class="case-tag loop">Repite</span></summary><p>Complete al menos uno de los dos campos. Se recomienda usar ambos.</p></details>
         </li>

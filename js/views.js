@@ -32,6 +32,10 @@ function productCard(p) {
 function skeletonCards(n = 8, cls = "") {
   return `<div class="grid">${Array.from({ length: n }, () => `<div class="skeleton ${cls}"></div>`).join("")}</div>`;
 }
+/* Botón del lector de códigos de barras (js/scanner.js). */
+function scanButton(target) {
+  return `<button class="scan-btn" type="button" data-scan="${esc(target)}" aria-label="Escanear código de barras" title="Escanear código de barras"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M7.5 8v8M10.5 8v8M13.5 8v8M16.5 8v8"/></svg><span>Escanear</span></button>`;
+}
 function errorBox(msg, hint) {
   return `<div class="error-box"><b>No se pudo cargar.</b> ${esc(msg)}<br>
     <span class="muted">${esc(hint || "Revise su conexión e inténtelo de nuevo.")}</span></div>`;
@@ -137,9 +141,10 @@ Views.home = async function (el) {
   el.innerHTML = `
   <section class="hero">
     <h1>Consulta de alimentos empacados</h1>
-    <p class="lede">Escriba el nombre, la marca o el código de barras de un producto para ver su semáforo, sus sellos de advertencia, sus aditivos y los datos de la empresa.</p>
+    <p class="lede">Escriba el nombre o la marca de un producto, o escanee su código de barras, para ver su semáforo, sus sellos de advertencia, sus aditivos y los datos de la empresa.</p>
     <form class="search-box" id="homeSearch" role="search">
-      <input type="search" name="q" placeholder="Producto, marca o código de barras" autocomplete="off" aria-label="Buscar producto">
+      <input type="search" name="q" placeholder="Producto, marca o código" autocomplete="off" aria-label="Buscar producto">
+      ${scanButton("producto")}
       <button class="btn btn-primary" type="submit">Buscar</button>
     </form>
     <div class="quick-chips" id="quickCats"></div>
@@ -195,6 +200,7 @@ Views.buscar = async function (el, params) {
   <h1 class="page-title">${cat ? esc(label) : (q ? "Resultados para «" + esc(q) + "»" : "Buscar productos")}</h1>
   <form class="search-box" id="searchForm" role="search">
     <input type="search" name="q" value="${esc(q)}" placeholder="Ejemplo: papas limón, leche entera, 7702001" autocomplete="off" aria-label="Buscar producto">
+    ${scanButton("producto")}
     <button class="btn btn-primary" type="submit">Buscar</button>
   </form>
   <div class="filters" role="group" aria-label="Filtros">
@@ -298,8 +304,8 @@ Views.producto = async function (el, code) {
   catch (err) { el.innerHTML = errorBox(err.message); return; }
   if (!el.isConnected) return;
   if (!p) {
-    el.innerHTML = emptyState("Producto no encontrado", "El código " + code + " no está en Open Food Facts.") +
-      `<p style="text-align:center"><a class="btn btn-ghost" href="#/buscar">Volver a la búsqueda</a></p>`;
+    el.innerHTML = emptyState("Producto no encontrado", "El código " + code + " no está en Open Food Facts. Puede agregarlo con su cuenta.") +
+      `<div class="empty-actions">${/^\d{8,14}$/.test(code || "") ? `<a class="btn btn-primary" href="#/reportar?off=1&code=${esc(code)}">Preparar datos</a>` : ""}<button class="btn btn-ghost" type="button" data-scan="producto">Escanear otro código</button><a class="btn btn-ghost" href="#/buscar">Volver a la búsqueda</a></div>`;
     return;
   }
 
@@ -566,7 +572,7 @@ Views.comparar = async function (el) {
   function slotHTML(slotEl, p) {
     slotEl.classList.toggle("filled", Boolean(p));
     if (!p) {
-      slotEl.innerHTML = `<form class="search-box"><input type="search" name="q" placeholder="Producto o código" autocomplete="off" aria-label="Buscar producto"><button class="btn btn-primary btn-sm" type="submit">Buscar</button></form><div class="mini-results"></div>`;
+      slotEl.innerHTML = `<form class="search-box"><input type="search" name="q" placeholder="Producto o código" autocomplete="off" aria-label="Buscar producto">${scanButton("form")}<button class="btn btn-primary btn-sm" type="submit">Buscar</button></form><div class="mini-results"></div>`;
       slotEl.querySelector("form").addEventListener("submit", async e => {
         e.preventDefault();
         const q = e.target.q.value.trim(); if (!q) return;
@@ -699,7 +705,7 @@ Views.guia = async function (el) {
     <p>Cada aditivo se busca en PubMed, Europe PMC, ScienceDirect, Crossref, EFSA y otras fuentes. Puede escribir el código (E955) o el nombre (sucralosa o sucralose); la aplicación reconoce ambos.</p>
   </details>
   <details><summary>Fuentes y limitaciones</summary>
-    <ul><li>Productos: Open Food Facts (base colaborativa que puede estar incompleta).</li><li>Registros y establecimientos: Instituto Nacional de Vigilancia de Medicamentos y Alimentos (INVIMA), en datos.gov.co.</li><li>Aditivos: Autoridad Europea de Seguridad Alimentaria (EFSA), Comisión Europea y Colombia (Resolución 2606 de 2009). Las referencias de cada jurisdicción no constituyen una aprobación conjunta.</li><li>Los reportes se guardan únicamente en su navegador.</li></ul>
+    <ul><li>Productos: Open Food Facts (base colaborativa que puede estar incompleta).</li><li>Registros y establecimientos: Instituto Nacional de Vigilancia de Medicamentos y Alimentos (INVIMA), en datos.gov.co.</li><li>Aditivos: Autoridad Europea de Seguridad Alimentaria (EFSA), Comisión Europea y Colombia (Resolución 2606 de 2009). Las referencias de cada jurisdicción no constituyen una aprobación conjunta.</li><li>Códigos de barras: se leen en el dispositivo con la biblioteca de código abierto ZXing. Las imágenes no se guardan ni se envían.</li><li>Los reportes se guardan únicamente en su navegador.</li></ul>
   </details>
   </div>`;
 };
@@ -747,7 +753,7 @@ Views.reportar = async function (el, params) {
         <div class="field full"><label for="reportDetalle">Descripción</label><textarea id="reportDetalle" maxlength="2000" name="detalle" placeholder="Describa lo observado y el lugar. No incluya datos personales."></textarea></div>
         <div class="field full"><details><summary>Más datos (opcional)</summary>
           <div class="form-grid" style="padding-bottom:6px">
-            <div class="field"><label for="reportCode">Código de barras</label><input id="reportCode" name="code" inputmode="numeric" pattern="[0-9]{8}|[0-9]{12,14}" maxlength="14" value="${esc(code0)}" placeholder="7802225510196"></div>
+            <div class="field"><label for="reportCode">Código de barras</label><div class="input-scan"><input id="reportCode" name="code" inputmode="numeric" pattern="[0-9]{8}|[0-9]{12,14}" maxlength="14" value="${esc(code0)}" placeholder="7802225510196">${scanButton("#reportCode")}</div></div>
             <div class="field"><label for="reportBatch">Lote</label><input id="reportBatch" name="lote" maxlength="80"></div>
             <div class="field"><label for="reportDate">Fecha</label><input id="reportDate" name="observado" type="date" max="${new Date().toISOString().slice(0, 10)}"></div>
             <div class="field"><label for="reportPlace">Comercio y ciudad</label><input id="reportPlace" name="lugar" maxlength="200"></div>
@@ -770,7 +776,7 @@ Views.reportar = async function (el, params) {
       <h3>Contribuir a Open Food Facts</h3>
       <p class="muted">Complete los datos y péguelos en Open Food Facts con su cuenta. CanastaClara no solicita su usuario ni su contraseña.</p>
       <div class="form-grid">
-        <div class="field"><label for="offCode">Código de barras</label><input id="offCode" inputmode="numeric" maxlength="14" value="${esc(code0)}" placeholder="7702001000011"></div>
+        <div class="field"><label for="offCode">Código de barras</label><div class="input-scan"><input id="offCode" inputmode="numeric" maxlength="14" value="${esc(code0)}" placeholder="7702001000011">${scanButton("#offCode")}</div></div>
         <div class="field"><label for="offNombre">Nombre del producto</label><input id="offNombre" maxlength="120" value="${esc(producto)}"></div>
         <div class="field"><label for="offMarca">Marca</label><input id="offMarca" maxlength="120" value="${esc(marca)}"></div>
         <div class="field"><label for="offCantidad">Cantidad</label><input id="offCantidad" maxlength="40" placeholder="250 g"></div>

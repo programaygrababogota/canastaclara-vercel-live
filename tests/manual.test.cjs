@@ -31,7 +31,7 @@ test("los enlaces a la app llevan a rutas reales y conservan abierto el manual",
   }
 });
 test("cada etiqueta citada existe en la interfaz", () => {
-  const src = ["index.html", "js/views.js", "js/api.js", "js/official.js", "js/links.js", "js/data.js", "js/theme.js"].map(read).join("\n"), ui = src + plain(src);
+  const src = ["index.html", "js/views.js", "js/api.js", "js/official.js", "js/links.js", "js/scanner.js", "js/data.js", "js/theme.js"].map(read).join("\n"), ui = src + plain(src);
   const templated = { "Nutri A": "Nutri ${", "Nutri E": "Nutri ${" };
   const missing = [...new Set([...manual.matchAll(/<b class="ui">(.*?)<\/b>/g)].map(m => plain(m[1])))].filter(l => !ui.includes(templated[l] || l));
   assert.deepEqual(missing, []);

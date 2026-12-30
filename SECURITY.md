@@ -17,6 +17,7 @@ Revisión realizada sobre el código del repositorio (diciembre de 2026). Este d
 | Datos externos en HTML | Todo pasa por `esc()`; probado con cargas XSS (`tests/views.test.cjs`) |
 | CSP con `script-src 'self'` sin CDN ni scripts en línea | Corregido: se eliminó jsDelivr; los scripts de Vercel Analytics y Speed Insights se cargan desde el mismo origen |
 | Cabeceras `Cross-Origin-Opener-Policy`, `X-Permitted-Cross-Domain-Policies`, `Permissions-Policy` | Agregadas |
+| Lector de códigos de barras | La biblioteca ZXing se sirve desde el mismo origen. La CSP agrega solo `'wasm-unsafe-eval'` (compilar WebAssembly; no permite `eval` de JavaScript) y `Permissions-Policy` permite la cámara solo a la propia página (`camera=(self)`). Las imágenes no salen del dispositivo y la cámara se apaga al cerrar el lector |
 | Errores no controlados en `/api/official` y `/api/research` | Ahora responden 502 en JSON sin detalles internos |
 | Enlaces externos | `safeExternalUrl`: solo https, sin credenciales, host en lista blanca, sin puertos salvo 444 en `sesuite.invima.gov.co` |
 | Texto de queja y kit de OFF | Se recorta a un máximo, se quitan caracteres de control, invisibles y de dirección, se descartan `<` y `>`, y se tachan correos y teléfonos. No hay `mailto:` ni credenciales |

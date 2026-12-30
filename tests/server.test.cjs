@@ -53,7 +53,8 @@ test("vercel.json: CSP sin scripts en línea ni CDN y cabeceras de seguridad", (
   const cfg = require("../vercel.json");
   const h = Object.fromEntries(cfg.headers[0].headers.map(x => [x.key, x.value]));
   const csp = h["Content-Security-Policy"];
-  assert.match(csp, /script-src 'self';/);
+  assert.match(csp, /script-src 'self' 'wasm-unsafe-eval';/);
+  assert.match(h["Permissions-Policy"], /camera=\(self\)/); assert.match(h["Permissions-Policy"], /microphone=\(\)/);
   assert.ok(!/script-src[^;]*unsafe-inline/.test(csp) && !/jsdelivr|googleapis|gstatic/.test(csp));
   assert.match(csp, /frame-ancestors 'none'/); assert.match(csp, /object-src 'none'/); assert.match(csp, /base-uri 'none'/);
   for (const k of ["X-Content-Type-Options", "X-Frame-Options", "Referrer-Policy", "Permissions-Policy", "Cross-Origin-Opener-Policy"]) assert.ok(h[k], k);
