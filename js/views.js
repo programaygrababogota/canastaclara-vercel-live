@@ -9,12 +9,12 @@ const Views = {};
 
 /* ---------- componentes compartidos ---------- */
 function nutriscoreBadge(g) {
-  if (typeof g !== 'string' || !/^[a-e]$/i.test(g)) return '<span class="badge na">Nutri-Score ?</span>';
+  if (typeof g !== 'string' || !/^[a-e]$/i.test(g)) return '<span class="badge na">Nutri-Score sin dato</span>';
   return `<span class="badge ${g.toLowerCase()}">Nutri-Score ${g.toUpperCase()}</span>`;
 }
 function novaBadge(n) {
-  if (![1, 2, 3, 4].includes(n)) return '<span class="badge na">NOVA ?</span>';
-  const names = { 1:"NOVA 1 · Natural", 2:"NOVA 2 · Ingrediente", 3:"NOVA 3 · Procesado", 4:"NOVA 4 · Ultraprocesado" };
+  if (![1, 2, 3, 4].includes(n)) return '<span class="badge na">NOVA sin dato</span>';
+  const names = { 1:"NOVA 1, sin procesar", 2:"NOVA 2, ingrediente", 3:"NOVA 3, procesado", 4:"NOVA 4, ultraprocesado" };
   return `<span class="badge nova n${n}">${names[n]}</span>`;
 }
 function productCard(p) {
@@ -25,7 +25,7 @@ function productCard(p) {
   return `<a class="pcard" href="#/producto/${esc(p.code)}" aria-label="${esc(p.product_name || "Producto")}: ${esc(LEVEL_TEXT[sc.level].titulo)}">
     <div class="pcard-img">${img}</div>
     <div class="pcard-name">${esc(p.product_name || "Sin nombre")}</div>
-    <div class="pcard-brand">${esc((p.brands || "Marca no registrada").split(",")[0])}${p.quantity ? " · " + esc(p.quantity) : ""}</div>
+    <div class="pcard-brand">${esc((p.brands || "Marca no registrada").split(",")[0])}${p.quantity ? ", " + esc(p.quantity) : ""}</div>
     <div class="pcard-badges"><span class="badge"><i class="dot ${sc.level}"></i>${sc.score == null ? "Sin datos" : sc.score + "/100"}</span>${nutriscoreBadge(p.nutriscore_grade)}</div>
   </a>`;
 }
@@ -34,13 +34,13 @@ function skeletonCards(n = 8, cls = "") {
 }
 function errorBox(msg, hint) {
   return `<div class="error-box"><b>No se pudo cargar.</b> ${esc(msg)}<br>
-    <span class="muted">${esc(hint || "Revisa tu conexión e inténtalo de nuevo.")}</span></div>`;
+    <span class="muted">${esc(hint || "Revise su conexión e inténtelo de nuevo.")}</span></div>`;
 }
 function emptyState(titulo, texto) {
-  return `<div class="empty"><div class="ico" aria-hidden="true">◎</div><h4>${esc(titulo)}</h4><p>${esc(texto)}</p></div>`;
+  return `<div class="empty"><h4>${esc(titulo)}</h4><p>${esc(texto)}</p></div>`;
 }
 function riskChip(a) {
-  return `<a class="ing r-${esc(a.riesgo)}" href="#/componentes/${esc(a.key)}" title="${esc(RISK_LABEL[a.riesgo] || "Sin clasificar")}">${esc(a.codigo)} · ${esc(a.nombre)}</a>`;
+  return `<a class="ing r-${esc(a.riesgo)}" href="#/componentes/${esc(a.key)}" title="${esc(RISK_LABEL[a.riesgo] || "Sin clasificar")}">${esc(a.nombre)} (${esc(a.codigo)})</a>`;
 }
 const RISK_LEGEND = '<div class="legend"><span><i class="l-bajo"></i>Bajo</span><span><i class="l-mod"></i>Moderado o en debate</span><span><i class="l-alto"></i>Alta precaución</span><span><i class="l-na"></i>Sin clasificar</span></div>';
 function verdictCard(sc, mini) {
@@ -70,9 +70,9 @@ function sancionesHTML(name) {
   const list = sancionesFor(name);
   if (!list.length) return "";
   return list.map(s => `<div class="sanction">
-    <h5>Antecedente público · ${esc(s.autoridad)} · ${esc(s.ref)}</h5>
+    <h5>Antecedente público: ${esc(s.autoridad)}, ${esc(s.ref)}</h5>
     <p>${esc(s.tema)}. ${esc(s.monto)}.</p>
-    <p class="meta">${esc(s.estado)} Coincidencia por nombre; verifica en la fuente. <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Ver fuente ↗</a></p></div>`).join("");
+    <p class="meta">${esc(s.estado)} Coincidencia por nombre; verifique en la fuente. <a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">Ver fuente ↗</a></p></div>`).join("");
 }
 function conceptoBadge(c) {
   const t = (c || "").toUpperCase();
@@ -90,7 +90,7 @@ function researchLinksHTML(term, title) {
   const r = resolveComponent(term);
   const alias = [r.code && r.code.toUpperCase(), r.scientific, r.spanish].filter(Boolean);
   return `<div class="research-links"><h3>${esc(title || "Buscar en fuentes")}</h3>
-    ${alias.length > 1 ? `<p class="field-hint">Se busca por: ${esc(alias.join(" · "))}</p>` : ""}
+    ${alias.length > 1 ? `<p class="field-hint">Se busca por: ${esc(alias.join(", "))}</p>` : ""}
     <div class="ext-links">${links.map(l => `<a class="ext-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.kind)}">${esc(l.label)} ↗</a>`).join("")}</div></div>`;
 }
 
@@ -119,25 +119,25 @@ function buildIntel(name, ests, rows, news) {
 function companyIntelHTML(intel) {
   const a = intel.assessment, rating = scoreToRating(a.score, a.hasData || a.score != null);
   const reg = intel.registros;
-  return `<div class="rating-badge ${rating.cls}"><span class="dot"></span>${rating.label}${a.score != null ? " · " + a.score + "/100" : ""}</div>
+  return `<div class="rating-badge ${rating.cls}"><span class="dot"></span>${rating.label}${a.score != null ? ", " + a.score + "/100" : ""}</div>
     <p class="muted" style="margin:8px 0">${esc(rating.desc)}</p>
     ${sancionesHTML(intel.name)}
-    ${intel.alertas.length ? `<div class="sanction"><h5>Alertas del INVIMA que nombran a la empresa</h5>${intel.alertas.slice(0, 4).map(x => `<p><a href="${esc(officialUrl(x.url) || "#")}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a><br><span class="meta">${esc(timeLabel(x.publishedAt))}. Coincidencia por nombre; lee la alerta para saber el producto y el lote.</span></p>`).join("")}</div>` : ""}
-    <details><summary>Por qué este puntaje</summary>
+    ${intel.alertas.length ? `<div class="sanction"><h5>Alertas del INVIMA que nombran a la empresa</h5>${intel.alertas.slice(0, 4).map(x => `<p><a href="${esc(officialUrl(x.url) || "#")}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a><br><span class="meta">${esc(timeLabel(x.publishedAt))}. Coincidencia por nombre; consulte en la alerta el producto y el lote.</span></p>`).join("")}</div>` : ""}
+    <details><summary>Detalle del puntaje</summary>
       ${a.factors.length ? `<ul class="factors">${a.factors.map(f => `<li><b class="${f.delta < 0 ? "neg" : "pos"}">${f.delta > 0 ? "+" : ""}${f.delta}</b> ${esc(f.label)}</li>`).join("")}</ul>` : '<p class="muted">Sin datos suficientes para puntuar.</p>'}
-      <p class="field-hint">Parte de 50. Los registros vencidos que ya fueron renovados no cuentan. ${intel.alertsChecked ? "Alertas revisadas en el listado reciente del INVIMA." : "No se pudo revisar el listado de alertas."} <a href="#/guia">Cómo se calcula</a></p>
+      <p class="field-hint">El puntaje inicial es 50. Los registros vencidos que ya fueron renovados no se tienen en cuenta. ${intel.alertsChecked ? "Alertas revisadas en el listado reciente del INVIMA." : "No se pudo revisar el listado de alertas."} <a href="#/guia">Cómo se calcula</a></p>
     </details>
     ${reg && reg.total ? `<details><summary>Registros INVIMA vigentes (${reg.vigentes}${reg.vencidos ? `, ${reg.vencidos} vencidos sin renovar` : ""}${reg.cancelados ? `, ${reg.cancelados} cancelados` : ""})</summary>${registrosTable(reg.actuales, 12)}${reg.renovados ? `<p class="field-hint">${reg.renovados} registro(s) vencido(s) ya renovado(s) no se muestran.</p>` : ""}</details>` : ""}
-    <details><summary>Dónde verificar más</summary><div class="ext-links">${companyLinks().map(l => `<a class="ext-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.kind)}">${esc(l.label)} ↗</a>`).join("")}</div>
-      <p class="field-hint">Busca “${esc(intel.name)}” en cada fuente. CanastaClara no tiene acceso automático a procesos judiciales: revísalos en la Rama Judicial.</p></details>`;
+    <details><summary>Otras fuentes de verificación</summary><div class="ext-links">${companyLinks().map(l => `<a class="ext-link" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer" title="${esc(l.kind)}">${esc(l.label)} ↗</a>`).join("")}</div>
+      <p class="field-hint">Busque «${esc(intel.name)}» en cada fuente. Los procesos judiciales no se consultan desde CanastaClara; revíselos en la página de la Rama Judicial.</p></details>`;
 }
 
 /* ---------- INICIO ---------- */
 Views.home = async function (el) {
   el.innerHTML = `
   <section class="hero">
-    <h1>¿Qué hay en lo que <span class="hl">compras</span>?</h1>
-    <p class="lede">Busca un alimento empacado y mira su semáforo, sus sellos, sus aditivos y la empresa detrás.</p>
+    <h1>Consulta de alimentos empacados</h1>
+    <p class="lede">Escriba el nombre, la marca o el código de barras de un producto para ver su semáforo, sus sellos de advertencia, sus aditivos y los datos de la empresa.</p>
     <form class="search-box" id="homeSearch" role="search">
       <input type="search" name="q" placeholder="Producto, marca o código de barras" autocomplete="off" aria-label="Buscar producto">
       <button class="btn btn-primary" type="submit">Buscar</button>
@@ -146,16 +146,16 @@ Views.home = async function (el) {
   </section>
 
   <div class="stat-strip">
-    <div class="stat"><b class="c-mint" id="statOff">…</b><span>productos de Colombia</span></div>
-    <div class="stat"><b class="c-amber" id="statAdd">${Object.keys(ADDITIVES).length}</b><span>aditivos con ficha</span></div>
-    <div class="stat"><b class="c-cyan" id="statReports">0</b><span>reportes tuyos</span></div>
+    <div class="stat"><b class="c-mint" id="statOff">…</b><span>snacks registrados en Colombia</span></div>
+    <div class="stat"><b class="c-amber" id="statAdd">${Object.keys(ADDITIVES).length}</b><span>aditivos en el catálogo</span></div>
+    <div class="stat"><b class="c-cyan" id="statReports">0</b><span>reportes guardados</span></div>
   </div>
 
-  <div class="section-label">Tres pasos</div>
+  <div class="section-label">Funciones principales</div>
   <div class="steps">
-    <a class="step" href="#/buscar"><i>1</i><h3>Busca</h3><p>Semáforo de 0 a 100 y sellos de advertencia.</p></a>
-    <a class="step" href="#/comparar"><i>2</i><h3>Compara</h3><p>Dos productos lado a lado.</p></a>
-    <a class="step" href="#/empresas"><i>3</i><h3>Conoce la empresa</h3><p>Registros INVIMA y antecedentes públicos.</p></a>
+    <a class="step" href="#/buscar"><h3>Buscar un producto</h3><p>Semáforo de 0 a 100, sellos, nutrientes y aditivos.</p></a>
+    <a class="step" href="#/comparar"><h3>Comparar dos productos</h3><p>Puntaje, sellos y nutrientes en una misma tabla.</p></a>
+    <a class="step" href="#/empresas"><h3>Consultar una empresa</h3><p>Registros del INVIMA, alertas y sanciones públicas.</p></a>
   </div>`;
 
   const qc = document.getElementById("quickCats");
@@ -178,7 +178,7 @@ Views.home = async function (el) {
 
   OFF.byCategory("en:snacks", { pageSize: 1 }).then(d => {
     const s = document.getElementById("statOff");
-    if (s) s.textContent = d.count ? (d.count > 999 ? (d.count / 1000).toFixed(1) + "k+" : d.count) : "—";
+    if (s) s.textContent = d.count ? d.count.toLocaleString("es-CO") : "—";
   }).catch(() => { const s = document.getElementById("statOff"); if (s) s.textContent = "—"; });
 };
 
@@ -192,26 +192,26 @@ Views.buscar = async function (el, params) {
   const st = reactive({ colombiaOnly: params.get("co") !== "0", nutriscore: "", nova: "", items: null, count: 0, pageSize: 24 });
 
   el.innerHTML = `
-  <h1 class="page-title">${cat ? esc(label) : (q ? "Resultados para “" + esc(q) + "”" : "Buscar productos")}</h1>
+  <h1 class="page-title">${cat ? esc(label) : (q ? "Resultados para «" + esc(q) + "»" : "Buscar productos")}</h1>
   <form class="search-box" id="searchForm" role="search">
-    <input type="search" name="q" value="${esc(q)}" placeholder="Ej: papas limón, leche entera, 7702001…" autocomplete="off" aria-label="Buscar producto">
+    <input type="search" name="q" value="${esc(q)}" placeholder="Ejemplo: papas limón, leche entera, 7702001" autocomplete="off" aria-label="Buscar producto">
     <button class="btn btn-primary" type="submit">Buscar</button>
   </form>
   <div class="filters" role="group" aria-label="Filtros">
     <button class="chip" data-f="co">Solo Colombia</button>
     ${["a","b","c","d","e"].map(g => `<button class="chip" data-f="ns" data-v="${g}">Nutri ${g.toUpperCase()}</button>`).join("")}
     <button class="chip" data-f="nova" data-v="4">Ultraprocesados</button>
-    <button class="chip" data-f="nova" data-v="1">Naturales</button>
+    <button class="chip" data-f="nova" data-v="1">Sin procesar</button>
   </div>
-  <div id="results" aria-live="polite">${q || cat ? "" : '<p class="muted">Escribe un nombre o elige una categoría en el inicio.</p>'}</div>
+  <div id="results" aria-live="polite">${q || cat ? "" : '<p class="muted">Escriba el nombre de un producto o seleccione una categoría en la página de inicio.</p>'}</div>
   <aside class="off-cta" id="offCta" hidden>
-    <div><b>¿No encuentras tu producto?</b><br><span class="muted">Agrégalo a Open Food Facts con tu propia cuenta y aparecerá aquí.</span></div>
+    <div><b>El producto no aparece</b><br><span class="muted">Puede agregarlo a Open Food Facts con su cuenta. Aparecerá en la búsqueda cuando esa base se actualice.</span></div>
     <div class="ext-links"><a class="btn btn-primary btn-sm" id="offCtaKit" href="#/reportar">Preparar datos</a><a class="btn btn-ghost btn-sm" href="https://world.openfoodfacts.org/" target="_blank" rel="noopener noreferrer">Abrir Open Food Facts ↗</a></div>
   </aside>
   <div class="pager" id="pager" hidden>
-    <button class="btn btn-ghost" id="pgPrev">← Anterior</button>
+    <button class="btn btn-ghost" id="pgPrev">Anterior</button>
     <span class="pg-info" id="pgInfo"></span>
-    <button class="btn btn-ghost" id="pgNext">Siguiente →</button>
+    <button class="btn btn-ghost" id="pgNext">Siguiente</button>
   </div>`;
 
   const resultsEl = document.getElementById("results");
@@ -226,9 +226,9 @@ Views.buscar = async function (el, params) {
     if (!st.items) return;
     const list = st.items.filter(p => (!st.nutriscore || (p.nutriscore_grade || "") === st.nutriscore) && (!st.nova || String(p.nova_group || "") === st.nova));
     if (!list.length) {
-      resultsEl.innerHTML = emptyState("Sin resultados", st.items.length ? "Ningún producto de esta página cumple los filtros. Quita alguno." : "Prueba otro término o quita “Solo Colombia”.");
+      resultsEl.innerHTML = emptyState("Sin resultados", st.items.length ? "Ningún producto de esta página cumple los filtros seleccionados." : "Use otro término o desactive el filtro «Solo Colombia».");
     } else {
-      resultsEl.innerHTML = `<p class="muted">${list.length} de ${st.items.length} en esta página · ${st.count.toLocaleString("es-CO")} en total</p><div class="grid">${list.map(productCard).join("")}</div>`;
+      resultsEl.innerHTML = `<p class="muted">${list.length} de ${st.items.length} en esta página, ${st.count.toLocaleString("es-CO")} en total</p><div class="grid">${list.map(productCard).join("")}</div>`;
     }
     document.getElementById("offCta").hidden = false;
     document.getElementById("offCtaKit").href = "#/reportar?off=1" + (q ? "&producto=" + encodeURIComponent(q.slice(0, 120)) : "");
@@ -250,7 +250,7 @@ Views.buscar = async function (el, params) {
       st.items = d.products;
     } catch (err) {
       st.items = null;
-      resultsEl.innerHTML = errorBox(err.message, "Open Food Facts no respondió. Inténtalo en unos segundos.");
+      resultsEl.innerHTML = errorBox(err.message, "Open Food Facts no respondió. Repita la consulta en unos segundos.");
     }
   }
   watch(st, key => {
@@ -292,14 +292,14 @@ const NUTRI_ROWS = [
 ];
 
 Views.producto = async function (el, code) {
-  el.innerHTML = `<a class="crumb" href="#/buscar">← Buscar</a><div class="skeleton tall"></div>`;
+  el.innerHTML = `<a class="crumb" href="#/buscar">Volver a Buscar</a><div class="skeleton tall"></div>`;
   let p;
   try { p = await OFF.product(code); }
   catch (err) { el.innerHTML = errorBox(err.message); return; }
   if (!el.isConnected) return;
   if (!p) {
     el.innerHTML = emptyState("Producto no encontrado", "El código " + code + " no está en Open Food Facts.") +
-      `<p style="text-align:center"><a class="btn btn-ghost" href="#/buscar">← Volver a buscar</a></p>`;
+      `<p style="text-align:center"><a class="btn btn-ghost" href="#/buscar">Volver a la búsqueda</a></p>`;
     return;
   }
 
@@ -324,12 +324,12 @@ Views.producto = async function (el, code) {
   }).join("");
 
   el.innerHTML = `
-  <a class="crumb" href="#/buscar">← Buscar</a>
+  <a class="crumb" href="#/buscar">Volver a Buscar</a>
   <div class="dossier-head">
     <div class="dossier-img">${safeProductImage(p.image_front_url) ? `<img src="${esc(safeProductImage(p.image_front_url))}" alt="${esc(p.product_name || "")}">` : '<span class="muted">Sin foto</span>'}</div>
     <div class="dossier-title">
       <h2>${esc(p.product_name || "Producto sin nombre")}</h2>
-      <p class="dossier-meta">${esc(brand || "Marca no registrada")}${p.quantity ? " · " + esc(p.quantity) : ""}</p>
+      <p class="dossier-meta">${esc(brand || "Marca no registrada")}${p.quantity ? ", " + esc(p.quantity) : ""}</p>
       <div class="pcard-badges">${nutriscoreBadge(p.nutriscore_grade)}${novaBadge(p.nova_group)}${allergens.length ? `<span class="badge danger">Alérgenos: ${esc(allergens.join(", "))}</span>` : ""}</div>
       <div class="dossier-actions">
         <button class="btn btn-primary" id="btnCompare" type="button">Comparar</button>
@@ -344,8 +344,8 @@ Views.producto = async function (el, code) {
   <div class="panel">
     <h3>Sellos de advertencia <span class="muted" style="font-weight:400">(estimados)</span></h3>
     ${applied.length ? `<div class="seals">${applied.map(sealHTML).join("")}</div>`
-      : `<div class="none-ok">✓ No se estima ningún sello de advertencia.</div>`}
-    <p class="field-hint" style="margin-top:10px">Según la Res. 2492/2022 y datos de Open Food Facts${unknown ? `; faltan datos para ${unknown} criterio(s)` : ""}. El sello oficial lo define el fabricante. <a href="#/guia">Cómo se calcula</a></p>
+      : `<div class="none-ok">No se estima ningún sello de advertencia.</div>`}
+    <p class="field-hint" style="margin-top:10px">Estimación según la Resolución 2492 de 2022 y los datos de Open Food Facts${unknown ? `; faltan datos para ${unknown} criterio(s)` : ""}. El sello oficial lo define el fabricante. <a href="#/guia">Cómo se calcula</a></p>
   </div>
 
   <details open><summary>Nutrientes por 100 g o ml</summary>
@@ -354,7 +354,7 @@ Views.producto = async function (el, code) {
 
   <details ${additives.length ? "open" : ""}><summary>Aditivos (${additives.length})</summary>
     ${additives.length ? `<div class="ing-list">${additives.map(riskChip).join("")}</div>${RISK_LEGEND}`
-      : '<p class="muted">No declara aditivos, o faltan datos de ingredientes.</p>'}
+      : '<p class="muted">El producto no declara aditivos o no tiene registrados sus ingredientes.</p>'}
   </details>
 
   <details><summary>Ingredientes (${ingredients.length})</summary>
@@ -387,9 +387,9 @@ Views.producto = async function (el, code) {
   paintBtn();
   watch(CompareStore, paintBtn, el);
   btn.addEventListener("click", () => {
-    if (CompareStore.a?.code === p.code) { CompareStore.a = null; toast("Quitado de la comparación"); }
-    else if (CompareStore.b?.code === p.code) { CompareStore.b = null; toast("Quitado de la comparación"); }
-    else if (!CompareStore.a) { CompareStore.a = p; toast("Guardado. Elige otro producto"); }
+    if (CompareStore.a?.code === p.code) { CompareStore.a = null; toast("Producto retirado de la comparación"); }
+    else if (CompareStore.b?.code === p.code) { CompareStore.b = null; toast("Producto retirado de la comparación"); }
+    else if (!CompareStore.a) { CompareStore.a = p; toast("Producto agregado. Seleccione el segundo"); }
     else if (!CompareStore.b) { CompareStore.b = p; location.hash = "#/comparar"; }
     else { CompareStore.b = p; location.hash = "#/comparar"; }
   });
@@ -401,12 +401,12 @@ Views.producto = async function (el, code) {
     companyPanel.innerHTML = `<h3><span class="k">Empresa</span>${esc(intel.name)}</h3>${companyIntelHTML(intel)}
       <p id="repLine"></p><div class="ext-links"><a class="ext-link" href="#/empresas?q=${encodeURIComponent(intel.name)}">Ver ficha completa</a></div>`;
     const line = document.getElementById("repLine");
-    const paint = () => { const k = Reports.forCompany(intel.name).length; line.innerHTML = k ? `<span class="badge warn">${k} reporte(s) tuyo(s)</span>` : ""; };
+    const paint = () => { const k = Reports.forCompany(intel.name).length; line.innerHTML = k ? `<span class="badge warn">${k} reporte(s) guardado(s)</span>` : ""; };
     paint();
     Reports.subscribe(paint, line);
   }
   if (!brand) {
-    invimaBody.innerHTML = '<p class="muted">Sin marca registrada: no se puede cruzar con el INVIMA.</p>';
+    invimaBody.innerHTML = '<p class="muted">El producto no tiene marca registrada, por lo que no se puede buscar en los registros del INVIMA.</p>';
     companyPanel.innerHTML = '<h3><span class="k">Empresa</span>Sin marca asociada</h3><p class="muted">Open Food Facts no registra la marca de este producto.</p>';
     return;
   }
@@ -414,11 +414,11 @@ Views.producto = async function (el, code) {
     if (!invimaBody.isConnected) return;
     const rel = relevantRegistros(brand, raw);
     if (!rel.total) {
-      invimaBody.innerHTML = `<p class="muted">No hay registros vigentes que coincidan con “${esc(brand)}”. Puede ser por la razón social; verifica en el INVIMA.</p>`;
+      invimaBody.innerHTML = `<p class="muted">No hay registros vigentes que coincidan con «${esc(brand)}». Es posible que el registro esté a nombre de otra razón social; consúltelo en el INVIMA.</p>`;
       companyIntel(brand).then(i => { if (companyPanel.isConnected) renderCompany(i); });
       return;
     }
-    invimaBody.innerHTML = `<p class="field-hint">${rel.vigentes} vigentes${rel.vencidos ? `, ${rel.vencidos} vencidos sin renovar` : ""}${rel.renovados ? ` · ${rel.renovados} renovados ocultos` : ""}.</p>${registrosTable(rel.actuales, 12)}
+    invimaBody.innerHTML = `<p class="field-hint">${rel.vigentes} vigentes${rel.vencidos ? `, ${rel.vencidos} vencidos sin renovar` : ""}${rel.renovados ? `, ${rel.renovados} renovados que no se muestran` : ""}.</p>${registrosTable(rel.actuales, 12)}
       <p class="field-hint" style="margin-top:8px">Fuente: <a href="https://www.datos.gov.co/d/ui32-p9f2" target="_blank" rel="noopener noreferrer">datos.gov.co</a></p>`;
     const titular = rel.actuales[0].titular || brand;
     companyIntel(titular).then(i => { if (companyPanel.isConnected) renderCompany(i); });
@@ -433,15 +433,15 @@ Views.producto = async function (el, code) {
 Views.componentes = async function (el, key) {
   if (key) {
     const normalized = componentCode(key);
-    if (!normalized) { el.innerHTML = emptyState("Código inválido", "Usa un código E, por ejemplo E211."); return; }
+    if (!normalized) { el.innerHTML = emptyState("Código inválido", "Use un código E, por ejemplo E211."); return; }
     const a = ADDITIVES[normalized];
-    el.innerHTML = `<a class="crumb" href="#/componentes">← Aditivos</a>
-      <h1 class="page-title">${esc(normalized.toUpperCase())} · ${esc(a?.nombre || SCIENCE_NAMES[normalized] || "Sin ficha")}</h1>
+    el.innerHTML = `<a class="crumb" href="#/componentes">Volver a Aditivos</a>
+      <h1 class="page-title">${esc(a?.nombre || SCIENCE_NAMES[normalized] || "Sin ficha")} (${esc(normalized.toUpperCase())})</h1>
       <p class="page-sub">${esc(a?.funcion || "Función no verificada")}</p>
       ${a?.riesgo ? `<p><span class="badge ${a.riesgo === "alto" ? "danger" : a.riesgo === "bajo" ? "ok" : "warn"}">${esc(RISK_LABEL[a.riesgo] || "Sin clasificar")}</span></p>` : ""}
       <div class="panel">${componentEvidence(normalized)}</div>
       <div class="panel" style="margin-top:12px">${researchLinksHTML(normalized, "Buscar en otras fuentes")}</div>
-      <details open><summary>Estudios y evaluaciones</summary><div id="componentResearch" role="status">Consultando EFSA, DOI e INVIMA…</div></details>
+      <details open><summary>Estudios y evaluaciones</summary><div id="componentResearch" role="status">Consultando las fuentes…</div></details>
       <details><summary>Marcos generales</summary><div id="officialComponentDocuments">Consultando…</div></details>`;
     renderResearch(document.getElementById("componentResearch"), researchTerm(normalized), normalized);
     document.querySelector("#officialComponentDocuments").closest("details").addEventListener("toggle", function (ev) {
@@ -452,7 +452,7 @@ Views.componentes = async function (el, key) {
 
   el.innerHTML = `
   <h1 class="page-title">Aditivos</h1>
-  <p class="page-sub">Qué son, para qué sirven y qué dicen las fuentes oficiales.</p>
+  <p class="page-sub">Función de cada aditivo, grado de precaución y referencias oficiales.</p>
   <form class="search-box" id="addSearch" role="search">
     <input type="search" name="q" placeholder="Código (E211) o nombre" autocomplete="off" aria-label="Buscar aditivo">
     <button class="btn btn-primary" type="submit">Filtrar</button>
@@ -466,7 +466,7 @@ Views.componentes = async function (el, key) {
   </div>
   <div class="grid" id="addGrid"></div>
   <p id="componentSync" class="field-hint" style="margin-top:14px"></p>
-  <p style="margin-top:10px"><a class="ext-link" href="#/investigar">Investigar otro ingrediente</a></p>`;
+  <p style="margin-top:10px"><a class="ext-link" href="#/investigar">Consultar otro ingrediente</a></p>`;
 
   // Estado reactivo: la cuadrícula se repinta al filtrar y cuando llegan aditivos nuevos de fuentes oficiales.
   const st = reactive({ term: "", risk: "" });
@@ -478,7 +478,7 @@ Views.componentes = async function (el, key) {
       <span class="badge ${a.riesgo === "alto" ? "danger" : a.riesgo === "bajo" ? "ok" : a.riesgo === "desconocido" ? "na" : "warn"}">${esc(k.toUpperCase())}</span>
       <div class="pcard-name">${esc(a.nombre)}</div>
       <div class="pcard-brand">${esc(a.funcion || "")}</div>
-      ${a.officialReference ? '<span class="badge src">Referencia EFSA</span>' : ""}</a>`).join("") || emptyState("Sin coincidencias", "Prueba otro nombre o código.");
+      ${a.officialReference ? '<span class="badge src">Referencia EFSA</span>' : ""}</a>`).join("") || emptyState("Sin coincidencias", "Use otro nombre o código.");
     el.querySelectorAll("[data-risk]").forEach(b => b.classList.toggle("active", b.dataset.risk === st.risk));
   }
   watch(st, render, el);
@@ -489,7 +489,7 @@ Views.componentes = async function (el, key) {
   loadOfficial("documents").then(data => {
     if (!sync.isConnected) return;
     const added = integrateOfficialComponents(data);
-    sync.textContent = `Fuentes consultadas: ${timeLabel(data.fetchedAt)}${added ? ` · ${added} aditivos nuevos` : ""}.`;
+    sync.textContent = `Fuentes consultadas: ${timeLabel(data.fetchedAt)}${added ? `, ${added} aditivos nuevos` : ""}.`;
   }).catch(() => { if (sync.isConnected) sync.textContent = "Sin conexión con las fuentes oficiales; se muestra el catálogo local."; });
   document.getElementById("addSearch").addEventListener("submit", e => { e.preventDefault(); st.term = e.target.q.value.trim().toLowerCase(); });
   document.getElementById("addSearch").q.addEventListener("input", e => { st.term = e.target.value.trim().toLowerCase(); });
@@ -503,11 +503,11 @@ Views.empresas = async function (el, params) {
   <h1 class="page-title">Empresas</h1>
   <p class="page-sub">Concepto sanitario, registros vigentes, alertas y antecedentes públicos de cada empresa.</p>
   <form class="search-box" id="compSearch" role="search">
-    <input type="search" name="q" value="${esc(q0)}" placeholder="Razón social o marca: Colombina, Alpina…" autocomplete="off" aria-label="Buscar empresa">
+    <input type="search" name="q" value="${esc(q0)}" placeholder="Razón social o marca" autocomplete="off" aria-label="Buscar empresa">
     <button class="btn btn-primary" type="submit">Buscar</button>
   </form>
   <div id="compResults" style="margin-top:22px" aria-live="polite"></div>
-  <p class="field-hint" style="margin-top:20px">Indicador automático con datos abiertos. No es una acusación ni reemplaza la verificación en INVIMA, SIC o RUES.</p>`;
+  <p class="field-hint" style="margin-top:20px">El puntaje se calcula automáticamente con datos abiertos y no constituye una acusación. Verifique la información en el INVIMA, la Superintendencia de Industria y Comercio o el Registro Único Empresarial y Social.</p>`;
 
   const resultsEl = document.getElementById("compResults");
   async function run(q) {
@@ -537,12 +537,12 @@ Views.empresas = async function (el, params) {
         </article>`);
       }
       if (!shown.length && sancionesFor(q).length) parts.push(`<div class="company-card"><h4>${esc(q)}</h4>${sancionesHTML(q)}</div>`);
-      if (groups.length > shown.length) parts.push(`<p class="field-hint">Mostrando ${shown.length} de ${groups.length} empresas. Afina la búsqueda con más palabras.</p>`);
+      if (groups.length > shown.length) parts.push(`<p class="field-hint">Se muestran ${shown.length} de ${groups.length} empresas. Agregue otra palabra para reducir la lista.</p>`);
       if (rel.total) {
         parts.push(`<details><summary>Registros sanitarios vigentes (${rel.vigentes}${rel.vencidos ? `, ${rel.vencidos} vencidos sin renovar` : ""})</summary>${registrosTable(rel.actuales, 20)}${rel.renovados ? `<p class="field-hint">${rel.renovados} registro(s) vencido(s) ya renovado(s) no se muestran.</p>` : ""}</details>`);
       }
-      resultsEl.innerHTML = parts.length ? parts.join("") : emptyState("Sin coincidencias", "No hay empresas ni registros que contengan todas las palabras de “" + q + "”. Prueba la razón social exacta.");
-      const paint = () => resultsEl.querySelectorAll(".rep-slot").forEach(sl => { const k = Reports.forCompany(sl.dataset.company).length; sl.innerHTML = k ? `<span class="badge warn">${k} reporte(s) tuyo(s)</span>` : ""; });
+      resultsEl.innerHTML = parts.length ? parts.join("") : emptyState("Sin coincidencias", "No hay empresas ni registros que contengan todas las palabras de «" + q + "». Use la razón social exacta.");
+      const paint = () => resultsEl.querySelectorAll(".rep-slot").forEach(sl => { const k = Reports.forCompany(sl.dataset.company).length; sl.innerHTML = k ? `<span class="badge warn">${k} reporte(s) guardado(s)</span>` : ""; });
       paint();
       Reports.subscribe(paint, resultsEl);
     } catch (err) {
@@ -557,9 +557,9 @@ Views.empresas = async function (el, params) {
 Views.comparar = async function (el) {
   el.innerHTML = `
   <h1 class="page-title">Comparar</h1>
-  <p class="page-sub">Elige dos productos y mira cuál conviene más.</p>
+  <p class="page-sub">Seleccione dos productos para comparar su puntaje, sus sellos, sus aditivos y sus nutrientes.</p>
   <div class="compare-slots">
-    <div class="compare-slot" id="slotA"></div><div class="vs-badge">VS</div><div class="compare-slot" id="slotB"></div>
+    <div class="compare-slot" id="slotA"></div><div class="vs-badge">y</div><div class="compare-slot" id="slotB"></div>
   </div>
   <div id="compareOut" aria-live="polite"></div>`;
 
@@ -602,21 +602,21 @@ Views.comparar = async function (el) {
     if (shown.a !== A) { slotHTML(document.getElementById("slotA"), A); shown.a = A; }
     if (shown.b !== B) { slotHTML(document.getElementById("slotB"), B); shown.b = B; }
     const out = document.getElementById("compareOut");
-    if (!A || !B) { out.innerHTML = '<p class="muted" style="margin-top:18px">Selecciona dos productos para ver la comparación.</p>'; return; }
+    if (!A || !B) { out.innerHTML = '<p class="muted" style="margin-top:18px">Seleccione dos productos para ver la comparación.</p>'; return; }
     const sA = productScore(A), sB = productScore(B);
     const winner = sA.score != null && sB.score != null && sA.score !== sB.score ? (sA.score > sB.score ? "A" : "B") : "";
     const rows = NUTRI_ROWS.map(([key, label, un, , good, factor]) => {
       let va = (A.nutriments || {})[key], vb = (B.nutriments || {})[key];
       if (factor) { va = va != null ? va * factor : null; vb = vb != null ? vb * factor : null; }
       const w = va != null && vb != null && va !== vb ? (good ? (va > vb ? "A" : "B") : (va < vb ? "A" : "B")) : "";
-      return `<tr><td>${label}</td><td class="num">${va == null ? "—" : fmt(va) + " " + un}${w === "A" ? '<span class="winner-tag">mejor</span>' : ""}</td><td class="num">${vb == null ? "—" : fmt(vb) + " " + un}${w === "B" ? '<span class="winner-tag">mejor</span>' : ""}</td></tr>`;
+      return `<tr><td>${label}</td><td class="num">${va == null ? "—" : fmt(va) + " " + un}${w === "A" ? '<span class="winner-tag">más favorable</span>' : ""}</td><td class="num">${vb == null ? "—" : fmt(vb) + " " + un}${w === "B" ? '<span class="winner-tag">más favorable</span>' : ""}</td></tr>`;
     }).join("");
     const addA = extractAdditives(A), addB = extractAdditives(B);
     const selA = computeSellos(A).filter(s => s.aplica === true), selB = computeSellos(B).filter(s => s.aplica === true);
     out.innerHTML = `
     <div class="cmp-verdicts">
-      <div class="${winner === "A" ? "cmp-win" : ""}">${verdictCard(sA, true)}${winner === "A" ? '<p style="margin:6px 0 0"><span class="winner-tag" style="margin:0">Mejor opción</span></p>' : ""}</div>
-      <div class="${winner === "B" ? "cmp-win" : ""}">${verdictCard(sB, true)}${winner === "B" ? '<p style="margin:6px 0 0"><span class="winner-tag" style="margin:0">Mejor opción</span></p>' : ""}</div>
+      <div class="${winner === "A" ? "cmp-win" : ""}">${verdictCard(sA, true)}${winner === "A" ? '<p style="margin:6px 0 0"><span class="winner-tag" style="margin:0">Mayor puntaje</span></p>' : ""}</div>
+      <div class="${winner === "B" ? "cmp-win" : ""}">${verdictCard(sB, true)}${winner === "B" ? '<p style="margin:6px 0 0"><span class="winner-tag" style="margin:0">Mayor puntaje</span></p>' : ""}</div>
     </div>
     <div class="panel"><div class="tbl-wrap"><table class="tbl">
       <thead><tr><th></th><th class="num" title="${esc(A.product_name || "")}">1.º</th><th class="num" title="${esc(B.product_name || "")}">2.º</th></tr></thead>
@@ -626,7 +626,7 @@ Views.comparar = async function (el) {
         <tr><td>NOVA</td><td class="num">${esc(A.nova_group || "—")}</td><td class="num">${esc(B.nova_group || "—")}</td></tr>
         ${rows}
       </tbody></table></div>
-      <p class="field-hint" style="margin-top:10px">Semáforo propio: Nutri-Score, NOVA, sellos y aditivos. No sustituye asesoría nutricional. <a href="#/guia">Cómo se calcula</a></p></div>
+      <p class="field-hint" style="margin-top:10px">El puntaje combina Nutri-Score, NOVA, sellos y aditivos. No reemplaza la orientación de un profesional en nutrición. <a href="#/guia">Cómo se calcula</a></p></div>
     <div class="dossier-grid" style="margin-top:14px">
       <details open><summary>Aditivos del 1.º</summary><div class="ing-list">${addA.length ? addA.map(riskChip).join("") : '<span class="muted">Ninguno declarado</span>'}</div></details>
       <details open><summary>Aditivos del 2.º</summary><div class="ing-list">${addB.length ? addB.map(riskChip).join("") : '<span class="muted">Ninguno declarado</span>'}</div></details>
@@ -640,20 +640,20 @@ Views.comparar = async function (el) {
 Views.noticias = async function (el) {
   el.innerHTML = `
   <h1 class="page-title">Noticias y normas</h1>
-  <p class="page-sub">Titulares recuperados de EFSA e INVIMA, con fecha y fuente.</p>
+  <p class="page-sub">Publicaciones recientes de la EFSA y el INVIMA, con fecha y enlace a la fuente.</p>
   <div id="officialNews" class="official-news">Consultando fuentes oficiales…</div>
   <div class="news-grid">
     <div>
-      <div class="section-label">Normas clave</div>
-      ${NORMATIVAS.map(n => `<div class="news-item law"><h5><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)} ↗</a></h5><p>${esc(n.resumen)}</p><div class="meta">${esc(n.entidad)} · ${esc(n.anio)}</div></div>`).join("")}
+      <div class="section-label">Normativa aplicable</div>
+      ${NORMATIVAS.map(n => `<div class="news-item law"><h5><a href="${esc(n.url)}" target="_blank" rel="noopener noreferrer">${esc(n.titulo)} ↗</a></h5><p>${esc(n.resumen)}</p><div class="meta">${esc(n.entidad)}, ${esc(n.anio)}</div></div>`).join("")}
     </div>
     <div>
-      <div class="section-label">Sanciones públicas destacadas</div>
-      ${SANCIONES.map(s => `<div class="news-item"><h5><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.autoridad)} · ${esc(s.ref)} ↗</a></h5><p>${esc(s.tema)}. ${esc(s.monto)}.</p><div class="meta">${esc(s.estado)}</div></div>`).join("")}
-      <div class="section-label">Dónde verificar</div>
+      <div class="section-label">Sanciones públicas</div>
+      ${SANCIONES.map(s => `<div class="news-item"><h5><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.autoridad)}, ${esc(s.ref)} ↗</a></h5><p>${esc(s.tema)}. ${esc(s.monto)}.</p><div class="meta">${esc(s.estado)}</div></div>`).join("")}
+      <div class="section-label">Portales de consulta</div>
       ${NEWS_SOURCES.map(s => `<div class="news-item"><h5><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.nombre)} ↗</a></h5><p>${esc(s.desc)}</p></div>`).join("")}
-      <div class="alert-row crit"><h5>¿Algo anda mal con un producto?</h5><p>Guarda empaque, lote y factura, y reporta al INVIMA o a la SIC.</p>
-        <div class="meta"><a href="https://www.invima.gov.co/atencion-al-ciudadano" target="_blank" rel="noopener noreferrer">INVIMA ↗</a> · <a href="https://www.sic.gov.co" target="_blank" rel="noopener noreferrer">SIC ↗</a></div></div>
+      <div class="alert-row crit"><h5>Si un producto presenta un problema</h5><p>Conserve el empaque, el número de lote y la factura, y presente el caso ante el INVIMA o la Superintendencia de Industria y Comercio.</p>
+        <div class="meta"><a href="https://www.invima.gov.co/atencion-al-ciudadano" target="_blank" rel="noopener noreferrer">INVIMA ↗</a> <a href="https://www.sic.gov.co" target="_blank" rel="noopener noreferrer">Superintendencia de Industria y Comercio ↗</a></div></div>
     </div>
   </div>`;
   renderOfficialNews(document.getElementById("officialNews"));
@@ -663,43 +663,43 @@ Views.noticias = async function (el) {
 Views.guia = async function (el) {
   el.innerHTML = `
   <h1 class="page-title">Cómo se calcula</h1>
-  <p class="page-sub">Todo es una estimación con datos públicos. Sirve para orientarte, no para decidir por ti.</p>
+  <p class="page-sub">Los resultados son estimaciones hechas con datos públicos y tienen carácter orientativo.</p>
   <div class="prose">
   <details open><summary>Semáforo del producto (0–100)</summary>
-    <div class="tbl-wrap"><table class="tbl rule-table"><thead><tr><th>Criterio</th><th class="num">Máx.</th></tr></thead><tbody>
+    <div class="tbl-wrap"><table class="tbl rule-table"><thead><tr><th>Criterio</th><th class="num">Máximo</th></tr></thead><tbody>
       <tr><td>Nutri-Score (A a E)</td><td class="num">40</td></tr>
       <tr><td>NOVA (1 a 4)</td><td class="num">30</td></tr>
       <tr><td>Sin sellos de advertencia</td><td class="num">20</td></tr>
       <tr><td>Sin aditivos de precaución</td><td class="num">10</td></tr></tbody></table></div>
-    <p><span class="badge ok">70 o más</span> buena opción · <span class="badge warn">45 a 69</span> con moderación · <span class="badge danger">menos de 45</span> limítalo. Si falta un dato se usa un valor neutro y se avisa.</p>
+    <p><span class="badge ok">70 o más</span> resultado favorable, <span class="badge warn">45 a 69</span> resultado intermedio, <span class="badge danger">menos de 45</span> resultado desfavorable. Si falta un dato, se usa un valor neutro y se informa en la ficha.</p>
   </details>
   <details><summary>Sellos de advertencia</summary>
-    <p>Res. 2492/2022, corregida por la Res. 254/2023. Se activa un sello cuando el producto, por 100 g o ml, supera:</p>
+    <p>Se aplica la Resolución 2492 de 2022, corregida por la Resolución 254 de 2023. Un sello se estima cuando el producto supera alguno de estos límites por 100 g o 100 ml:</p>
     <div class="tbl-wrap"><table class="tbl rule-table"><thead><tr><th>Sello</th><th>Umbral</th></tr></thead><tbody>
       <tr><td>Azúcares</td><td>10 % o más de la energía</td></tr>
       <tr><td>Grasas saturadas</td><td>10 % o más de la energía</td></tr>
       <tr><td>Grasas trans</td><td>1 % o más de la energía</td></tr>
-      <tr><td>Sodio</td><td>1 mg por kcal, o 300 mg (sólidos) · 40 mg (bebidas sin energía)</td></tr>
-      <tr><td>Edulcorantes</td><td>Si contiene cualquiera</td></tr></tbody></table></div>
-    <p class="field-hint">Open Food Facts no separa azúcares libres: usamos azúcares totales, por lo que alimentos con azúcar natural pueden marcarse de más. El sello oficial lo define el fabricante. MinSalud ha publicado un borrador (2026) que podría cambiar estas reglas.</p>
+      <tr><td>Sodio</td><td>1 mg por kcal o 300 mg en sólidos; 40 mg en bebidas sin energía</td></tr>
+      <tr><td>Edulcorantes</td><td>Presencia de cualquier edulcorante</td></tr></tbody></table></div>
+    <p class="field-hint">Open Food Facts no registra los azúcares libres por separado. El cálculo usa los azúcares totales, por lo que un alimento con azúcar natural puede recibir un sello que no le corresponde. El sello oficial lo define el fabricante. El Ministerio de Salud publicó un borrador (2026) que podría cambiar estas reglas.</p>
   </details>
   <details><summary>Calificación de empresas</summary>
-    <p>Parte de 50 puntos y suma o resta según fuentes públicas:</p>
+    <p>El puntaje inicial es 50 y cambia según estas fuentes públicas:</p>
     <ul><li><b>Concepto sanitario</b> de sus establecimientos: de −30 a +30.</li>
     <li><b>Registros INVIMA vigentes</b> frente a vencidos: de −20 a +25. Un registro vencido que ya fue renovado no cuenta.</li>
-    <li><b>Cancelados o suspendidos:</b> −5 cada uno (máx. −15).</li>
-    <li><b>Alertas del INVIMA</b> que nombran a la empresa: −6 cada una (máx. −18).</li>
-    <li><b>Sanciones públicas</b> con fuente: −8 cada una (máx. −16).</li></ul>
-    <p><span class="badge ok">75 o más</span> confiable · <span class="badge warn">50 a 74</span> observación · <span class="badge danger">menos de 50</span> precaución. Cada empresa muestra el detalle en “Por qué este puntaje”.</p>
+    <li><b>Cancelados o suspendidos:</b> −5 cada uno (máximo −15).</li>
+    <li><b>Alertas del INVIMA</b> que nombran a la empresa: −6 cada una (máximo −18).</li>
+    <li><b>Sanciones públicas</b> con fuente: −8 cada una (máximo −16).</li></ul>
+    <p><span class="badge ok">75 o más</span> confiable, <span class="badge warn">50 a 74</span> observación, <span class="badge danger">menos de 50</span> precaución. El cálculo de cada empresa aparece en «Detalle del puntaje».</p>
   </details>
   <details><summary>Antecedentes y alertas</summary>
-    <p>Mostramos sanciones con fuente pública y alertas del listado reciente del INVIMA que mencionan el nombre de la empresa. Se asocian por nombre: es una pista, no una prueba. Los procesos judiciales no se consultan automáticamente: usa los enlaces a la Rama Judicial y la SIC.</p>
+    <p>Se muestran las sanciones con fuente pública y las alertas recientes del INVIMA que mencionan el nombre de la empresa. La relación se hace por coincidencia de nombre, por lo que debe confirmarse en la fuente. Los procesos judiciales no se consultan automáticamente; para revisarlos están los enlaces a la Rama Judicial y a la Superintendencia de Industria y Comercio.</p>
   </details>
   <details><summary>Enlaces de investigación</summary>
-    <p>Cada aditivo se busca en PubMed, Europe PMC, ScienceDirect, Crossref, EFSA y otras fuentes. Puedes escribir el código (E955) o el nombre (sucralosa o sucralose): se traducen entre sí.</p>
+    <p>Cada aditivo se busca en PubMed, Europe PMC, ScienceDirect, Crossref, EFSA y otras fuentes. Puede escribir el código (E955) o el nombre (sucralosa o sucralose); la aplicación reconoce ambos.</p>
   </details>
-  <details><summary>Fuentes y límites</summary>
-    <ul><li>Productos: Open Food Facts (colaborativo, puede estar incompleto).</li><li>Registros y establecimientos: INVIMA en datos.gov.co.</li><li>Aditivos: EFSA, Comisión Europea y Colombia (Res. 2606/2009). La procedencia no es una aprobación conjunta.</li><li>Tus reportes viven solo en tu navegador.</li></ul>
+  <details><summary>Fuentes y limitaciones</summary>
+    <ul><li>Productos: Open Food Facts (base colaborativa que puede estar incompleta).</li><li>Registros y establecimientos: Instituto Nacional de Vigilancia de Medicamentos y Alimentos (INVIMA), en datos.gov.co.</li><li>Aditivos: Autoridad Europea de Seguridad Alimentaria (EFSA), Comisión Europea y Colombia (Resolución 2606 de 2009). Las referencias de cada jurisdicción no constituyen una aprobación conjunta.</li><li>Los reportes se guardan únicamente en su navegador.</li></ul>
   </details>
   </div>`;
 };
@@ -723,9 +723,9 @@ Views.reportar = async function (el, params) {
 
   el.innerHTML = `
   <h1 class="page-title">Reportar y contribuir</h1>
-  <p class="page-sub">Guarda un hallazgo, prepara una queja lista para el INVIMA o la SIC y ayuda a completar Open Food Facts.</p>
+  <p class="page-sub">Registre una irregularidad, prepare el texto de una queja para el INVIMA o la Superintendencia de Industria y Comercio, o reúna los datos de un producto para Open Food Facts.</p>
 
-  <div class="section-label">1 · ¿Qué encontraste?</div>
+  <div class="section-label">1. Tipo de hallazgo</div>
   <div class="option-grid" id="repOptions" role="radiogroup" aria-label="Tipo de hallazgo">
     ${REPORT_OPTIONS.map(o => `<button type="button" class="option-card" role="radio" data-opt="${o.id}" aria-checked="false"><b>${esc(o.titulo)}</b><span>${esc(o.pista)}</span></button>`).join("")}
   </div>
@@ -733,7 +733,7 @@ Views.reportar = async function (el, params) {
 
   <div class="dossier-grid">
     <div class="panel">
-      <h3>2 · Cuéntanos</h3>
+      <h3>2. Datos del hallazgo</h3>
       <form id="repForm" class="form-grid">
         <div class="field"><label for="repProducto">Producto</label><input id="repProducto" maxlength="120" name="producto" value="${esc(producto)}" required placeholder="Papas sabor limón x 45 g"></div>
         <div class="field"><label for="repEmpresa">Marca o empresa</label><input id="repEmpresa" maxlength="120" name="empresa" value="${esc(marca)}" required placeholder="Snacks del Valle S.A.S."></div>
@@ -744,31 +744,31 @@ Views.reportar = async function (el, params) {
             <label class="chip"><input type="radio" name="gravedad" value="media"> Media</label>
             <label class="chip"><input type="radio" name="gravedad" value="alta" checked> Alta</label>
           </div></div>
-        <div class="field full"><label for="reportDetalle">Descripción</label><textarea id="reportDetalle" maxlength="2000" name="detalle" placeholder="Qué viste y dónde. No incluyas datos personales."></textarea></div>
+        <div class="field full"><label for="reportDetalle">Descripción</label><textarea id="reportDetalle" maxlength="2000" name="detalle" placeholder="Describa lo observado y el lugar. No incluya datos personales."></textarea></div>
         <div class="field full"><details><summary>Más datos (opcional)</summary>
           <div class="form-grid" style="padding-bottom:6px">
             <div class="field"><label for="reportCode">Código de barras</label><input id="reportCode" name="code" inputmode="numeric" pattern="[0-9]{8}|[0-9]{12,14}" maxlength="14" value="${esc(code0)}" placeholder="7802225510196"></div>
             <div class="field"><label for="reportBatch">Lote</label><input id="reportBatch" name="lote" maxlength="80"></div>
             <div class="field"><label for="reportDate">Fecha</label><input id="reportDate" name="observado" type="date" max="${new Date().toISOString().slice(0, 10)}"></div>
             <div class="field"><label for="reportPlace">Comercio y ciudad</label><input id="reportPlace" name="lugar" maxlength="200"></div>
-            <div class="field full"><label for="reportEvidence">Enlace de evidencia (HTTPS)</label><input id="reportEvidence" name="evidencia" type="url" pattern="https://.*" maxlength="500" placeholder="https://…"><p class="field-hint">Solo se guarda el enlace.</p></div>
+            <div class="field full"><label for="reportEvidence">Enlace de evidencia (HTTPS)</label><input id="reportEvidence" name="evidencia" type="url" pattern="https://.*" maxlength="500" placeholder="https://…"><p class="field-hint">La aplicación guarda el enlace, no la imagen.</p></div>
           </div></details></div>
         <div class="field full"><button class="btn btn-primary" type="submit">Guardar en este navegador</button></div>
       </form>
     </div>
 
     <div class="panel">
-      <h3>3 · Queja lista para enviar</h3>
-      <p class="field-hint">Texto sin marcado, correos ni teléfonos. Cópialo y pégalo en el canal oficial.</p>
+      <h3>3. Texto de la queja</h3>
+      <p class="field-hint">El texto omite correos y teléfonos. Cópielo y péguelo en el canal oficial.</p>
       <textarea id="complaintText" class="complaint" readonly aria-label="Texto de la queja" rows="12"></textarea>
       <div class="ext-links"><button class="btn btn-primary btn-sm" id="copyComplaint" type="button">Copiar texto</button></div>
       <div id="complaintChannels"></div>
-      <p class="field-hint" style="margin-top:10px">CanastaClara no envía la queja por ti: no hay un servicio público verificado para recibirla desde otras aplicaciones, y el formulario oficial pide que te identifiques.</p>
+      <p class="field-hint" style="margin-top:10px">CanastaClara no envía la queja. El formulario oficial exige identificarse, por lo que debe presentarla directamente.</p>
     </div>
 
     <div class="panel span2" id="offPanel">
       <h3>Contribuir a Open Food Facts</h3>
-      <p class="muted">Prepara los datos y pégalos en Open Food Facts con tu propia cuenta. Tu usuario y contraseña nunca pasan por CanastaClara.</p>
+      <p class="muted">Complete los datos y péguelos en Open Food Facts con su cuenta. CanastaClara no solicita su usuario ni su contraseña.</p>
       <div class="form-grid">
         <div class="field"><label for="offCode">Código de barras</label><input id="offCode" inputmode="numeric" maxlength="14" value="${esc(code0)}" placeholder="7702001000011"></div>
         <div class="field"><label for="offNombre">Nombre del producto</label><input id="offNombre" maxlength="120" value="${esc(producto)}"></div>
@@ -783,7 +783,7 @@ Views.reportar = async function (el, params) {
     </div>
 
     <div class="panel span2">
-      <h3>Tus reportes <span class="badge" id="repCount">0</span></h3>
+      <h3>Reportes guardados <span class="badge" id="repCount">0</span></h3>
       <div id="repList"></div>
       <div class="ext-links"><button class="ext-link" id="repExport" type="button">Exportar JSON</button></div>
     </div>
@@ -795,7 +795,7 @@ Views.reportar = async function (el, params) {
   function paintOption() {
     const o = REPORT_OPTIONS.find(x => x.id === draft.option) || REPORT_OPTIONS[0];
     optEl.querySelectorAll("[data-opt]").forEach(b => { const on = b.dataset.opt === o.id; b.classList.toggle("active", on); b.setAttribute("aria-checked", String(on)); });
-    hint.innerHTML = `<b>Qué adjuntar:</b> ${o.pasos.map(esc).join(" · ")}.`;
+    hint.innerHTML = `<b>Documentos sugeridos:</b> ${o.pasos.map(p => esc(p.charAt(0).toLowerCase() + p.slice(1))).join("; ")}.`;
   }
   optEl.addEventListener("click", e => {
     const b = e.target.closest("[data-opt]"); if (!b) return;
@@ -817,7 +817,7 @@ Views.reportar = async function (el, params) {
     const match = REPORT_OPTIONS.find(x => x.tipo === form.tipo.value); if (match) draft.option = match.id;
   });
   watch(draft, () => { paintOption(); paintComplaint(); }, el);
-  document.getElementById("copyComplaint").addEventListener("click", async () => toast(await copyText(complaint.value) ? "Texto copiado" : "No se pudo copiar: selecciónalo manualmente"));
+  document.getElementById("copyComplaint").addEventListener("click", async () => toast(await copyText(complaint.value) ? "Texto copiado" : "No se pudo copiar. Seleccione el texto manualmente"));
 
   /* --- kit de Open Food Facts reactivo --- */
   const offText = document.getElementById("offText"), offLinks = document.getElementById("offLinks");
@@ -840,11 +840,11 @@ Views.reportar = async function (el, params) {
     document.getElementById("repCount").textContent = list.length;
     document.getElementById("repList").innerHTML = list.length ? list.map(r => `
       <div class="alert-row ${SEV[r.gravedad] || ""}">
-        <h5>${esc(r.producto)} <span class="muted">· ${esc(r.empresa)}</span></h5>
-        <p>${esc(r.tipo)}${r.detalle ? " · " + esc(r.detalle) : ""}</p>
-        ${r.code || r.lote || r.observado || r.lugar ? `<p class="field-hint">${esc([r.code && "GTIN " + r.code, r.lote && "Lote " + r.lote, r.observado, r.lugar].filter(Boolean).join(" · "))}</p>` : ""}
-        <div class="meta">${esc(r.fecha)} · ${esc(r.gravedad)} · <a href="#" data-load="${esc(r.id)}">preparar queja</a> · <a href="#" data-del="${esc(r.id)}" style="color:var(--bad)">eliminar</a></div>
-      </div>`).join("") : '<p class="muted">Aún no tienes reportes.</p>';
+        <h5>${esc(r.producto)} <span class="muted">(${esc(r.empresa)})</span></h5>
+        <p>${esc(r.tipo)}${r.detalle ? ". " + esc(r.detalle) : ""}</p>
+        ${r.code || r.lote || r.observado || r.lugar ? `<p class="field-hint">${esc([r.code && "GTIN " + r.code, r.lote && "Lote " + r.lote, r.observado, r.lugar].filter(Boolean).join(", "))}</p>` : ""}
+        <div class="meta">${esc(r.fecha)}, gravedad ${esc(r.gravedad)} <a href="#" data-load="${esc(r.id)}">Preparar queja</a> <a href="#" data-del="${esc(r.id)}" style="color:var(--bad)">Eliminar</a></div>
+      </div>`).join("") : '<p class="muted">No hay reportes guardados.</p>';
   }
   renderList();
   Reports.subscribe(renderList, el);
@@ -863,7 +863,7 @@ Views.reportar = async function (el, params) {
       const r = Reports.all().find(x => x.id === l.dataset.load); if (!r) return;
       const o = REPORT_OPTIONS.find(x => x.tipo === r.tipo) || REPORT_OPTIONS[0];
       Object.assign(draft, { option: o.id, producto: r.producto, empresa: r.empresa, tipo: r.tipo, gravedad: r.gravedad, detalle: r.detalle || "", code: r.code || "", lote: r.lote || "", observado: r.observado || "", lugar: r.lugar || "", evidencia: r.evidencia || "" });
-      toast("Queja preparada arriba"); complaint.scrollIntoView({ behavior: "smooth", block: "center" });
+      toast("Se cargó el texto de la queja"); complaint.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   });
   document.getElementById("repExport").addEventListener("click", () => Reports.exportJSON());
@@ -875,11 +875,11 @@ Views.reportar = async function (el, params) {
 /* ---------- INVESTIGAR ---------- */
 Views.investigar = async function (el, params) {
   const query = (params.get("q") || "").trim().slice(0, 120);
-  el.innerHTML = `<a class="crumb" href="#/componentes">← Aditivos</a><h1 class="page-title">Evidencia por ingrediente</h1>
-  <p class="page-sub">Evaluaciones de la UE, documentos del Gobierno colombiano y literatura con DOI.</p>
-  <form class="search-box" id="researchSearch" role="search"><input name="q" type="search" minlength="2" maxlength="120" required aria-label="Ingrediente o componente" value="${esc(query)}" placeholder="Ej. sucralosa, ácido cítrico"><button class="btn btn-primary">Consultar</button></form>
+  el.innerHTML = `<a class="crumb" href="#/componentes">Volver a Aditivos</a><h1 class="page-title">Evidencia por ingrediente</h1>
+  <p class="page-sub">Evaluaciones de la Unión Europea, documentos del Gobierno colombiano y publicaciones científicas con DOI.</p>
+  <form class="search-box" id="researchSearch" role="search"><input name="q" type="search" minlength="2" maxlength="120" required aria-label="Ingrediente o componente" value="${esc(query)}" placeholder="Ejemplo: sucralosa, ácido cítrico"><button class="btn btn-primary">Consultar</button></form>
   ${query.length >= 2 ? researchLinksHTML(query, "Buscar en otras fuentes") : ""}
-  <div class="panel" id="ingredientResearch" role="status" style="margin-top:16px">${query.length >= 2 ? "Consultando fuentes…" : "Escribe un ingrediente para consultar."}</div>`;
+  <div class="panel" id="ingredientResearch" role="status" style="margin-top:16px">${query.length >= 2 ? "Consultando fuentes…" : "Escriba un ingrediente para consultar."}</div>`;
   document.getElementById("researchSearch").addEventListener("submit", event => { event.preventDefault(); location.hash = ingredientStudyLink(event.target.q.value.trim()); });
   if (query.length >= 2) renderResearch(document.getElementById("ingredientResearch"), query);
 };

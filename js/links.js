@@ -56,17 +56,17 @@ const RESEARCH_SOURCES = [
     build: r => "https://europepmc.org/search?" + linkQuery({ query: boolTerms(r) }) },
   { id: "sciencedirect", label: "ScienceDirect", kind: "Literatura", host: "www.sciencedirect.com",
     build: r => "https://www.sciencedirect.com/search?" + linkQuery({ qs: r.primary + " food safety" }) },
-  { id: "doi", label: "Crossref · DOI", kind: "Literatura", host: "search.crossref.org",
+  { id: "doi", label: "Crossref (DOI)", kind: "Literatura", host: "search.crossref.org",
     build: r => "https://search.crossref.org/?" + linkQuery({ q: r.primary + " food safety" }) },
   { id: "efsa", label: "EFSA Journal", kind: "Evaluación oficial", host: "efsa.onlinelibrary.wiley.com",
     build: r => "https://efsa.onlinelibrary.wiley.com/action/doSearch?" + linkQuery({ AllField: r.primary }) },
   { id: "pubchem", label: "PubChem", kind: "Química", host: "pubchem.ncbi.nlm.nih.gov",
     build: r => "https://pubchem.ncbi.nlm.nih.gov/#query=" + encodeURIComponent(r.primary) },
-  { id: "invima", label: "INVIMA · Sala Especializada", kind: "Colombia", host: "www.invima.gov.co",
+  { id: "invima", label: "Sala Especializada del INVIMA", kind: "Colombia", host: "www.invima.gov.co",
     build: () => "https://www.invima.gov.co/productos-vigilados/alimentos/sala-especializada" },
   { id: "openfoodtox", label: "EFSA OpenFoodTox", kind: "Evaluación oficial", host: "www.efsa.europa.eu",
     build: () => "https://www.efsa.europa.eu/en/data-report/chemical-hazards-database-openfoodtox" },
-  { id: "ue", label: "Base de aditivos UE", kind: "Unión Europea", host: "food.ec.europa.eu",
+  { id: "ue", label: "Base de aditivos de la Unión Europea", kind: "Unión Europea", host: "food.ec.europa.eu",
     build: () => "https://food.ec.europa.eu/food-safety/food-improvement-agents/additives/database_en" }
 ];
 function boolTerms(r) {
@@ -86,9 +86,9 @@ const COMPANY_SOURCES = [
   { id: "invima-alertas", label: "Alertas sanitarias INVIMA", kind: "Alertas", url: "https://www.invima.gov.co/alertas-sanitarias" },
   { id: "invima-rs", label: "Registros sanitarios (datos.gov.co)", kind: "Registros", url: "https://www.datos.gov.co/d/ui32-p9f2" },
   { id: "invima-est", label: "Establecimientos vigilados", kind: "Inspección", url: "https://www.datos.gov.co/d/uhs6-qp53" },
-  { id: "sic", label: "SIC · Protección al consumidor", kind: "Sanciones", url: "https://www.sic.gov.co/tema/proteccion-del-consumidor" },
-  { id: "rama", label: "Rama Judicial · Consulta de procesos", kind: "Procesos", url: "https://consultaprocesos.ramajudicial.gov.co/" },
-  { id: "rues", label: "RUES · Registro mercantil", kind: "Registro", url: "https://www.rues.org.co/" }
+  { id: "sic", label: "Superintendencia de Industria y Comercio", kind: "Sanciones", url: "https://www.sic.gov.co/tema/proteccion-del-consumidor" },
+  { id: "rama", label: "Rama Judicial, consulta de procesos", kind: "Procesos", url: "https://consultaprocesos.ramajudicial.gov.co/" },
+  { id: "rues", label: "Registro Único Empresarial y Social", kind: "Registro", url: "https://www.rues.org.co/" }
 ];
 const COMPANY_HOSTS = ["www.invima.gov.co", "www.datos.gov.co", "www.sic.gov.co", "consultaprocesos.ramajudicial.gov.co", "www.rues.org.co"];
 function companyLinks() {
@@ -100,7 +100,7 @@ function companyKeywords(name) {
   const sig = all.filter(t => !NAME_STOP.has(t));
   return sig.length ? sig : all;
 }
-/* Alertas cuyo título o resumen nombra a la empresa (palabra completa). Es una pista, no una prueba. */
+/* Alertas cuyo título o resumen nombra a la empresa (palabra completa). La coincidencia debe confirmarse en la alerta. */
 function matchAlerts(items, names) {
   const keys = [...new Set((names || []).flatMap(companyKeywords))].filter(k => k.length >= 4);
   if (!keys.length) return [];
@@ -116,21 +116,21 @@ const OFFICIAL_CHANNELS = {
     { label: "Formulario PQRSDF del INVIMA", url: "https://sesuite.invima.gov.co:444/Pqrsd/peticiones/solicitud", host: "sesuite.invima.gov.co" },
     { label: "Canales de atención del INVIMA", url: "https://www.invima.gov.co/atencion-al-ciudadano", host: "www.invima.gov.co" }
   ],
-  sic: [{ label: "SIC · Protección al consumidor", url: "https://www.sic.gov.co/tema/proteccion-del-consumidor", host: "www.sic.gov.co" }]
+  sic: [{ label: "Superintendencia de Industria y Comercio", url: "https://www.sic.gov.co/tema/proteccion-del-consumidor", host: "www.sic.gov.co" }]
 };
 const REPORT_OPTIONS = [
   { id: "sin-registro", tipo: "Sin registro sanitario visible", titulo: "Sin registro sanitario", destino: ["invima"], gravedad: "alta",
-    pista: "El empaque no muestra RS, RSA, NSO ni PSA.", pasos: ["Foto del empaque completo", "Foto del lugar donde debería ir el registro", "Código de barras y lote"] },
+    pista: "El empaque no muestra el número de registro, permiso o notificación sanitaria.", pasos: ["Foto del empaque completo", "Foto del lugar donde debería ir el registro", "Código de barras y lote"] },
   { id: "etiqueta", tipo: "Etiquetado engañoso o incompleto", titulo: "Etiqueta engañosa", destino: ["sic", "invima"], gravedad: "media",
-    pista: "Lo que dice el frente no coincide con la tabla o los ingredientes.", pasos: ["Foto del frente y de la tabla nutricional", "Frase exacta que te parece engañosa", "Precio y comercio"] },
+    pista: "La información del frente no coincide con la tabla nutricional o la lista de ingredientes.", pasos: ["Foto del frente y de la tabla nutricional", "Texto exacto que se considera engañoso", "Precio y establecimiento de compra"] },
   { id: "sellos", tipo: "Sellos frontales ausentes/incorrectos", titulo: "Sellos incorrectos", destino: ["invima"], gravedad: "media",
-    pista: "Falta un sello o aparece uno que no corresponde (Res. 2492/2022).", pasos: ["Foto del frente", "Foto de la tabla nutricional", "Código de barras"] },
+    pista: "Falta un sello de advertencia o aparece uno que no corresponde, según la Resolución 2492 de 2022.", pasos: ["Foto del frente", "Foto de la tabla nutricional", "Código de barras"] },
   { id: "vencido", tipo: "Producto vencido o en mal estado", titulo: "Vencido o en mal estado", destino: ["invima"], gravedad: "alta",
-    pista: "Se vende vencido, abierto, hinchado o con olor extraño. Si sentiste malestar, busca atención médica.", pasos: ["Foto de la fecha y el lote", "Foto del estado del producto", "Conserva el empaque y la factura"] },
+    pista: "El producto está vencido, abierto, inflado o con olor anormal. Si le causó malestar, solicite atención médica.", pasos: ["Foto de la fecha y el lote", "Foto del estado del producto", "Empaque y factura originales"] },
   { id: "menores", tipo: "Publicidad dirigida a menores", titulo: "Publicidad a menores", destino: ["sic"], gravedad: "media",
-    pista: "Personajes, regalos o mensajes dirigidos a niños para productos con sellos.", pasos: ["Captura o foto del anuncio", "Fecha y medio donde lo viste", "Producto y marca"] },
+    pista: "Personajes, obsequios o mensajes dirigidos a niños en productos con sellos de advertencia.", pasos: ["Captura de pantalla o fotografía del anuncio", "Fecha y medio en que se publicó", "Producto y marca"] },
   { id: "otro", tipo: "Otro", titulo: "Otro hallazgo", destino: ["invima", "sic"], gravedad: "baja",
-    pista: "Cualquier otra situación que quieras dejar registrada.", pasos: ["Describe qué viste y dónde", "Adjunta evidencia pública si la tienes"] }
+    pista: "Situación que no corresponde a las opciones anteriores.", pasos: ["Descripción de lo observado y del lugar", "Evidencia pública, si está disponible"] }
 ];
 const ZERO_WIDTH = /[\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff]/g;
 /* Campo de texto: sin control, sin marcado, sin direcciones de correo ni teléfonos (datos personales). */
@@ -203,8 +203,8 @@ function offKit(input) {
   let code = "";
   if (raw) { code = gtinText(raw); if (!code) errors.push("El código de barras no es válido."); }
   const nombre = complaintText(f.nombre, 120), marca = complaintText(f.marca, 120), cantidad = complaintText(f.cantidad, 40), ingredientes = complaintText(f.ingredientes, 1500, true);
-  if (!nombre && !raw) errors.push("Indica al menos el nombre o el código de barras.");
-  const lines = ["Datos para Open Food Facts (copia cada campo en el formulario):"];
+  if (!nombre && !raw) errors.push("Indique al menos el nombre o el código de barras.");
+  const lines = ["Datos para Open Food Facts:"];
   if (code) lines.push("Código de barras: " + code);
   if (nombre) lines.push("Nombre del producto: " + nombre);
   if (marca) lines.push("Marca: " + marca);

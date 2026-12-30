@@ -229,7 +229,7 @@ function productScore(p) {
   const score = Math.round(nutriPts + novaPts + selloPts + addPts);
   const reasons = [];
   if (hasNutri) reasons.push("Nutri-Score " + grade.toUpperCase());
-  if (nova != null) reasons.push(["", "NOVA 1 · sin procesar", "NOVA 2 · ingrediente", "NOVA 3 · procesado", "NOVA 4 · ultraprocesado"][nova]);
+  if (nova != null) reasons.push(["", "NOVA 1, sin procesar", "NOVA 2, ingrediente", "NOVA 3, procesado", "NOVA 4, ultraprocesado"][nova]);
   if (sellos.length) reasons.push(sellos.length + (sellos.length === 1 ? " sello estimado" : " sellos estimados"));
   if (altos) reasons.push(altos + (altos === 1 ? " aditivo de precaución alta" : " aditivos de precaución alta"));
   const missing = [];
@@ -238,9 +238,9 @@ function productScore(p) {
   return { score, level: score >= 70 ? "verde" : score >= 45 ? "amarillo" : "rojo", reasons, missing };
 }
 const LEVEL_TEXT = {
-  verde: { titulo: "Buena opción", desc: "Perfil nutricional y grado de procesamiento favorables." },
-  amarillo: { titulo: "Con moderación", desc: "Tiene puntos a vigilar. Consúmelo de vez en cuando." },
-  rojo: { titulo: "Limítalo", desc: "Varios indicadores desfavorables." },
+  verde: { titulo: "Resultado favorable", desc: "El perfil nutricional y el grado de procesamiento son favorables." },
+  amarillo: { titulo: "Resultado intermedio", desc: "Algunos indicadores son desfavorables. Se recomienda un consumo ocasional." },
+  rojo: { titulo: "Resultado desfavorable", desc: "La mayoría de los indicadores son desfavorables. Se recomienda limitar su consumo." },
   nd: { titulo: "Datos insuficientes", desc: "Open Food Facts no tiene datos suficientes para calificarlo." }
 };
 
@@ -281,8 +281,8 @@ function companyScore(establecimientos, conteo) {
 function scoreToRating(score, hasData) {
   if (!hasData || score == null) return { cls:"rating-sin-datos", label:"SIN DATOS", desc:"No hay establecimientos ni registros asociados en datos abiertos." };
   if (score >= 75) return { cls:"rating-favorable", label:"CONFIABLE", desc:"Conceptos sanitarios y registros vigentes favorables; sin alertas ni sanciones asociadas." };
-  if (score >= 50) return { cls:"rating-condicionado", label:"OBSERVACIÓN", desc:"Hay señales mixtas. Revisa el detalle antes de decidir." };
-  return { cls:"rating-desfavorable", label:"PRECAUCIÓN", desc:"Predominan señales desfavorables en las fuentes públicas." };
+  if (score >= 50) return { cls:"rating-condicionado", label:"OBSERVACIÓN", desc:"Hay resultados favorables y desfavorables. Revise el detalle." };
+  return { cls:"rating-desfavorable", label:"PRECAUCIÓN", desc:"Predominan los resultados desfavorables en las fuentes públicas." };
 }
 
 /* ---------- Empresas: relevancia, registros vigentes y puntaje v2 ---------- */
@@ -390,7 +390,7 @@ function evidenceFields(rep) {
   const code = cleanText(rep.code || '', 32);
   if (code && !validGTIN(code)) throw new Error('El código de barras no tiene una longitud o dígito de control válido.');
   const observado = cleanText(rep.observado || '', 20);
-  if (observado && (!/^\d{4}-\d{2}-\d{2}$/.test(observado) || !Number.isFinite(Date.parse(observado)) || new Date(observado).toISOString().slice(0,10) !== observado || observado > new Date().toISOString().slice(0,10))) throw new Error('La fecha de observación debe ser válida y no futura.');
+  if (observado && (!/^\d{4}-\d{2}-\d{2}$/.test(observado) || !Number.isFinite(Date.parse(observado)) || new Date(observado).toISOString().slice(0,10) !== observado || observado > new Date().toISOString().slice(0,10))) throw new Error('La fecha de observación no es válida o es posterior a hoy.');
   let evidencia = cleanText(rep.evidencia || '', 500);
   if (evidencia) {
     let url;
@@ -426,10 +426,10 @@ const Reports = {
   add(rep) {
     const evidence = evidenceFields(rep);
     rep = normalizeReport(rep);
-    if (!rep) throw new Error('Revisa producto, empresa, tipo y gravedad del reporte.');
+    if (!rep) throw new Error('Revise el producto, la empresa, el tipo y la gravedad del reporte.');
     Object.assign(rep, evidence);
     const list = Reports.all();
-    if (list.length >= 100) throw new Error('Exporta tus reportes y elimina alguno antes de añadir más (máximo 100).');
+    if (list.length >= 100) throw new Error('Se alcanzó el máximo de 100 reportes. Exporte una copia y elimine alguno para continuar.');
     rep.id = crypto.randomUUID();
     rep.fecha = new Date().toISOString().slice(0, 10);
     list.unshift(rep);

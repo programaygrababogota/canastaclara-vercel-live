@@ -22,7 +22,7 @@ test("expediente de empresa escapa nombre, alertas y no enlaza fuera de dominios
   const html = a.companyIntelHTML(intel);
   noMarkup(html);
   assert.ok(!html.includes("javascript:"));
-  assert.match(html, /Por qué este puntaje/);
+  assert.match(html, /Detalle del puntaje/);
   assert.match(html, /Rama Judicial/);
 });
 test("alertas del INVIMA que nombran a la empresa restan puntos y se muestran con su enlace", () => {
@@ -37,7 +37,7 @@ test("alertas del INVIMA que nombran a la empresa restan puntos y se muestran co
 test("sanciones curadas se muestran con fuente y aviso de coincidencia por nombre", () => {
   const a = api();
   const html = a.sancionesHTML("Alpina");
-  assert.match(html, /Res\. 93967 de 2013/);
+  assert.match(html, /Resolución 93967 de 2013/);
   assert.match(html, /Coincidencia por nombre/);
   assert.match(html, /rel="noopener noreferrer"/);
   assert.equal(a.sancionesHTML("Colombina"), "");
@@ -46,7 +46,7 @@ test("semáforo y sellos se dibujan con texto accesible", () => {
   const a = api();
   const sc = a.productScore({ nutriscore_grade: "e", nova_group: 4, nutriments: { "energy-kcal_100g": 500, sugars_100g: 40 } });
   const html = a.verdictCard(sc);
-  assert.match(html, /role="group" aria-label="Semáforo: Limítalo"/);
+  assert.match(html, /role="group" aria-label="Semáforo: Resultado desfavorable"/);
   assert.match(a.sealHTML({ sello: "EXCESO EN AZÚCARES" }), /aria-label="EXCESO EN AZÚCARES"/);
   assert.match(a.sealHTML({ sello: "CONTIENE EDULCORANTES" }), /class="seal long"/);
 });

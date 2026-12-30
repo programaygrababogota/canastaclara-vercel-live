@@ -9,7 +9,7 @@ test('metadata uses exact ingredient words, fixed DOI destinations, type and EFS
  assert.equal(parseWorks({message:{items:[{...item,'update-to':[{type:'retraction'}]}]}},['sucralose']).length,0);
 });
 test('Colombian links match a component title and stay on official HTTPS host',()=>{
- const refs=parseColombia('<h1>SEAB</h1><main><a href="/biblioteca/sucralosa">Concepto sucralosa</a><a href="https://evil.example">sucralosa</a><a href="http://www.invima.gov.co/x">sucralosa</a><a href="/generic">Actas generales</a></main>',['sucralosa']);assert.equal(refs.length,1);assert.match(refs[0].url,/^https:\/\/www.invima.gov.co\//);assert.match(refs[0].scope,/no analizado/);
+ const refs=parseColombia('<h1>SEAB</h1><main><a href="/biblioteca/sucralosa">Concepto sucralosa</a><a href="https://evil.example">sucralosa</a><a href="http://www.invima.gov.co/x">sucralosa</a><a href="/generic">Actas generales</a></main>',['sucralosa']);assert.equal(refs.length,1);assert.match(refs[0].url,/^https:\/\/www.invima.gov.co\//);assert.match(refs[0].scope,/Documento del INVIMA/);
  assert.throws(()=>parseColombia('<h1>Access denied</h1>',[]));
 });
 test('research API validates repeated, oversized, control and malformed terms and read-only methods',async()=>{
@@ -25,6 +25,6 @@ test('provider failures are not reported as empty successful research',async()=>
 test('research renderer escapes titles, rejects hostile destinations and keeps summaries on outage',async()=>{
  const fs=require('node:fs'),vm=require('node:vm');const target={isConnected:true,innerHTML:''};const ctx=vm.createContext({URL,URLSearchParams,ADDITIVES:{},esc:v=>String(v).replace(/</g,'&lt;').replace(/>/g,'&gt;'),fetchJSON:async()=>({checkedAt:new Date().toISOString(),sources:[{id:'doi',status:'ok',references:[{title:'<script>bad</script>',url:'https://doi.org/10.1000/example',funders:[]},{title:'evil',url:'javascript:alert(1)'}]}]}),errorBox:()=>'<p>Fuente no disponible</p>'});
  vm.runInContext(fs.readFileSync(require.resolve('../js/official.js'),'utf8'),ctx);ctx.target=target;
- await vm.runInContext('renderResearch(target,"sucralose")',ctx);assert.match(target.innerHTML,/&lt;script&gt;/);assert.ok(!target.innerHTML.includes('javascript:'));assert.match(target.innerHTML,/15 mg/);assert.match(target.innerHTML,/no garantizan independencia/);
+ await vm.runInContext('renderResearch(target,"sucralose")',ctx);assert.match(target.innerHTML,/&lt;script&gt;/);assert.ok(!target.innerHTML.includes('javascript:'));assert.match(target.innerHTML,/15 mg/);assert.match(target.innerHTML,/no garantiza la independencia/);
  ctx.fetchJSON=async()=>{throw new Error('offline');};await vm.runInContext('renderResearch(target,"aspartame")',ctx);assert.match(target.innerHTML,/fenilcetonuria/);assert.match(target.innerHTML,/Fuente no disponible/);
 });

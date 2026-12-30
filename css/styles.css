@@ -134,7 +134,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 /* ---------- inicio ---------- */
 .hero{padding:28px 0 8px}
 .hero h1{font-size:clamp(30px,6.5vw,52px);letter-spacing:-.03em;margin-bottom:10px}
-.hl{color:var(--brand)}
 .lede{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:56ch;margin-bottom:20px}
 .stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px 0 6px}
 .stat{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
@@ -144,7 +143,6 @@ button,input,select,textarea{font:inherit;color:inherit}
 .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 .step{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:16px;text-decoration:none;color:var(--text);display:block}
 a.step:hover{border-color:var(--brand)}
-.step i{font-style:normal;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--brand-soft);color:var(--ok);font-weight:800;margin-bottom:8px}
 .step h3{font-size:17px;margin-bottom:4px}
 .step p{margin:0;color:var(--muted);font-size:14.5px}
 
@@ -300,7 +298,6 @@ details details{box-shadow:none}
 .notice{background:var(--info-bg);color:var(--text);border-left:4px solid var(--info);border-radius:0 var(--r-sm) var(--r-sm) 0;padding:12px 14px;font-size:14px;margin:12px 0}
 .error-box{background:var(--bad-bg);border:1px solid var(--bad);border-radius:var(--r-sm);padding:14px;color:var(--text)}
 .empty{text-align:center;padding:36px 16px;color:var(--muted)}
-.empty .ico{font-size:34px;margin-bottom:6px}
 .empty h4{color:var(--text);font-size:18px}
 .official-component{margin:14px 0}
 .official-extract{margin:8px 0;padding:10px 14px;border-left:4px solid var(--info);background:var(--surface-2);border-radius:0 var(--r-sm) var(--r-sm) 0;font-size:14px}

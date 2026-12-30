@@ -82,7 +82,7 @@ function handler(kind) {
         console.warn('upstream_status', kind, response.status);
         const status = [429, 503].includes(response.status) ? response.status : 502;
         if ([429, 503].includes(status)) res.setHeader('Retry-After', '60');
-        return res.status(status).json({error:{code:'upstream_unavailable',message:'Proveedor temporalmente no disponible. Intenta más tarde.'}});
+        return res.status(status).json({error:{code:'upstream_unavailable',message:'La fuente no está disponible en este momento. Intente más tarde.'}});
       }
       if (!response.headers.get('content-type')?.includes('json')) throw new Error('Invalid upstream response');
       let body = '';
@@ -117,7 +117,7 @@ function handler(kind) {
     } catch (e) {
       if (!(e instanceof InputError)) console.warn('upstream_error', kind, e.name, e.message);
       const status = e instanceof InputError ? 400 : ['TimeoutError','AbortError'].includes(e.name) ? 504 : 502;
-      return res.status(status).json({error:{code:status === 400 ? 'invalid_input' : 'upstream_unavailable',message:status === 400 ? 'Parámetros inválidos.' : 'Proveedor temporalmente no disponible. Intenta más tarde.'}});
+      return res.status(status).json({error:{code:status === 400 ? 'invalid_input' : 'upstream_unavailable',message:status === 400 ? 'Parámetros inválidos.' : 'La fuente no está disponible en este momento. Intente más tarde.'}});
     }
   };
 }

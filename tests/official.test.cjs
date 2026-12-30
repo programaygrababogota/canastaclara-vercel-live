@@ -6,7 +6,7 @@ test('official links reject SSRF-like and external URLs',()=>{
 });
 test('RSS strips HTML, preserves publisher/date and rejects entities',()=>{
  const result=parseFeed('<rss><channel><item><title><![CDATA[<img src=x onerror=alert(1)> Food]]></title><link>https://www.efsa.europa.eu/en/news/food</link><pubDate>Wed, 18 Nov 2026 12:00:00 GMT</pubDate><description><![CDATA[<p>Summary</p><script>bad</script>]]></description></item></channel></rss>',SOURCES.news);
- assert.equal(result[0].title,'Food');assert.equal(result[0].region,'UE');assert.match(result[0].publishedAt,/2026-11-18/);
+ assert.equal(result[0].title,'Food');assert.equal(result[0].region,'Unión Europea');assert.match(result[0].publishedAt,/2026-11-18/);
  assert.throws(()=>parseFeed('<!DOCTYPE rss [<!ENTITY x SYSTEM "file:///etc/passwd">]><rss/>',SOURCES.news));
  assert.throws(()=>parseFeed('<html>Access denied</html>',SOURCES.news));
 });
@@ -23,7 +23,7 @@ test('component study links stay inside the app and label provenance as framewor
  vm.runInContext(fs.readFileSync(require.resolve('../js/official.js'),'utf8'),ctx);
  const url=vm.runInContext('studyLink("e955")',ctx);assert.equal(url,'#/investigar?q=sucralose');assert.equal(vm.runInContext("ingredientStudyLink('ácido cítrico & agua')",ctx),'#/investigar?q=%C3%A1cido+c%C3%ADtrico+%26+agua');
  assert.equal(vm.runInContext('studyLink("<img>")',ctx),null);
- assert.match(vm.runInContext('jurisdictionDisclosure()',ctx),/no una aprobación conjunta/);
+ assert.match(vm.runInContext('jurisdictionDisclosure()',ctx),/No constituyen una aprobación conjunta/);
 });
 test('INVIMA food filter uses only GET forms on the exact official listing',()=>{
  const {foodFilter}=require('../lib/official');

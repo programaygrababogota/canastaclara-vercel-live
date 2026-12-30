@@ -70,12 +70,12 @@
         case "guia":        await Views.guia(view); break;
         case "reportar":    await Views.reportar(view, params); break;
         default:
-          view.innerHTML = `<div class="empty"><div class="ico">∅</div><h4>Página no encontrada</h4><p>“${esc(page)}” no existe.</p></div>
-             <p style="text-align:center"><a class="btn btn-ghost" href="#/">← Ir al inicio</a></p>`;
+          view.innerHTML = `<div class="empty"><h4>Página no encontrada</h4><p>La dirección «${esc(page)}» no corresponde a ninguna sección.</p></div>
+             <p style="text-align:center"><a class="btn btn-ghost" href="#/">Ir al inicio</a></p>`;
       }
     } catch (err) {
       console.error(err);
-      view.innerHTML = `<div class="error-box"><b>Algo falló al mostrar esta página.</b><br><span class="muted">${esc(err.message || err)}</span></div>`;
+      view.innerHTML = `<div class="error-box"><b>No se pudo mostrar esta página.</b><br><span class="muted">${esc(err.message || err)}</span></div>`;
     }
   }
 

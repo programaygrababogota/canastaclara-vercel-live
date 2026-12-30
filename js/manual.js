@@ -7,7 +7,7 @@
 "use strict";
 (function () {
   const root = document.documentElement;
-  const TITLE = "Manual · CanastaClara";
+  const TITLE = "Manual | CanastaClara";
   root.classList.add("manual-js"); // antes de pintar: evita que se vean todas las guías un instante
 
   /* "#buscar-3" -> { guide: <article id="buscar">, target: <li id="buscar-3"> } */
@@ -27,7 +27,7 @@
     function show(guide) {
       root.classList.toggle("guide-open", Boolean(guide));
       guides.forEach(g => g.classList.toggle("is-open", g === guide));
-      document.title = guide ? guide.querySelector("h2").textContent + " · " + TITLE : TITLE;
+      document.title = guide ? guide.querySelector("h2").textContent + " | " + TITLE : TITLE;
     }
     function place(guide, target, previous) {
       if (guide) {
